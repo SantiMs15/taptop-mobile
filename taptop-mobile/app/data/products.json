@@ -127,10 +127,10 @@
       "category": "samsung",
       "name": "Samsung Galaxy Z Flip8",
       "colors": [
-        { "name": "Crema", "hex": "#ECE4D3", "image": null },
-        { "name": "Grafito", "hex": "#3A3C40", "image": null },
-        { "name": "Rosa", "hex": "#F0C4CC", "image": null },
-        { "name": "Menta", "hex": "#BFE2CF", "image": null }
+        { "name": "Crema", "hex": "#ECE4D3", "image": "/assets/images/products/samsung-galaxy-z-flip8-crema.webp" },
+        { "name": "Grafito", "hex": "#3A3C40", "image": "/assets/images/products/samsung-galaxy-z-flip8-grafito.webp" },
+        { "name": "Rosa", "hex": "#F0C4CC", "image": "/assets/images/products/samsung-galaxy-z-flip8-rosa.webp" },
+        { "name": "Menta", "hex": "#BFE2CF", "image": "/assets/images/products/samsung-galaxy-z-flip8-menta.webp" }
       ],
       "variants": [
         { "sku": "SGZFLIP8-512", "storage": "512 GB", "color": null, "price_cash": 3800000, "price_gateway": 3925000 }
