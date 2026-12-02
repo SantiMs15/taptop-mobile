@@ -132,9 +132,9 @@
     "samsung-galaxy-s26-ultra": {
       "status": "borrador",
       "slides": [
-        { "title": "Pantalla QHD+ de 6,9 pulgadas", "image": null },
+        { "title": "Pantalla QHD+ de 6,9 pulgadas", "images": { "Violeta cobalto": "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto-frontal.webp", "Azul cielo": "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo-frontal.webp", "Negro": "/assets/images/products/samsung-galaxy-s26-ultra-negro-frontal.webp" } },
         { "title": "Snapdragon 8 Elite Gen 5 for Galaxy", "image": null },
-        { "title": "Cámara principal de 200 MP", "image": null },
+        { "title": "Cámara principal de 200 MP", "images": { "Violeta cobalto": "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto-camara.webp", "Azul cielo": "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo-camara.webp", "Negro": "/assets/images/products/samsung-galaxy-s26-ultra-negro-camara.webp" } },
         { "title": "Video 8K a 30 fps", "image": null }
       ],
       "specs": [

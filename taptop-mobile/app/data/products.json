@@ -142,12 +142,10 @@
       "category": "samsung",
       "name": "Samsung Galaxy S26 Ultra",
       "colors": [
-        { "name": "Violeta cobalto", "hex": "#4A3E86", "image": null },
-        { "name": "Azul cielo", "hex": "#A8C8E6", "image": null },
-        { "name": "Negro", "hex": "#1F2023", "image": null },
-        { "name": "Blanco", "hex": "#F1F1F0", "image": null },
-        { "name": "Plata sombra", "hex": "#B7B9BC", "image": null },
-        { "name": "Dorado rosado", "hex": "#E6C2B4", "image": null }
+        { "name": "Violeta cobalto", "hex": "#4A3E86", "image": "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto.webp" },
+        { "name": "Azul cielo", "hex": "#A8C8E6", "image": "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo.webp" },
+        { "name": "Negro", "hex": "#1F2023", "image": "/assets/images/products/samsung-galaxy-s26-ultra-negro.webp" },
+        { "name": "Blanco", "hex": "#F1F1F0", "image": null }
       ],
       "variants": [
         { "sku": "SGS26U-256", "storage": "256 GB", "color": null, "price_cash": 3340000, "price_gateway": 3450000 },
