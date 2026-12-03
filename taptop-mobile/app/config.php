@@ -110,7 +110,6 @@ return [
         'airpods-4-cancelacion-activa-de-ruido',
         'ipad-pro-11-m5',
         // Reserva
-        'samsung-galaxy-z-fold8-ultra',
         'iphone-17',
         'apple-watch-ultra-4',
         'airpods-pro-3',
