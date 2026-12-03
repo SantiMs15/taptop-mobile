@@ -20,7 +20,7 @@
         { "sku": "IP18PM-256-BLK", "storage": "256 GB", "color": "Negro", "price_cash": 5050000, "price_gateway": 5216000 },
         { "sku": "IP18PM-256-PLA", "storage": "256 GB", "color": "Plata", "price_cash": 5050000, "price_gateway": 5216000 },
         { "sku": "IP18PM-256-GLA", "storage": "256 GB", "color": "Glaciar", "price_cash": 5100000, "price_gateway": 5267000 },
-        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5100000, "price_gateway": 5267000 },
+        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5100000, "price_gateway": 5267000, "available": false },
         { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5850000, "price_gateway": 6042000 },
         { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5850000, "price_gateway": 6042000 },
         { "sku": "IP18PM-1TB", "storage": "1 TB", "color": null, "price_cash": 7000000, "price_gateway": 7229000 }
@@ -29,7 +29,6 @@
     {
       "slug": "iphone-18-pro",
       "brand": "apple",
-      "available": false,
       "category": "iphone",
       "name": "iPhone 18 Pro",
       "colors": [
@@ -39,8 +38,8 @@
         { "name": "Borgoña", "hex": "#6A2433", "image": "/assets/images/products/iphone-18-pro-borgona.webp" }
       ],
       "variants": [
-        { "sku": "IP18P-256", "storage": "256 GB", "color": null, "price_cash": 4400000, "price_gateway": 4545000 },
-        { "sku": "IP18P-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 4500000, "price_gateway": 4648000 }
+        { "sku": "IP18P-256", "storage": "256 GB", "color": null, "price_cash": 4850000, "price_gateway": 5009000 },
+        { "sku": "IP18P-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 4500000, "price_gateway": 4648000, "available": false }
       ]
     },
     {
@@ -53,7 +52,7 @@
         { "name": "Cielo nocturno", "hex": "#26303D", "image": "/assets/images/products/iphone-duo-cielo-nocturno.webp" }
       ],
       "variants": [
-        { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 7950000, "price_gateway": 8210000 },
+        { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 7950000, "price_gateway": 8210000, "available": false },
         { "sku": "IPDUO-512", "storage": "512 GB", "color": null, "price_cash": 8950000, "price_gateway": 9243000 }
       ]
     },
@@ -68,7 +67,7 @@
         { "name": "Azul profundo", "hex": "#2E3B57", "image": "/assets/images/products/iphone-17-pro-max-azul-profundo.webp" }
       ],
       "variants": [
-        { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4500000, "price_gateway": 4648000 },
+        { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4500000, "price_gateway": 4648000, "available": false },
         { "sku": "IP17PM-256-ESIM-PLA", "storage": "256 GB", "note": "eSIM", "color": "Plata", "price_cash": 4670000, "price_gateway": 4823000 },
         { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4400000, "price_gateway": 4545000, "available": false },
         { "sku": "IP17PM-256-SIM-PLA", "storage": "256 GB", "note": "SIM física", "color": "Plata", "price_cash": 4400000, "price_gateway": 4545000, "available": false }
@@ -109,7 +108,6 @@
     {
       "slug": "samsung-galaxy-s26-ultra",
       "brand": "samsung",
-      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy S26 Ultra",
       "colors": [
@@ -119,8 +117,8 @@
         { "name": "Blanco", "hex": "#F1F1F0", "image": null }
       ],
       "variants": [
-        { "sku": "SGS26U-256", "storage": "256 GB", "color": null, "price_cash": 3600000, "price_gateway": 3719000 },
-        { "sku": "SGS26U-512", "storage": "512 GB", "color": null, "price_cash": 3830000, "price_gateway": 3956000 }
+        { "sku": "SGS26U-256", "storage": "256 GB", "color": null, "price_cash": 3600000, "price_gateway": 3719000, "available": false },
+        { "sku": "SGS26U-512", "storage": "512 GB", "color": null, "price_cash": 4250000, "price_gateway": 4390000 }
       ]
     },
     {
@@ -143,6 +141,7 @@
     {
       "slug": "macbook-neo",
       "brand": "apple",
+      "available": false,
       "category": "mac",
       "name": "MacBook Neo",
       "colors": [ { "name": "Amarillo cítrico", "hex": "#DEDE82", "image": "/assets/images/products/macbook-neo-amarillo-citrico.webp" }, { "name": "Índigo", "hex": "#48546E", "image": "/assets/images/products/macbook-neo-indigo.webp" } ],
@@ -226,6 +225,7 @@
     {
       "slug": "ipad-a16",
       "brand": "apple",
+      "available": false,
       "category": "ipad",
       "name": "iPad 11 Chip A16",
       "colors": [
@@ -305,7 +305,7 @@
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco.webp" }
       ],
       "variants": [
-        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 580000, "price_gateway": 600000 }
+        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 560000, "price_gateway": 580000 }
       ]
     },
     {
