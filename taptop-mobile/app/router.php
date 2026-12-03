@@ -365,6 +365,8 @@ function page_merchant_feed(): void
         }
         $description = product_seo_description($product);
         $type = category_label(nav_category_for((string) $product['category']));
+        $googleCategory = google_product_category($product);
+        $colorIndex = array_flip(array_column($detail['client']['colors'], 'name'));
         foreach ($entries as $entry) {
             $found = find_product_by_sku($entry['sku']);
             $color = $entry['color'];
@@ -384,10 +386,34 @@ function page_merchant_feed(): void
                 'g:price' => $entry['gw'] . ' COP',
                 'g:condition' => 'new',
                 'g:brand' => brand_label((string) $product['brand']),
+                // Sin GTIN ni MPN por ahora: se declara para que Merchant no lo marque como faltante.
+                'g:identifier_exists' => 'no',
+                'g:google_product_category' => $googleCategory,
                 'g:product_type' => $type,
             ];
             if ($color !== null) {
                 $item['g:color'] = $color;
+            }
+            // Fotos extra: las de la galería de ese color (sin la principal ni el primer plano de la cámara).
+            $gallery = $detail['client']['gallery'][$color !== null ? ($colorIndex[$color] ?? -1) : 0] ?? [];
+            $extra = [];
+            foreach ($gallery as $photo) {
+                if ($photo['src'] !== $image && count($extra) < 10) {
+                    $extra[] = absolute_url($photo['src']);
+                }
+            }
+            if ($extra !== []) {
+                $item['g:additional_image_link'] = $extra;
+            }
+            $details = [];
+            if (!empty($found['variant']['storage'])) {
+                $details[] = ['g:section_name' => 'General', 'g:attribute_name' => 'Almacenamiento', 'g:attribute_value' => (string) $found['variant']['storage']];
+            }
+            if (!empty($found['variant']['note'])) {
+                $details[] = ['g:section_name' => 'General', 'g:attribute_name' => 'Versión', 'g:attribute_value' => (string) $found['variant']['note']];
+            }
+            if ($details !== []) {
+                $item['g:product_detail'] = $details;
             }
             $item['g:shipping'] = [
                 'g:country' => 'CO',
@@ -418,16 +444,20 @@ function page_merchant_feed(): void
         echo "<item>
 ";
         foreach ($item as $tag => $value) {
-            if (is_array($value)) {
-                echo "  <{$tag}>";
-                foreach ($value as $sub => $subValue) {
-                    echo "<{$sub}>" . $x($subValue) . "</{$sub}>";
+            // Una lista repite la etiqueta (additional_image_link, product_detail); un mapa la anida.
+            $values = is_array($value) && array_is_list($value) ? $value : [$value];
+            foreach ($values as $one) {
+                if (is_array($one)) {
+                    echo "  <{$tag}>";
+                    foreach ($one as $sub => $subValue) {
+                        echo "<{$sub}>" . $x($subValue) . "</{$sub}>";
+                    }
+                    echo "</{$tag}>
+";
+                } else {
+                    echo "  <{$tag}>" . $x((string) $one) . "</{$tag}>
+";
                 }
-                echo "</{$tag}>
-";
-            } else {
-                echo "  <{$tag}>" . $x((string) $value) . "</{$tag}>
-";
             }
         }
         echo "</item>
@@ -436,6 +466,27 @@ function page_merchant_feed(): void
     echo "</channel>
 </rss>
 ";
+}
+
+/**
+ * Categoría de la taxonomía de Google (ID numérico) para el feed de Merchant, según la categoría
+ * de datos del producto. Mac mini va como computador de escritorio; los demás Mac, como portátil.
+ */
+function google_product_category(array $product): string
+{
+    $category = (string) $product['category'];
+    if ($category === 'mac') {
+        return str_starts_with((string) $product['slug'], 'mac-mini') ? '325' : '328';
+    }
+    return [
+        'iphone' => '267',      // Electronics > Communications > Telephony > Mobile Phones
+        'samsung' => '267',
+        'ipad' => '4745',       // Electronics > Computers > Tablet Computers
+        'relojes' => '201',     // Apparel & Accessories > Jewelry > Watches
+        'airpods' => '543626',  // Electronics > Audio > Audio Components > Headphones & Headsets > Headphones
+        'accesorios' => '5308', // Electronics > Electronics Accessories > Computer Accessories > Stylus Pens
+        'adaptadores' => '258', // Electronics > Electronics Accessories > Adapters
+    ][$category] ?? '222';      // Electronics
 }
 
 /**
