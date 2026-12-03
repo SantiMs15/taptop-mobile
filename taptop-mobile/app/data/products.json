@@ -177,9 +177,9 @@
       "name": "Samsung Galaxy S25 Ultra",
       "colors": [
         { "name": "Gris azulado titanio", "hex": "#A3B1C2", "image": "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio.webp" },
-        { "name": "Negro titanio", "hex": "#2E3034", "image": null },
+        { "name": "Negro titanio", "hex": "#2E3034", "image": "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio.webp" },
         { "name": "Gris titanio", "hex": "#8E8C88", "image": "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio.webp" },
-        { "name": "Blanco plata titanio", "hex": "#E2E1DC", "image": null }
+        { "name": "Blanco plata titanio", "hex": "#E2E1DC", "image": "/assets/images/products/samsung-galaxy-s25-ultra-blanco-plata-titanio.webp" }
       ],
       "variants": [
         { "sku": "SGS25U-256", "storage": "256 GB", "color": null, "price_cash": 2900000, "price_gateway": 2996000, "available": false },
