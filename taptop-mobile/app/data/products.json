@@ -77,11 +77,11 @@
       "category": "iphone",
       "name": "iPhone 17",
       "colors": [
-        { "name": "Negro", "hex": "#2E2F33", "image": null },
-        { "name": "Blanco", "hex": "#F3F2EE", "image": null },
-        { "name": "Azul neblina", "hex": "#B8C9DB", "image": null },
-        { "name": "Salvia", "hex": "#B9C4A7", "image": null },
-        { "name": "Lavanda", "hex": "#CFC3E3", "image": null }
+        { "name": "Negro", "hex": "#2E2F33", "image": "/assets/images/products/iphone-17-negro.webp" },
+        { "name": "Blanco", "hex": "#F3F2EE", "image": "/assets/images/products/iphone-17-blanco.webp" },
+        { "name": "Azul neblina", "hex": "#B8C9DB", "image": "/assets/images/products/iphone-17-azul-neblina.webp" },
+        { "name": "Salvia", "hex": "#B9C4A7", "image": "/assets/images/products/iphone-17-salvia.webp" },
+        { "name": "Lavanda", "hex": "#CFC3E3", "image": "/assets/images/products/iphone-17-lavanda.webp" }
       ],
       "variants": [
         { "sku": "IP17-256", "storage": "256 GB", "color": null, "price_cash": 3450000, "price_gateway": 3564000 }
