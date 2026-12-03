@@ -124,6 +124,7 @@
     {
       "slug": "samsung-galaxy-z-flip8",
       "brand": "samsung",
+      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy Z Flip8",
       "colors": [
@@ -139,6 +140,7 @@
     {
       "slug": "samsung-galaxy-s26-ultra",
       "brand": "samsung",
+      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy S26 Ultra",
       "colors": [
@@ -173,6 +175,7 @@
     {
       "slug": "samsung-galaxy-s25-ultra",
       "brand": "samsung",
+      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy S25 Ultra",
       "colors": [
