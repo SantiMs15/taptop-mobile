@@ -110,7 +110,6 @@ return [
         'airpods-4-cancelacion-activa-de-ruido',
         'ipad-pro-11-m5',
         // Reserva
-        'samsung-galaxy-z-fold8-ultra',
         'iphone-17',
         'apple-watch-ultra-4',
         'airpods-pro-3',
@@ -120,7 +119,7 @@ return [
     // 'lede': texto bajo el título del catálogo; la frase de garantía y envío se agrega sola.
     'categories' => [
         'iphone' => ['label' => 'iPhone', 'lede' => 'Los iPhone que tenemos disponibles, en sus distintas capacidades y colores.'],
-        'samsung' => ['label' => 'Samsung', 'lede' => 'Plegables Galaxy Z Fold y Z Flip y la línea Galaxy S, en sus distintas capacidades y colores.'],
+        'samsung' => ['label' => 'Samsung', 'lede' => 'El plegable Galaxy Z Flip y la línea Galaxy S, en sus distintas capacidades y colores.'],
         'mac' => ['label' => 'Mac', 'lede' => 'MacBook para llevar a todas partes y Mac mini para el escritorio, con chips de Apple.'],
         'ipad' => ['label' => 'iPad', 'lede' => 'iPad Pro, iPad Air e iPad para estudiar, trabajar o crear.'],
         'relojes' => ['label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra: elige el acabado de la caja, el color de la correa y el tamaño.'],

@@ -90,38 +90,6 @@
       ]
     },
     {
-      "slug": "samsung-galaxy-z-fold8-ultra",
-      "brand": "samsung",
-      "available": false,
-      "category": "samsung",
-      "name": "Samsung Galaxy Z Fold8 Ultra",
-      "colors": [
-        { "name": "Crema", "hex": "#ECE4D3", "image": null },
-        { "name": "Grafito", "hex": "#3A3C40", "image": null },
-        { "name": "Violeta sombra", "hex": "#6C6789", "image": null },
-        { "name": "Verde sombra", "hex": "#5E6C62", "image": null }
-      ],
-      "variants": [
-        { "sku": "SGZFOLD8U-512", "storage": "512 GB", "color": null, "price_cash": 6350000, "price_gateway": 6558000 }
-      ]
-    },
-    {
-      "slug": "samsung-galaxy-z-fold8",
-      "brand": "samsung",
-      "available": false,
-      "category": "samsung",
-      "name": "Samsung Galaxy Z Fold8",
-      "colors": [
-        { "name": "Crema", "hex": "#ECE4D3", "image": null },
-        { "name": "Grafito", "hex": "#3A3C40", "image": null },
-        { "name": "Lavanda", "hex": "#C9C0E2", "image": null },
-        { "name": "Pistacho", "hex": "#C8D7B3", "image": null }
-      ],
-      "variants": [
-        { "sku": "SGZFOLD8-512", "storage": "512 GB", "color": null, "price_cash": 5350000, "price_gateway": 5526000 }
-      ]
-    },
-    {
       "slug": "samsung-galaxy-z-flip8",
       "brand": "samsung",
       "available": false,
