@@ -214,7 +214,7 @@ $s12 = $bySlug['apple-watch-series-12'] ?? null;
 expect($s12 !== null && count($s12['variants']) === 2 && $s12['variants'][0]['sku'] === 'AW-S12-42-AL-OROCL-ARENA-SM-GPS' && $s12['variants'][1]['sku'] === 'AW-S12-42-AL-NEGRO-NEGRO-SM-GPS'
     && $s12['variants'][0]['price_cash'] === 1490000 && $s12['variants'][0]['price_gateway'] === 1540000, 'catálogo real: Series 12 con sus 2 configuraciones', $s12['variants'] ?? null);
 $u4 = $bySlug['apple-watch-ultra-4'] ?? null;
-expect($u4 !== null && ($u4['available'] ?? true) === true && count($u4['variants']) === 1 && $u4['variants'][0]['sku'] === 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL'
+expect($u4 !== null && ($u4['available'] ?? true) === false && count($u4['variants']) === 1 && $u4['variants'][0]['sku'] === 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL'
     && $u4['variants'][0]['price_cash'] === 3040000 && $u4['variants'][0]['price_gateway'] === 3140000
     && ($u4['variants'][0]['attrs']['Conectividad'] ?? null) === 'GPS + celular' && ($u4['variants'][0]['image'] ?? null) === '/assets/images/products/apple-watch-ultra-4-negro-negro.webp', 'catálogo real: Ultra 4 con su única configuración y su foto', $u4['variants'] ?? null);
 expect((new ProductPresenter('mark', true))->detail(product_repository()->findBySlug('apple-watch-ultra-4'))['slides'] === [], 'catálogo real: Ultra 4 sin sección En detalle');

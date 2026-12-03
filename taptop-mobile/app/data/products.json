@@ -241,6 +241,7 @@
     {
       "slug": "apple-watch-ultra-4",
       "brand": "apple",
+      "available": false,
       "category": "relojes",
       "name": "Apple Watch Ultra 4",
       "colors": [],
@@ -261,6 +262,7 @@
     {
       "slug": "apple-watch-series-12",
       "brand": "apple",
+      "available": false,
       "category": "relojes",
       "name": "Apple Watch Series 12",
       "colors": [],
@@ -309,6 +311,7 @@
     {
       "slug": "apple-pencil-pro",
       "brand": "apple",
+      "available": false,
       "category": "accesorios",
       "name": "Apple Pencil Pro",
       "colors": [],
