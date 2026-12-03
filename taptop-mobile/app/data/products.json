@@ -29,6 +29,7 @@
     {
       "slug": "iphone-18-pro",
       "brand": "apple",
+      "available": false,
       "category": "iphone",
       "name": "iPhone 18 Pro",
       "colors": [
@@ -47,7 +48,10 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone Duo",
-      "colors": [],
+      "colors": [
+        { "name": "Blanco estrella", "hex": "#E8E6E2", "image": "/assets/images/products/iphone-duo-blanco-estrella.webp" },
+        { "name": "Cielo nocturno", "hex": "#26303D", "image": "/assets/images/products/iphone-duo-cielo-nocturno.webp" }
+      ],
       "variants": [
         { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 7950000, "price_gateway": 8210000 },
         { "sku": "IPDUO-512", "storage": "512 GB", "color": null, "price_cash": 8950000, "price_gateway": 9243000 }
@@ -84,23 +88,6 @@
       ],
       "variants": [
         { "sku": "IP17-256", "storage": "256 GB", "color": null, "price_cash": 3450000, "price_gateway": 3564000 }
-      ]
-    },
-    {
-      "slug": "iphone-16",
-      "brand": "apple",
-      "available": false,
-      "category": "iphone",
-      "name": "iPhone 16",
-      "colors": [
-        { "name": "Negro", "hex": "#3B3D40", "image": null },
-        { "name": "Blanco", "hex": "#F2F1EC", "image": null },
-        { "name": "Rosa", "hex": "#F2B8CF", "image": null },
-        { "name": "Verde azulado", "hex": "#A6CFC8", "image": null },
-        { "name": "Ultramar", "hex": "#8C9BF2", "image": null }
-      ],
-      "variants": [
-        { "sku": "IP16-128", "storage": "128 GB", "color": null, "price_cash": 2850000, "price_gateway": 2944000 }
       ]
     },
     {
@@ -230,13 +217,14 @@
       ],
       "variants": [
         { "sku": "MBA-M5-16-512", "storage": "16 GB / 512 GB", "color": null, "price_cash": 4350000, "price_gateway": 4493000 },
-        { "sku": "MBA-M5-16-1TB", "storage": "16 GB / 1 TB", "color": null, "price_cash": 5150000, "price_gateway": 5319000 },
-        { "sku": "MBA-M5-24-1TB", "storage": "24 GB / 1 TB", "color": null, "price_cash": 6050000, "price_gateway": 6248000 }
+        { "sku": "MBA-M5-16-1TB", "storage": "16 GB / 1 TB", "color": null, "price_cash": 5150000, "price_gateway": 5319000, "available": false },
+        { "sku": "MBA-M5-24-1TB", "storage": "24 GB / 1 TB", "color": null, "price_cash": 6050000, "price_gateway": 6248000, "available": false }
       ]
     },
     {
       "slug": "mac-mini-m4-pro",
       "brand": "apple",
+      "available": false,
       "category": "mac",
       "name": "Mac mini M4 Pro",
       "colors": [ { "name": "Plata", "hex": "#E3E4E6", "image": "/assets/images/products/mac-mini-m4-pro-plata.webp" } ],
@@ -251,13 +239,14 @@
       "name": "Mac mini M4",
       "colors": [ { "name": "Plata", "hex": "#E3E4E6", "image": "/assets/images/products/mac-mini-m4-plata.webp" } ],
       "variants": [
-        { "sku": "MACMINI-M4-16-256", "storage": "16 GB / 256 GB", "color": null, "price_cash": 3050000, "price_gateway": 3151000 },
+        { "sku": "MACMINI-M4-16-256", "storage": "16 GB / 256 GB", "color": null, "price_cash": 3050000, "price_gateway": 3151000, "available": false },
         { "sku": "MACMINI-M4-24-512", "storage": "24 GB / 512 GB", "color": null, "price_cash": 4450000, "price_gateway": 4596000 }
       ]
     },
     {
       "slug": "ipad-pro-11-m5",
       "brand": "apple",
+      "available": false,
       "category": "ipad",
       "name": "iPad Pro 11\" (M5)",
       "colors": [
@@ -271,6 +260,7 @@
     {
       "slug": "ipad-air-11-m4",
       "brand": "apple",
+      "available": false,
       "category": "ipad",
       "name": "iPad Air 11\" (M4)",
       "colors": [
@@ -345,7 +335,7 @@
       "category": "airpods",
       "name": "AirPods Pro 3",
       "article": "los",
-      "available": true,
+      "available": false,
       "colors": [
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-pro-3-blanco.webp" }
       ],
