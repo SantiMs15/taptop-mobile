@@ -90,6 +90,22 @@
       ]
     },
     {
+      "slug": "iphone-16",
+      "brand": "apple",
+      "category": "iphone",
+      "name": "iPhone 16",
+      "colors": [
+        { "name": "Negro", "hex": "#3B3D40", "image": null },
+        { "name": "Blanco", "hex": "#F2F1EC", "image": null },
+        { "name": "Rosa", "hex": "#F2B8CF", "image": null },
+        { "name": "Verde azulado", "hex": "#A6CFC8", "image": null },
+        { "name": "Ultramar", "hex": "#8C9BF2", "image": null }
+      ],
+      "variants": [
+        { "sku": "IP16-128", "storage": "128 GB", "color": null, "price_cash": 2850000, "price_gateway": 2944000 }
+      ]
+    },
+    {
       "slug": "samsung-galaxy-z-flip8",
       "brand": "samsung",
       "available": false,

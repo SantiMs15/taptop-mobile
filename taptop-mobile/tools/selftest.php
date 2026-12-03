@@ -185,9 +185,9 @@ $real = load_json_file(APP_PATH . '/data/products.json');
 $report = $validator->validateCatalog($real);
 $realErrors = array_merge($report['errors'], ...array_map(static fn ($e) => $e['errors'], $report['products']));
 expect($realErrors === [], 'catálogo real: sin errores', $realErrors);
-expect(count($report['products']) === 23, 'catálogo real: 23 productos (Series 12 en uno solo)', count($report['products']));
+expect(count($report['products']) === 24, 'catálogo real: 24 productos (Series 12 en uno solo)', count($report['products']));
 $variantTotal = array_sum(array_map(static fn ($e) => count($e['product']['variants'] ?? []), $report['products']));
-expect($variantTotal === 41, 'catálogo real: 41 variantes (filas de la hoja + colores con precio propio del 18 Pro Max)', $variantTotal);
+expect($variantTotal === 42, 'catálogo real: 42 variantes (filas de la hoja + colores con precio propio del 18 Pro Max)', $variantTotal);
 
 // Desde aquí, el catálogo real con todo disponible: lo agotado hoy no debe romper las pruebas.
 $inStock = $real;

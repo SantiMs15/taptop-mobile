@@ -3,6 +3,28 @@
   "updated_at": "2026-10-15",
   "notes": "Fichas técnicas desde TAPTOP-MOBILE-specs-borrador.md (fuentes oficiales y, donde no cargaron, terceros). Estado 'borrador' = se muestra en la Etapa 0 para que el cliente las revise contra el equipo real; 'pendiente' = no se publica hasta confirmar. Se omiten los datos marcados como dudosos en el borrador. Los titulares de 'slides' son datos de la ficha, sin texto comercial.",
   "products": {
+    "iphone-16": {
+      "status": "borrador",
+      "slides": [
+        { "title": "Pantalla OLED de 6,1 pulgadas", "image": null },
+        { "title": "Chip A18", "image": null },
+        { "title": "Cámara Fusion de 48 MP", "image": null },
+        { "title": "Hasta 22 h de reproducción de video", "image": null }
+      ],
+      "specs": [
+        { "title": "Pantalla", "detail": "6,1\" OLED Super Retina XDR, 2556 × 1179, 460 ppi, hasta 2000 nits en exteriores" },
+        { "title": "Chip", "detail": "A18, CPU de 6 núcleos, GPU de 5 núcleos, Neural Engine de 16 núcleos" },
+        { "title": "Cámara trasera", "detail": "Fusion principal de 48 MP (ƒ/1,6), telefoto 2x de 12 MP, ultra gran angular de 12 MP" },
+        { "title": "Cámara frontal", "detail": "TrueDepth de 12 MP" },
+        { "title": "Batería", "detail": "Hasta 22 h de video; carga rápida al 50 % en unos 30 min (adaptador de 20 W o más); MagSafe y Qi2 hasta 25 W" },
+        { "title": "Conectividad", "detail": "5G, Wi-Fi 7, Bluetooth 5.3, NFC, Ultra Wideband, satélite (SOS)" },
+        { "title": "SIM", "detail": "Solo eSIM (sin SIM física)" },
+        { "title": "Resistencia", "detail": "IP68 (6 m, 30 min)" },
+        { "title": "Puerto", "detail": "USB-C (USB 2, 480 Mb/s)" },
+        { "title": "Materiales", "detail": "Aluminio, Ceramic Shield al frente" },
+        { "title": "Peso", "detail": "170 g" }
+      ]
+    },
     "iphone-duo": {
       "status": "borrador",
       "slides": [
