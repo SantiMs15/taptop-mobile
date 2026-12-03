@@ -394,6 +394,10 @@ function page_merchant_feed(): void
             if ($color !== null) {
                 $item['g:color'] = $color;
             }
+            // La capacidad va en talla: es lo que distingue las variantes de un mismo color en el grupo.
+            if (!empty($found['variant']['storage'])) {
+                $item['g:size'] = (string) $found['variant']['storage'];
+            }
             // Fotos extra: las de la galería de ese color (sin la principal ni el primer plano de la cámara).
             $gallery = $detail['client']['gallery'][$color !== null ? ($colorIndex[$color] ?? -1) : 0] ?? [];
             $extra = [];
