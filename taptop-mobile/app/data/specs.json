@@ -170,6 +170,41 @@
         { "title": "Software", "detail": "Android 16 con One UI; 7 años de actualizaciones" }
       ]
     },
+    "samsung-galaxy-z-fold8-ultra": {
+      "status": "borrador",
+      "slides": [
+        { "title": "Pantalla principal de 8 pulgadas", "image": null },
+        { "title": "Cámara principal de 200 MP", "image": null },
+        { "title": "Batería de 5000 mAh", "image": null }
+      ],
+      "specs": [
+        { "title": "Pantalla principal", "detail": "8,0\" Dynamic LTPO AMOLED 2X (2256 × 2504), 120 Hz, hasta 3000 nits" },
+        { "title": "Pantalla externa", "detail": "6,5\"" },
+        { "title": "Procesador", "detail": "Snapdragon 8 Elite Gen 5 (3 nm)" },
+        { "title": "Memoria", "detail": "12 GB o 16 GB de RAM según la versión" },
+        { "title": "Cámaras traseras", "detail": "Principal de 200 MP, ultra gran angular de 50 MP y telefoto de 10 MP (3x)" },
+        { "title": "Cámaras frontales", "detail": "Dos de 10 MP" },
+        { "title": "Batería", "detail": "5000 mAh; carga de 45 W e inalámbrica de 20 W (Qi2.2)" },
+        { "title": "Durabilidad", "detail": "Armor FlexHinge, Gorilla Glass Ceramic 3, IP48, 200.000 pliegues" },
+        { "title": "Medidas y peso", "detail": "Desplegado 158,4 × 143,2 × 4,1 mm; 215 g" }
+      ]
+    },
+    "samsung-galaxy-z-fold8": {
+      "status": "borrador",
+      "slides": [
+        { "title": "Pantalla principal de 7,6 pulgadas", "image": null },
+        { "title": "Cámara principal de 50 MP", "image": null },
+        { "title": "Batería de 4800 mAh", "image": null }
+      ],
+      "specs": [
+        { "title": "Pantalla principal", "detail": "7,6\" (4:3), hasta 3000 nits" },
+        { "title": "Pantalla externa", "detail": "5,5\"" },
+        { "title": "Cámaras traseras", "detail": "Principal de 50 MP y ultra gran angular de 50 MP" },
+        { "title": "Cámaras frontales", "detail": "Dos de 10 MP" },
+        { "title": "Batería", "detail": "4800 mAh; Super Fast Charging 2.0 y carga inalámbrica rápida" },
+        { "title": "Durabilidad", "detail": "Armor FlexHinge, Gorilla Glass Ceramic 3, IP48, 200.000 pliegues" }
+      ]
+    },
     "samsung-galaxy-z-flip8": {
       "status": "borrador",
       "slides": [

@@ -110,6 +110,7 @@ return [
         'airpods-4-cancelacion-activa-de-ruido',
         'ipad-pro-11-m5',
         // Reserva
+        'samsung-galaxy-z-fold8-ultra',
         'iphone-17',
         'apple-watch-ultra-4',
         'airpods-pro-3',
@@ -137,7 +138,7 @@ return [
     'catalog_lede' => 'Celulares, computadores, tabletas, relojes y audífonos de Apple y Samsung.',
     'brand_ledes' => [
         'apple' => 'iPhone, Mac, iPad, Apple Watch, AirPods y accesorios de Apple.',
-        'samsung' => 'Celulares Samsung Galaxy: plegables Z Fold y Z Flip y la línea Galaxy S.',
+        'samsung' => 'Celulares Samsung Galaxy: el plegable Z Flip y la línea Galaxy S.',
     ],
 
     // --- Analítica (vacíos = no se carga nada, ni se muestra el banner de cookies) ---
