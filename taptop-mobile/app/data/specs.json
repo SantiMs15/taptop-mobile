@@ -112,9 +112,9 @@
     "samsung-galaxy-s25-ultra": {
       "status": "borrador",
       "slides": [
-        { "title": "Pantalla de 6,9 pulgadas a 120 Hz", "image": null },
+        { "title": "Pantalla de 6,9 pulgadas a 120 Hz", "images": { "Gris azulado titanio": "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-frontal.webp", "Gris titanio": "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio-frontal.webp" } },
         { "title": "Snapdragon 8 Elite", "image": null },
-        { "title": "Cámara principal de 200 MP", "image": null },
+        { "title": "Cámara principal de 200 MP", "images": { "Gris azulado titanio": "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-camara.webp", "Gris titanio": "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio-camara.webp" } },
         { "title": "Batería de 5000 mAh", "image": null }
       ],
       "specs": [

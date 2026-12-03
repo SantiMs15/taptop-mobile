@@ -176,9 +176,9 @@
       "category": "samsung",
       "name": "Samsung Galaxy S25 Ultra",
       "colors": [
-        { "name": "Gris azulado titanio", "hex": "#A3B1C2", "image": null },
+        { "name": "Gris azulado titanio", "hex": "#A3B1C2", "image": "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio.webp" },
         { "name": "Negro titanio", "hex": "#2E3034", "image": null },
-        { "name": "Gris titanio", "hex": "#8E8C88", "image": null },
+        { "name": "Gris titanio", "hex": "#8E8C88", "image": "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio.webp" },
         { "name": "Blanco plata titanio", "hex": "#E2E1DC", "image": null }
       ],
       "variants": [
