@@ -70,7 +70,7 @@
       "variants": [
         { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4500000, "price_gateway": 4648000 },
         { "sku": "IP17PM-256-ESIM-PLA", "storage": "256 GB", "note": "eSIM", "color": "Plata", "price_cash": 4670000, "price_gateway": 4823000 },
-        { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4400000, "price_gateway": 4545000 },
+        { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4400000, "price_gateway": 4545000, "available": false },
         { "sku": "IP17PM-256-SIM-PLA", "storage": "256 GB", "note": "SIM física", "color": "Plata", "price_cash": 4400000, "price_gateway": 4545000, "available": false }
       ]
     },
