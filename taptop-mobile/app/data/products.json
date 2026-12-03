@@ -18,8 +18,8 @@
       "variants": [
         { "sku": "IP18PM-256", "storage": "256 GB", "color": null, "price_cash": 5400000, "price_gateway": 5577000 },
         { "sku": "IP18PM-256-BLK", "storage": "256 GB", "color": "Negro", "price_cash": 5050000, "price_gateway": 5216000 },
-        { "sku": "IP18PM-256-GLA", "storage": "256 GB", "color": "Glaciar", "price_cash": 5250000, "price_gateway": 5422000 },
-        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5300000, "price_gateway": 5474000 },
+        { "sku": "IP18PM-256-GLA", "storage": "256 GB", "color": "Glaciar", "price_cash": 5100000, "price_gateway": 5267000 },
+        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5100000, "price_gateway": 5267000 },
         { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5950000, "price_gateway": 6145000, "available": false },
         { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5830000, "price_gateway": 6021000 }
       ]
@@ -69,7 +69,7 @@
         { "name": "Lavanda", "hex": "#CFC3E3", "image": null }
       ],
       "variants": [
-        { "sku": "IP17-256", "storage": "256 GB", "color": null, "price_cash": 3320000, "price_gateway": 3429000 }
+        { "sku": "IP17-256", "storage": "256 GB", "color": null, "price_cash": 3450000, "price_gateway": 3564000 }
       ]
     },
     {
@@ -118,7 +118,7 @@
         { "name": "Blanco", "hex": "#F1F1F0", "image": null }
       ],
       "variants": [
-        { "sku": "SGS26U-256", "storage": "256 GB", "color": null, "price_cash": 3340000, "price_gateway": 3450000 },
+        { "sku": "SGS26U-256", "storage": "256 GB", "color": null, "price_cash": 3600000, "price_gateway": 3719000 },
         { "sku": "SGS26U-512", "storage": "512 GB", "color": null, "price_cash": 3830000, "price_gateway": 3956000 }
       ]
     },
@@ -154,7 +154,7 @@
       ],
       "variants": [
         { "sku": "SGS25U-256", "storage": "256 GB", "color": null, "price_cash": 2900000, "price_gateway": 2996000, "available": false },
-        { "sku": "SGS25U-512", "storage": "512 GB", "color": null, "price_cash": 3150000, "price_gateway": 3254000 }
+        { "sku": "SGS25U-512", "storage": "512 GB", "color": null, "price_cash": 3300000, "price_gateway": 3409000 }
       ]
     },
     {
@@ -164,7 +164,7 @@
       "name": "MacBook Neo",
       "colors": [ { "name": "Amarillo cítrico", "hex": "#DEDE82", "image": "/assets/images/products/macbook-neo-amarillo-citrico.webp" }, { "name": "Índigo", "hex": "#48546E", "image": "/assets/images/products/macbook-neo-indigo.webp" } ],
       "variants": [
-        { "sku": "MBNEO-512", "storage": "512 GB", "color": null, "price_cash": 3150000, "price_gateway": 3254000 }
+        { "sku": "MBNEO-512", "storage": "512 GB", "color": null, "price_cash": 3100000, "price_gateway": 3202000 }
       ]
     },
     {
@@ -183,7 +183,7 @@
         { "name": "Blanco estrella", "hex": "#EFE8DC", "image": "/assets/images/products/macbook-air-m5-blanco-estrella.webp" }
       ],
       "variants": [
-        { "sku": "MBA-M5-16-512", "storage": "16 GB / 512 GB", "color": null, "price_cash": 4450000, "price_gateway": 4596000 },
+        { "sku": "MBA-M5-16-512", "storage": "16 GB / 512 GB", "color": null, "price_cash": 4350000, "price_gateway": 4493000 },
         { "sku": "MBA-M5-16-1TB", "storage": "16 GB / 1 TB", "color": null, "price_cash": 5150000, "price_gateway": 5319000 },
         { "sku": "MBA-M5-24-1TB", "storage": "24 GB / 1 TB", "color": null, "price_cash": 6050000, "price_gateway": 6248000 }
       ]
@@ -249,7 +249,7 @@
         { "name": "Plata", "hex": "#E2E3E5", "image": null, "available": false }
       ],
       "variants": [
-        { "sku": "IPADA16-128", "storage": "128 GB", "color": null, "price_cash": 1750000, "price_gateway": 1808000 }
+        { "sku": "IPADA16-128", "storage": "128 GB", "color": null, "price_cash": 1890000, "price_gateway": 1953000 }
       ]
     },
     {
@@ -317,7 +317,7 @@
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco.webp" }
       ],
       "variants": [
-        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 610000, "price_gateway": 631000 }
+        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 580000, "price_gateway": 600000 }
       ]
     },
     {
