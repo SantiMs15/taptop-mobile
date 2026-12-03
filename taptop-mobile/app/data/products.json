@@ -11,17 +11,19 @@
       "name": "iPhone 18 Pro Max",
       "colors": [
         { "name": "Negro", "hex": "#2A2B2E", "image": "/assets/images/products/iphone-18-pro-max-negro.webp" },
-        { "name": "Plata", "hex": "#DADBDD", "image": "/assets/images/products/iphone-18-pro-max-plata.webp", "available": false },
+        { "name": "Plata", "hex": "#DADBDD", "image": "/assets/images/products/iphone-18-pro-max-plata.webp" },
         { "name": "Glaciar", "hex": "#CFE1EA", "image": "/assets/images/products/iphone-18-pro-max-glaciar.webp" },
         { "name": "Borgoña", "hex": "#6A2433", "image": "/assets/images/products/iphone-18-pro-max-borgona.webp" }
       ],
       "variants": [
         { "sku": "IP18PM-256", "storage": "256 GB", "color": null, "price_cash": 5400000, "price_gateway": 5577000 },
         { "sku": "IP18PM-256-BLK", "storage": "256 GB", "color": "Negro", "price_cash": 5050000, "price_gateway": 5216000 },
+        { "sku": "IP18PM-256-PLA", "storage": "256 GB", "color": "Plata", "price_cash": 5050000, "price_gateway": 5216000 },
         { "sku": "IP18PM-256-GLA", "storage": "256 GB", "color": "Glaciar", "price_cash": 5100000, "price_gateway": 5267000 },
         { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5100000, "price_gateway": 5267000 },
-        { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5950000, "price_gateway": 6145000, "available": false },
-        { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5830000, "price_gateway": 6021000 }
+        { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5850000, "price_gateway": 6042000 },
+        { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5850000, "price_gateway": 6042000 },
+        { "sku": "IP18PM-1TB", "storage": "1 TB", "color": null, "price_cash": 7000000, "price_gateway": 7229000 }
       ]
     },
     {
@@ -41,18 +43,31 @@
       ]
     },
     {
+      "slug": "iphone-duo",
+      "brand": "apple",
+      "category": "iphone",
+      "name": "iPhone Duo",
+      "colors": [],
+      "variants": [
+        { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 7950000, "price_gateway": 8210000 },
+        { "sku": "IPDUO-512", "storage": "512 GB", "color": null, "price_cash": 8950000, "price_gateway": 9243000 }
+      ]
+    },
+    {
       "slug": "iphone-17-pro-max",
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 17 Pro Max",
       "colors": [
-        { "name": "Plata", "hex": "#DCDDDF", "image": null, "available": false },
+        { "name": "Plata", "hex": "#DCDDDF", "image": null },
         { "name": "Naranja cósmico", "hex": "#E5793B", "image": "/assets/images/products/iphone-17-pro-max-naranja-cosmico.webp" },
         { "name": "Azul profundo", "hex": "#2E3B57", "image": "/assets/images/products/iphone-17-pro-max-azul-profundo.webp" }
       ],
       "variants": [
-        { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4250000, "price_gateway": 4390000 },
-        { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4300000, "price_gateway": 4441000 }
+        { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4500000, "price_gateway": 4648000 },
+        { "sku": "IP17PM-256-ESIM-PLA", "storage": "256 GB", "note": "eSIM", "color": "Plata", "price_cash": 4670000, "price_gateway": 4823000 },
+        { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4400000, "price_gateway": 4545000 },
+        { "sku": "IP17PM-256-SIM-PLA", "storage": "256 GB", "note": "SIM física", "color": "Plata", "price_cash": 4400000, "price_gateway": 4545000, "available": false }
       ]
     },
     {
