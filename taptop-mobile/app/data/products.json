@@ -95,8 +95,8 @@
       "category": "iphone",
       "name": "iPhone 16",
       "colors": [
-        { "name": "Negro", "hex": "#3B3D40", "image": null },
-        { "name": "Blanco", "hex": "#F2F1EC", "image": null },
+        { "name": "Negro", "hex": "#3B3D40", "image": null, "available": false },
+        { "name": "Blanco", "hex": "#F2F1EC", "image": null, "available": false },
         { "name": "Rosa", "hex": "#F2B8CF", "image": null },
         { "name": "Verde azulado", "hex": "#A6CFC8", "image": null },
         { "name": "Ultramar", "hex": "#8C9BF2", "image": null }
