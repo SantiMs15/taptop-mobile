@@ -62,7 +62,7 @@
       "category": "iphone",
       "name": "iPhone 17 Pro Max",
       "colors": [
-        { "name": "Plata", "hex": "#DCDDDF", "image": null },
+        { "name": "Plata", "hex": "#DCDDDF", "image": "/assets/images/products/iphone-17-pro-max-plata.webp" },
         { "name": "Naranja cósmico", "hex": "#E5793B", "image": "/assets/images/products/iphone-17-pro-max-naranja-cosmico.webp" },
         { "name": "Azul profundo", "hex": "#2E3B57", "image": "/assets/images/products/iphone-17-pro-max-azul-profundo.webp" }
       ],
