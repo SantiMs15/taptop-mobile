@@ -657,7 +657,11 @@ function breadcrumb_jsonld(array $items): array
     return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
 }
 
-/** Product + AggregateOffer (precio en línea, COP: el que cualquiera paga; igual al feed de Google Merchant). */
+/**
+ * Product + AggregateOffer (precio en línea, COP: el que cualquiera paga; igual al feed de Google Merchant).
+ * Con ?config= y ?color= (los enlaces del feed) publica un Offer de esa variante exacta: Merchant lee
+ * la página con sus actualizaciones automáticas y, si el schema dice otro precio o stock, pisa el feed.
+ */
 function product_jsonld(array $product, array $detail, string $description): array
 {
     $images = [];
@@ -682,7 +686,22 @@ function product_jsonld(array $product, array $detail, string $description): arr
     if ($images !== []) {
         $data['image'] = array_values(array_unique($images));
     }
-    if ($prices !== []) {
+    $entry = selected_feed_entry($product, $detail);
+    if ($entry !== null) {
+        $prices = [(int) $entry['gw']];
+        $data['sku'] = $entry['id'];
+        $data['offers'] = [
+            '@type' => 'Offer',
+            'sku' => $entry['id'],
+            'priceCurrency' => 'COP',
+            'price' => (int) $entry['gw'],
+            'availability' => $entry['available'] ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            'itemCondition' => 'https://schema.org/NewCondition',
+            'url' => product_share_url($product, $entry['color'], $entry['sku']),
+            'seller' => ['@type' => 'Organization', 'name' => (string) config('business_name')],
+            'hasMerchantReturnPolicy' => merchant_return_policy_jsonld(),
+        ];
+    } elseif ($prices !== []) {
         $data['offers'] = [
             '@type' => 'AggregateOffer',
             'priceCurrency' => 'COP',
@@ -695,6 +714,8 @@ function product_jsonld(array $product, array $detail, string $description): arr
             'seller' => ['@type' => 'Organization', 'name' => (string) config('business_name')],
             'hasMerchantReturnPolicy' => merchant_return_policy_jsonld(),
         ];
+    }
+    if (isset($data['offers'])) {
         // Gratis si todo el rango supera el mínimo; shipping_cost si todo está por debajo;
         // un rango que cruza el umbral no publica tarifa (sería falsa para parte de las variantes).
         $min = (int) config('free_shipping_min');
@@ -718,6 +739,30 @@ function product_jsonld(array $product, array $detail, string $description): arr
         }
     }
     return $data;
+}
+
+/**
+ * La entrada del feed que piden ?config= (SKU) y ?color= en la URL, con el mismo id que en el feed;
+ * null si la URL no trae una variante completa y válida.
+ */
+function selected_feed_entry(array $product, array $detail): ?array
+{
+    $sku = is_string($_GET['config'] ?? null) ? $_GET['config'] : '';
+    if ($sku === '') {
+        return null;
+    }
+    $colorParam = is_string($_GET['color'] ?? null) ? $_GET['color'] : '';
+    $entries = $detail['client']['m'];
+    $skuCount = array_count_values(array_column($entries, 'sku'));
+    foreach ($entries as $entry) {
+        $color = $entry['color'];
+        if ($entry['sku'] !== $sku || ($color === null ? $colorParam !== '' : color_slug($color) !== $colorParam)) {
+            continue;
+        }
+        $entry['id'] = $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : '');
+        return $entry;
+    }
+    return null;
 }
 
 /** Retracto del art. 47 Ley 1480: días desde la entrega, devolución por envío (la paga el cliente). */
