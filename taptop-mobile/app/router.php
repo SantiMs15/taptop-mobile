@@ -346,6 +346,16 @@ function page_sitemap(): void
 }
 
 /**
+ * Versión cuadrada para Merchant (tools/build-feed-images.py) si existe; si no, la foto de la ficha.
+ * Google Shopping recorta las fotos verticales en su tarjeta cuadrada.
+ */
+function feed_image(string $path): string
+{
+    $square = preg_replace('#^/assets/images/products/(.+)\.webp$#', '/assets/images/feed/$1.jpg', $path);
+    return $square !== null && $square !== $path && is_file(PUBLIC_PATH . $square) ? $square : $path;
+}
+
+/**
  * /feeds/google-merchant.xml: feed RSS 2.0 de Google Merchant Center, un ítem por variante × color
  * (lo mismo que se puede comprar). Precio = precio en línea, igual al schema de la ficha; el enlace
  * abre la ficha en esa variante (?color= y ?config=). Ítems sin foto se omiten (Merchant los rechaza).
@@ -381,7 +391,7 @@ function page_merchant_feed(): void
                 'title' => product_variant_label($product, $color, $found['variant']),
                 'description' => $description,
                 'link' => product_share_url($product, $color, $entry['sku']),
-                'g:image_link' => absolute_url($image),
+                'g:image_link' => absolute_url(feed_image($image)),
                 'g:availability' => $entry['available'] ? 'in_stock' : 'out_of_stock',
                 'g:price' => $entry['gw'] . ' COP',
                 'g:condition' => 'new',
@@ -403,7 +413,7 @@ function page_merchant_feed(): void
             $extra = [];
             foreach ($gallery as $photo) {
                 if ($photo['src'] !== $image && count($extra) < 10) {
-                    $extra[] = absolute_url($photo['src']);
+                    $extra[] = absolute_url(feed_image($photo['src']));
                 }
             }
             if ($extra !== []) {
