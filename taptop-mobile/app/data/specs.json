@@ -37,10 +37,10 @@
     "iphone-17": {
       "status": "borrador",
       "slides": [
-        { "title": "Pantalla de 6,3 pulgadas a 120 Hz", "image": null },
-        { "title": "Chip A19", "images": { "Negro": "/assets/images/products/iphone-17-negro-frontal.webp", "Blanco": "/assets/images/products/iphone-17-blanco-frontal.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina-frontal.webp", "Salvia": "/assets/images/products/iphone-17-salvia-frontal.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda-frontal.webp" } },
+        { "title": "Pantalla de 6,3 pulgadas a 120 Hz", "images": { "Negro": "/assets/images/products/iphone-17-negro-frontal.webp", "Blanco": "/assets/images/products/iphone-17-blanco-frontal.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina-frontal.webp", "Salvia": "/assets/images/products/iphone-17-salvia-frontal.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda-frontal.webp" } },
+        { "title": "Chip A19", "images": { "Negro": "/assets/images/products/iphone-17-negro-trasera.webp", "Blanco": "/assets/images/products/iphone-17-blanco-trasera.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina-trasera.webp", "Salvia": "/assets/images/products/iphone-17-salvia-trasera.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda-trasera.webp" } },
         { "title": "Cámara Fusion de 48 MP", "images": { "Negro": "/assets/images/products/iphone-17-negro-camara.webp", "Blanco": "/assets/images/products/iphone-17-blanco-camara.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina-camara.webp", "Salvia": "/assets/images/products/iphone-17-salvia-camara.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda-camara.webp" } },
-        { "title": "Hasta 30 h de video", "images": { "Negro": "/assets/images/products/iphone-17-negro-trasera.webp", "Blanco": "/assets/images/products/iphone-17-blanco-trasera.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina-trasera.webp", "Salvia": "/assets/images/products/iphone-17-salvia-trasera.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda-trasera.webp" } }
+        { "title": "Hasta 30 h de video", "images": { "Negro": "/assets/images/products/iphone-17-negro.webp", "Blanco": "/assets/images/products/iphone-17-blanco.webp", "Azul neblina": "/assets/images/products/iphone-17-azul-neblina.webp", "Salvia": "/assets/images/products/iphone-17-salvia.webp", "Lavanda": "/assets/images/products/iphone-17-lavanda.webp" } }
       ],
       "specs": [
         { "title": "Pantalla", "detail": "6,3\" OLED Super Retina XDR, 2622 × 1206, 460 ppi, 120 Hz, siempre activa, Dynamic Island" },
