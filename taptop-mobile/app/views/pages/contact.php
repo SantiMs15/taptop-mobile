@@ -28,6 +28,12 @@ $zones = (array) config('shipping_zones', []);
       <dt><?= icon('instagram', 'icon') ?>Instagram</dt>
       <dd><a href="<?= e(config('instagram_url')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram de <?= e($business) ?>"><?= instagram_is_provisional() ? 'Síguenos en Instagram' : e('@' . basename((string) parse_url((string) config('instagram_url'), PHP_URL_PATH))) ?></a></dd>
     </div>
+    <?php if ((string) config('google_review_url', '') !== ''): ?>
+    <div class="contact__item">
+      <dt><?= icon('star', 'icon') ?>Reseñas</dt>
+      <dd><a href="<?= e(config('google_review_url')) ?>" target="_blank" rel="noopener noreferrer">¿Ya compraste? Déjanos tu reseña en Google</a></dd>
+    </div>
+    <?php endif; ?>
     <div class="contact__item">
       <dt><?= icon('pin', 'icon') ?>Tienda</dt>
       <dd>100 % en línea, sin local físico. Enviamos a toda Colombia.</dd>

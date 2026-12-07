@@ -699,6 +699,15 @@ ob_start();
 $tipsOut = (string) ob_get_clean();
 expect(str_contains($tipsOut, 'href="/tips/prueba"'), 'tips: lista enlaza al artículo');
 
+// --- Perfil de Empresa de Google ------------------------------------------------------
+$orgSameAs = organization_jsonld()['sameAs'] ?? [];
+expect(in_array(config('google_profile_url'), $orgSameAs, true), 'schema: Organization enlaza el Perfil de Empresa de Google (sameAs)', $orgSameAs);
+expect(!array_key_exists('address', organization_jsonld()), 'schema: sin dirección (negocio de zona de servicio)');
+ob_start();
+@page_contact();
+$contactOut = (string) ob_get_clean();
+expect(substr_count($contactOut, 'href="' . e(config('google_review_url')) . '"') === 2, 'contacto y footer: enlace para dejar reseña en Google');
+
 // --- Productos genéricos: sin sello de original ni marca en el schema -------------------
 ob_start();
 @page_product('adaptador-apple-sin-nfc');

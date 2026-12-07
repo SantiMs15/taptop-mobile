@@ -495,8 +495,15 @@ function organization_jsonld(): array
     if (!is_placeholder(config('business_legal_name'))) {
         $data['legalName'] = (string) config('business_legal_name');
     }
+    $sameAs = [];
     if (!instagram_is_provisional()) {
-        $data['sameAs'] = [(string) config('instagram_url')];
+        $sameAs[] = (string) config('instagram_url');
+    }
+    if ((string) config('google_profile_url', '') !== '') {
+        $sameAs[] = (string) config('google_profile_url');
+    }
+    if ($sameAs !== []) {
+        $data['sameAs'] = $sameAs;
     }
     return $data;
 }

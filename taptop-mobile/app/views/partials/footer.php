@@ -51,6 +51,13 @@ $hours = config_text('support_hours_label');
             <?= icon('instagram', 'icon') ?><span>Instagram</span>
           </a>
         </li>
+        <?php if ((string) config('google_review_url', '') !== ''): ?>
+        <li>
+          <a href="<?= e(config('google_review_url')) ?>" target="_blank" rel="noopener noreferrer">
+            <?= icon('star', 'icon') ?><span>Reseñas en Google</span>
+          </a>
+        </li>
+        <?php endif; ?>
       </ul>
     </div>
   </div>
