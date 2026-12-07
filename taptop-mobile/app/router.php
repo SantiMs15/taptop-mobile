@@ -1,12 +1,14 @@
 <?php
 /**
  * Enrutador: resuelve la ruta y prepara los datos de cada vista.
- * Rutas: /, /productos, /productos/{slug}, /contacto, /garantia, /terminos, /privacidad,
+ * Rutas: /, /productos, /productos/{slug}, /tips, /tips/{slug}, /contacto, /garantia, /terminos, /privacidad,
  * /robots.txt, /sitemap.xml y /llms.txt.
  * SPIKE Wompi: /pago/envio, /pago/resultado y /webhooks/wompi (ver helpers/payments.php). Todo lo demás responde 404 real.
  */
 
 declare(strict_types=1);
+
+require_once APP_PATH . '/content/tips.php';
 
 const POLICY_PAGES = ['garantia', 'terminos', 'privacidad'];
 
@@ -71,6 +73,8 @@ function dispatch(string $method, string $uri): void
         page_cart();
     } elseif ($path === '/tips') {
         page_tips();
+    } elseif (preg_match('#^/tips/([a-z0-9]+(?:-[a-z0-9]+)*)$#', $path, $match) === 1) {
+        page_tip($match[1]);
     } elseif ($path === '/contacto') {
         page_contact();
     } elseif (in_array(ltrim($path, '/'), POLICY_PAGES, true)) {
@@ -130,7 +134,6 @@ function page_meta(string $id, ?string $title, string $path, array $scripts = []
 
 function page_home(): void
 {
-    require_once APP_PATH . '/content/tips.php';
     $presenter = product_presenter();
     $featured = [];
     foreach (product_repository()->findMany((array) config('home_featured', [])) as $product) {
@@ -251,14 +254,80 @@ function page_product(string $slug): void
         'seo_intro' => $product['seo_intro'] ?? null,
         'nav_category' => $navCategory,
         'changed' => isset($_GET['cambio']),
+        'tips' => tips_for_product($slug),
     ]);
 }
 
-/** /tips: por ahora vacía y fuera de Google (noindex, sin sitemap) hasta que tenga artículos. */
+/** /tips: lista de artículos. Sin artículos queda fuera de Google (noindex y fuera del sitemap). */
 function page_tips(): void
 {
+    $tips = tip_all();
+    $extra = [
+        'description' => seo_clip('Guías para comprar celulares y tecnología Apple y Samsung en Colombia: precios, comparativas y cómo sacarle provecho a tu equipo.'),
+        'jsonld' => [breadcrumb_jsonld([['Inicio', '/'], ['Tips', '/tips']])],
+    ];
+    if ($tips === []) {
+        $extra['noindex'] = true;
+    }
     render_page('tips', [
-        'meta' => page_meta('tips', 'Tips', '/tips', [], ['noindex' => true]),
+        'meta' => page_meta('tips', 'Tips y guías de tecnología Apple y Samsung', '/tips', [], $extra),
+        'tips' => $tips,
+    ]);
+}
+
+/** /tips/{slug}: artículo con tarjetas de producto en vivo, preguntas frecuentes y artículos relacionados. */
+function page_tip(string $slug): void
+{
+    $tip = tip_find($slug);
+    if ($tip === null) {
+        page_not_found();
+        return;
+    }
+    $presenter = product_presenter();
+    $repository = product_repository();
+    $blocks = [];
+    $hasCards = false;
+    foreach ($tip['blocks'] as $block) {
+        if (isset($block['products'])) {
+            $cards = [];
+            foreach ($repository->findMany($block['products']) as $product) {
+                $card = $presenter->card($product, 'tips');
+                if ($card !== null) {
+                    $cards[] = $card;
+                }
+            }
+            if ($cards === []) {
+                continue;
+            }
+            $block = ['products' => $cards];
+            $hasCards = true;
+        }
+        $blocks[] = $block;
+    }
+    $related = [];
+    foreach ((array) ($tip['related'] ?? []) as $relatedSlug) {
+        $other = $relatedSlug !== $slug ? tip_find((string) $relatedSlug) : null;
+        if ($other !== null) {
+            $related[] = $other;
+        }
+    }
+    $full = $tip['seo_title'] . ' | ' . config('business_name');
+    $faq = faq_jsonld((array) ($tip['faq'] ?? []));
+    render_page('tip', [
+        'meta' => page_meta('tip', $tip['title'], '/tips/' . $slug, $hasCards ? ['color-swatches.js'] : [], array_filter([
+            'title' => mb_strlen($full) <= 65 ? $full : $tip['seo_title'],
+            'description' => $tip['description'],
+            'og_type' => 'article',
+            'og_image' => tip_image($tip),
+            'jsonld' => array_values(array_filter([
+                tip_jsonld($tip),
+                $faq,
+                breadcrumb_jsonld([['Inicio', '/'], ['Tips', '/tips'], [$tip['title'], '/tips/' . $slug]]),
+            ])),
+        ])),
+        'tip' => $tip,
+        'blocks' => $blocks,
+        'related' => $related,
     ]);
 }
 
@@ -334,14 +403,23 @@ function page_sitemap(): void
     foreach (product_repository()->all() as $product) {
         $paths[] = '/productos/' . $product['slug'];
     }
+    $urls = array_map(static fn (string $path): array => [$path, $lastmod], $paths);
+    // Tips: solo con artículos; cada uno con su fecha de actualización (tip_all va del más reciente).
+    $tips = tip_all();
+    if ($tips !== []) {
+        $urls[] = ['/tips', $tips[0]['updated']];
+        foreach ($tips as $tip) {
+            $urls[] = ['/tips/' . $tip['slug'], $tip['updated']];
+        }
+    }
     header('Content-Type: application/xml; charset=UTF-8');
     if (is_noindex()) {
         header('X-Robots-Tag: noindex, nofollow');
     }
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach ($paths as $path) {
-        echo '  <url><loc>' . e(absolute_url($path)) . '</loc><lastmod>' . $lastmod . '</lastmod></url>' . "\n";
+    foreach ($urls as [$path, $date]) {
+        echo '  <url><loc>' . e(absolute_url($path)) . '</loc><lastmod>' . e($date) . '</lastmod></url>' . "\n";
     }
     echo '</urlset>' . "\n";
 }
@@ -547,6 +625,15 @@ function page_llms(): void
                 . llms_product_summary($product);
         }
     }
+    $tips = tip_all();
+    if ($tips !== []) {
+        $lines[] = '';
+        $lines[] = '## Tips';
+        $lines[] = '';
+        foreach ($tips as $tip) {
+            $lines[] = '- [' . $tip['title'] . '](' . absolute_url('/tips/' . $tip['slug']) . ')';
+        }
+    }
     $lines[] = '';
     $lines[] = '## Políticas y contacto';
     $lines[] = '';
@@ -670,6 +757,56 @@ function breadcrumb_jsonld(array $items): array
         $list[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => absolute_url($path)];
     }
     return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
+}
+
+/** Foto principal (URL absoluta) del primer producto del artículo, o null si no muestra productos. */
+function tip_image(array $tip): ?string
+{
+    foreach (tip_product_slugs($tip) as $slug) {
+        $product = product_repository()->findBySlug($slug);
+        if ($product !== null) {
+            $image = product_presenter()->detail($product)['media']['image'] ?? null;
+            return is_string($image) && $image !== '' ? absolute_url($image) : null;
+        }
+    }
+    return null;
+}
+
+/** Article de un tip: autor y editor = la tienda; image solo si el artículo muestra productos. */
+function tip_jsonld(array $tip): array
+{
+    $organization = ['@type' => 'Organization', 'name' => (string) config('business_name'), 'url' => absolute_url('/')];
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => (string) $tip['title'],
+        'description' => (string) $tip['description'],
+        'datePublished' => (string) $tip['published'],
+        'dateModified' => (string) $tip['updated'],
+        'inLanguage' => 'es-CO',
+        'mainEntityOfPage' => absolute_url('/tips/' . $tip['slug']),
+        'author' => $organization,
+        'publisher' => $organization + ['logo' => ['@type' => 'ImageObject', 'url' => absolute_url(asset('images/brand/logo-mark-512.png'))]],
+    ];
+    $image = tip_image($tip);
+    if ($image !== null) {
+        $data['image'] = $image;
+    }
+    return $data;
+}
+
+/** FAQPage a partir de [['q', 'a'], …] (tokens resueltos, texto plano), o null si no hay preguntas. */
+function faq_jsonld(array $faq): ?array
+{
+    $items = [];
+    foreach ($faq as $item) {
+        $items[] = [
+            '@type' => 'Question',
+            'name' => tip_plain((string) $item['q']),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => tip_plain((string) $item['a'])],
+        ];
+    }
+    return $items === [] ? null : ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items];
 }
 
 /**

@@ -59,8 +59,8 @@ $indexCategories = array_filter($categories, static fn (array $item): bool => $i
   <div class="container tips__inner">
     <header class="tips__head">
       <p class="tips__eyebrow">Tips</p>
-      <h2 class="section-title tips__title" id="tips-title">Antes de comprar tu celular</h2>
-      <p class="tips__lede">Capacidad, batería, pantalla y cómo saber si es original.</p>
+      <h2 class="section-title tips__title" id="tips-title">Guías antes de comprar</h2>
+      <p class="tips__lede">Precios, comparativas y cómo sacarle provecho a tu equipo.</p>
     </header>
     <ol class="tips__grid">
       <?php foreach ($tips as $i => $tip): ?>

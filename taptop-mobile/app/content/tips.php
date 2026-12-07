@@ -301,6 +301,12 @@ function tip_inline(string $text): string
     }, e($text));
 }
 
+/** Texto plano con los tokens resueltos (schema): sin etiquetas ni entidades HTML. */
+function tip_plain(string $text): string
+{
+    return html_entity_decode(strip_tags(tip_inline($text)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
 /** @return list<array> artículos (más recientes primero) que muestran el producto */
 function tips_for_product(string $slug, int $max = 3): array
 {

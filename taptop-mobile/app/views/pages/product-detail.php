@@ -97,6 +97,17 @@ $ctaTrack = $product['track'] + [
   </div>
 </section>
 
+<?php if (!empty($tips)): ?>
+<section class="container section tip-links" aria-labelledby="tip-links-title">
+  <h2 class="section-title tip-links__title" id="tip-links-title">Tips relacionados</h2>
+  <ul class="tip-list">
+    <?php foreach ($tips as $tip): ?>
+    <li><?php partial('tip-card', ['tip' => $tip, 'heading' => 'h3']); ?></li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+<?php endif; ?>
+
 <span hidden data-track-onload<?= track_attrs('view_item', $product['track'] + [
     'color' => $current['color'],
     'storage' => $current['storage'],

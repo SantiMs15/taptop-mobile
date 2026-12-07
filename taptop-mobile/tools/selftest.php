@@ -655,5 +655,41 @@ foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
     expect(tip_validate([$plainKey => 'Hola {precio:iphone-17-pro-max}'] + $tipOk) !== [], "tips: token en $plainKey es error");
 }
 
+// --- Tips: páginas, schema, sitemap y enlaces ---
+config_override('tips_dir', __DIR__ . '/fixtures/tips');
+$a = tip_jsonld(tip_find('prueba'));
+expect($a['@type'] === 'Article' && $a['headline'] === 'Prueba' && $a['datePublished'] === '2026-12-06' && ($a['publisher']['name'] ?? null) === config('business_name'), 'tips: schema Article');
+expect(str_starts_with((string) ($a['image'] ?? ''), 'http') && $a['mainEntityOfPage'] === absolute_url('/tips/prueba'), 'tips: Article con imagen absoluta y URL', $a);
+expect(!array_key_exists('image', tip_jsonld(['products' => [], 'blocks' => [['p' => 'x']]] + tip_find('prueba'))), 'tips: Article sin productos no trae image');
+expect(faq_jsonld([]) === null && faq_jsonld([['q' => '¿X?', 'a' => 'Y']])['mainEntity'][0]['name'] === '¿X?', 'tips: schema FAQPage');
+expect(!str_contains(json_encode(faq_jsonld(tip_find('prueba')['faq'])), '{precio'), 'tips: FAQPage sin tokens crudos');
+expect(count(tips_for_product('iphone-17-pro-max')) === 1 && tips_for_product('ipad-a16') === [], 'tips: relacionados por producto');
+expect(home_tips()[0]['href'] === '/tips/prueba', 'tips: home enlaza al artículo');
+ob_start();
+@page_sitemap(); // @: en CLI ya hubo salida y header() avisa.
+$sitemapOut = (string) ob_get_clean();
+expect(str_contains($sitemapOut, '<loc>' . e(absolute_url('/tips')) . '</loc>') && str_contains($sitemapOut, '<loc>' . e(absolute_url('/tips/prueba')) . '</loc><lastmod>2026-12-06</lastmod>'), 'tips: sitemap con /tips y el artículo');
+ob_start();
+@page_llms();
+$llmsOut = (string) ob_get_clean();
+expect(str_contains($llmsOut, "## Tips\n") && str_contains($llmsOut, '- [Prueba](' . absolute_url('/tips/prueba') . ')'), 'tips: llms.txt lista los artículos');
+ob_start();
+@page_tip('prueba');
+$tipOut = (string) ob_get_clean();
+expect(str_contains($tipOut, '>Prueba</h1>') && str_contains($tipOut, '<details') && str_contains($tipOut, 'class="card') && !str_contains($tipOut, '{precio') && str_contains($tipOut, 'FAQPage'), 'tips: página del artículo');
+ob_start();
+@page_tips();
+$tipsOut = (string) ob_get_clean();
+expect(str_contains($tipsOut, 'href="/tips/prueba"'), 'tips: lista enlaza al artículo');
+$tipsEmpty = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
+mkdir($tipsEmpty);
+config_override('tips_dir', $tipsEmpty);
+ob_start();
+@page_sitemap();
+$sitemapOut = (string) ob_get_clean();
+expect(!str_contains($sitemapOut, '/tips<'), 'tips: sin artículos, /tips fuera del sitemap');
+rmdir($tipsEmpty);
+config_override('tips_dir', APP_PATH . '/content/tips');
+
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);
