@@ -33,7 +33,17 @@
         { "title": "Diseño ultradelgado", "images": { "Blanco estrella": "/assets/images/products/iphone-duo-blanco-estrella-lateral.webp", "Cielo nocturno": "/assets/images/products/iphone-duo-cielo-nocturno-lateral.webp" } }
       ],
       "specs": [
-        { "title": "SIM", "detail": "Solo eSIM (sin SIM física)" }
+        { "title": "Pantalla", "detail": "Interna plegable OLED de 7,6\", 1878 × 2670, 430 ppi; externa OLED de 5,4\", 1398 × 2034, 460 ppi" },
+        { "title": "Chip", "detail": "A20 Pro, CPU de 6 núcleos (2 de alto rendimiento y 4 de eficiencia), GPU de 7 núcleos con Neural Accelerators" },
+        { "title": "Cámara trasera", "detail": "Fusion principal de 48 MP (ƒ/1,6) y Fusion ultra gran angular de 48 MP (ƒ/2,2, 120°); también permite teleobjetivo de calidad óptica 2x de 12 MP" },
+        { "title": "Cámara frontal", "detail": "Center Stage de 12 MP en la pantalla externa y cámara FaceTime bajo la pantalla interna" },
+        { "title": "Batería", "detail": "Hasta 24 h de uso; carga rápida al 50 % en unos 20 min con adaptador de 60 W" },
+        { "title": "Conectividad", "detail": "5G, Wi-Fi 7, Bluetooth 6, NFC" },
+        { "title": "SIM", "detail": "Solo eSIM (sin SIM física)" },
+        { "title": "Resistencia", "detail": "IP68 (hasta 6 m durante 30 min)" },
+        { "title": "Puerto", "detail": "USB-C (USB 3, hasta 10 Gb/s)" },
+        { "title": "Peso", "detail": "254 g" },
+        { "title": "Medidas", "detail": "Abierto: 164,6 × 117,8 × 5,2 mm; cerrado: 84,1 × 117,8 × 11,3 mm" }
       ]
     },
     "iphone-17": {
@@ -170,12 +180,15 @@
         { "title": "Batería de 4300 mAh", "images": { "Crema": "/assets/images/products/samsung-galaxy-z-flip8-crema-lateral.webp", "Grafito": "/assets/images/products/samsung-galaxy-z-flip8-grafito-lateral.webp", "Menta": "/assets/images/products/samsung-galaxy-z-flip8-menta-lateral.webp", "Rosa": "/assets/images/products/samsung-galaxy-z-flip8-rosa-lateral.webp" } }
       ],
       "specs": [
-        { "title": "Pantalla principal", "detail": "6,7\"" },
+        { "title": "Pantalla principal", "detail": "6,9\"" },
         { "title": "Pantalla externa", "detail": "FlexWindow de 4,1\"" },
         { "title": "Cámaras traseras", "detail": "Principal de 50 MP y ultra gran angular de 12 MP" },
         { "title": "Cámara frontal", "detail": "10 MP" },
-        { "title": "Batería", "detail": "4300 mAh; Super Fast Charging y carga inalámbrica rápida 2.0" },
-        { "title": "Durabilidad", "detail": "Armor FlexHinge, Advanced Armor Aluminum, IP48, 200.000 pliegues" }
+        { "title": "Batería", "detail": "4300 mAh, hasta 31 h de video; Super Fast Charging y carga inalámbrica rápida 2.0" },
+        { "title": "Durabilidad", "detail": "Armor FlexHinge, Advanced Armor Aluminum, IP48, 200.000 pliegues" },
+        { "title": "Conectividad", "detail": "Wi-Fi 7, Bluetooth 5.4, NFC" },
+        { "title": "Puerto", "detail": "USB-C (USB 3.2 Gen 1)" },
+        { "title": "Medidas y peso", "detail": "Desplegado: 166,9 × 75,4 × 6,1 mm; plegado: 85,7 × 75,4 × 13,1 mm; 180 g" }
       ]
     },
     "airpods-pro-3": {
@@ -315,7 +328,18 @@
         { "title": "Chip M4", "images": { "Gris espacial": "/assets/images/products/ipad-air-11-m4-gris-espacial-trasera.webp", "Azul": "/assets/images/products/ipad-air-11-m4-azul-trasera.webp", "Morado": "/assets/images/products/ipad-air-11-m4-morado-trasera.webp", "Blanco estelar": "/assets/images/products/ipad-air-11-m4-blanco-estelar-trasera.webp" } },
         { "title": "Pantalla Liquid Retina de 11 pulgadas", "images": { "Gris espacial": "/assets/images/products/ipad-air-11-m4-gris-espacial-frontal.webp", "Azul": "/assets/images/products/ipad-air-11-m4-azul-frontal.webp", "Morado": "/assets/images/products/ipad-air-11-m4-morado-frontal.webp", "Blanco estelar": "/assets/images/products/ipad-air-11-m4-blanco-estelar-frontal.webp" } }
       ],
-      "specs": []
+      "specs": [
+        { "title": "Pantalla", "detail": "Liquid Retina de 11\", 2360 × 1640, 264 ppi, 500 nits, gama amplia P3, True Tone" },
+        { "title": "Chip", "detail": "M4, CPU de 8 núcleos, GPU de 9 núcleos, Neural Engine de 16 núcleos; 12 GB de memoria unificada" },
+        { "title": "Cámara trasera", "detail": "Gran angular de 12 MP (ƒ/1,8); video 4K hasta 60 cps" },
+        { "title": "Cámara frontal", "detail": "Center Stage de 12 MP (ƒ/2,0)" },
+        { "title": "Batería", "detail": "Hasta 10 h navegando por Wi-Fi o viendo video" },
+        { "title": "Conectividad", "detail": "Wi-Fi 7, Bluetooth 6; 5G en los modelos Wi-Fi + Cellular" },
+        { "title": "Puerto", "detail": "USB-C (USB 3, hasta 10 Gb/s) con DisplayPort" },
+        { "title": "Accesorios", "detail": "Compatible con Apple Pencil Pro y Apple Pencil (USB-C)" },
+        { "title": "Medidas", "detail": "247,6 × 178,5 × 6,1 mm" },
+        { "title": "Peso", "detail": "464 g (Wi-Fi) o 465 g (Wi-Fi + Cellular)" }
+      ]
     },
     "mac-mini-m4": {
       "status": "borrador",
@@ -331,7 +355,10 @@
         { "title": "Puertos frontales", "detail": "2 USB-C (USB 3, 10 Gb/s) y audífonos de 3,5 mm" },
         { "title": "Puertos traseros", "detail": "Ethernet Gigabit, HDMI y 3 Thunderbolt 4" },
         { "title": "Conectividad", "detail": "Wi-Fi 6E, Bluetooth 5.3" },
-        { "title": "Tamaño y peso", "detail": "12,7 × 12,7 × 5,0 cm; 670 g" }
+        { "title": "Tamaño y peso", "detail": "12,7 × 12,7 × 5,0 cm; 670 g" },
+        { "title": "Pantallas", "detail": "Hasta tres, dos de ellas por Thunderbolt hasta 6K a 60 Hz; HDMI hasta 8K a 60 Hz o 4K a 240 Hz" },
+        { "title": "Alimentación", "detail": "100–240 V CA; consumo continuo máximo de 155 W" },
+        { "title": "Audio", "detail": "Altavoz integrado y salida de 3,5 mm con soporte para audífonos de alta impedancia" }
       ]
     },
     "mac-mini-m4-pro": {
@@ -348,7 +375,10 @@
         { "title": "Puertos frontales", "detail": "2 USB-C (USB 3, 10 Gb/s) y audífonos de 3,5 mm" },
         { "title": "Puertos traseros", "detail": "Ethernet Gigabit, HDMI y 3 Thunderbolt 5" },
         { "title": "Conectividad", "detail": "Wi-Fi 6E, Bluetooth 5.3" },
-        { "title": "Tamaño y peso", "detail": "12,7 × 12,7 × 5,0 cm; 730 g" }
+        { "title": "Tamaño y peso", "detail": "12,7 × 12,7 × 5,0 cm; 730 g" },
+        { "title": "Pantallas", "detail": "Tres pantallas hasta 6K a 60 Hz por Thunderbolt o HDMI; HDMI hasta 8K a 60 Hz o 4K a 240 Hz" },
+        { "title": "Alimentación", "detail": "100–240 V CA; consumo continuo máximo de 155 W" },
+        { "title": "Audio", "detail": "Altavoz integrado y salida de 3,5 mm con soporte para audífonos de alta impedancia" }
       ]
     },
     "apple-pencil-pro": {
@@ -361,7 +391,10 @@
       "specs": [
         { "title": "Funciones", "detail": "Apretar (paleta de herramientas), girar (giroscopio), respuesta háptica, doble toque, sensibilidad a la presión y a la inclinación, puntero flotante, Encontrar" },
         { "title": "Compatibilidad", "detail": "iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro y A20 Pro)" },
-        { "title": "Carga", "detail": "Se acopla y carga de forma magnética en el lateral del iPad" }
+        { "title": "Carga", "detail": "Se acopla y carga de forma magnética en el lateral del iPad" },
+        { "title": "Medidas y peso", "detail": "166 mm de largo, 8,9 mm de diámetro; 19,15 g" },
+        { "title": "Conexión", "detail": "Bluetooth" },
+        { "title": "Requisitos", "detail": "iPadOS 17.5 o posterior" }
       ]
     }
   }
