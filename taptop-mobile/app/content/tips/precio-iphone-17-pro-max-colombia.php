@@ -23,7 +23,7 @@ return [
         'ram del iphone 17 pro max',
     ],
     'blocks' => [
-        ['p' => 'En Taptop Mobile el iPhone 17 Pro Max está {precio:iphone-17-pro-max}. Ese es el precio de contado, pagando por transferencia o consignación. Si pagas con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha antes de pagar. El precio se actualiza solo en esta página, así que lo que lees aquí es lo que cuesta hoy.'],
+        ['p' => 'En Taptop Mobile el iPhone 17 Pro Max está {precio:iphone-17-pro-max}. Ese es el precio de contado, pagando por transferencia o consignación. Si pagas con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha antes de pagar. El precio de esta página se actualiza solo con el de la ficha, así que es el precio de hoy.'],
         ['p' => 'Abajo te contamos de qué depende el precio, qué colores lanzó Apple, qué trae la caja y qué pasa con la RAM.'],
         ['h2' => 'Precio del iPhone 17 Pro Max en Colombia: de qué depende'],
         ['p' => 'En la tienda lo manejamos en 256 GB. Lo que cambia el precio es la versión de SIM y, a veces, el color. Así lo describe la ficha: {spec:iphone-17-pro-max:SIM}.'],
@@ -59,7 +59,7 @@ return [
     ],
     'faq' => [
         ['q' => '¿Cuánto vale el iPhone 17 Pro Max en Colombia?', 'a' => 'En Taptop Mobile está {precio:iphone-17-pro-max} pagando por transferencia o consignación. Con tarjeta, PSE o Nequi el valor es un poco mayor; lo ves en la ficha del {producto:iphone-17-pro-max}.'],
-        ['q' => '¿El iPhone 17 Pro Max de 256 GB es suficiente?', 'a' => 'Depende de cuánto guardas. Para fotos, apps y video del día a día suele alcanzar. Si grabas mucho video en 4K o en ProRes, que pesan más, pasa esos archivos al computador o a la nube cada tanto.'],
+        ['q' => '¿El iPhone 17 Pro Max de 256 GB es suficiente?', 'a' => 'Depende de cuánto guardas. Para fotos, apps y video del día a día suele alcanzar. Si grabas mucho video en 4K o en ProRes, que pesan más, pasa esos archivos al computador o a la nube de vez en cuando.'],
         ['q' => '¿Cuánta RAM tiene el iPhone 17 Pro Max?', 'a' => 'Apple no publica la RAM de sus iPhone y no aparece en las especificaciones oficiales del iPhone 17 Pro Max. Lo que sí publica es el chip: {spec:iphone-17-pro-max:Chip}.'],
         ['q' => '¿Hay iPhone 17 Pro Max blanco?', 'a' => 'Apple no lo lanzó en un color llamado blanco. El tono claro es el plata (silver). Los otros dos son naranja cósmico y azul profundo.'],
         ['q' => '¿El iPhone 17 Pro Max trae cargador?', 'a' => 'No. En la caja vienen el iPhone y un cable USB-C de 1 metro. El adaptador de corriente se compra aparte.'],
