@@ -23,7 +23,7 @@ return [
         'cuanto vale un macbook',
     ],
     'blocks' => [
-        ['p' => 'Entre el MacBook Neo y el MacBook Air, la pregunta es para qué lo vas a usar. El MacBook Neo, con chip A18 Pro, alcanza para estudiar, trabajar en documentos, navegar y ver series. El MacBook Air con chip M5 tiene al menos el doble de memoria, mejor pantalla, más batería y más puertos, y te conviene si trabajas todo el día en el computador o editas fotos y video. Los dos pesan 1,23 kg en la versión de 13 pulgadas.'],
+        ['p' => 'Entre el MacBook Neo y el MacBook Air, dos {categoria:mac:Mac de nuestro catálogo}, la pregunta es para qué lo vas a usar. El MacBook Neo, con chip A18 Pro, alcanza para estudiar, trabajar en documentos, navegar y ver series. El MacBook Air con chip M5 tiene al menos el doble de memoria, mejor pantalla, más batería y más puertos, y te conviene si trabajas todo el día en el computador o editas fotos y video. Los dos pesan 1,23 kg en la versión de 13 pulgadas.'],
         ['p' => 'Estos son los precios en nuestro catálogo. El precio que mostramos es de contado, por transferencia o consignación; con tarjeta, PSE o Nequi sube un poco.'],
         ['ul' => [
             'MacBook Neo de 512 GB: {precio:macbook-neo}.',

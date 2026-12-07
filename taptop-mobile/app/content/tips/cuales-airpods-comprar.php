@@ -26,7 +26,7 @@ return [
         'airpods 3 generacion',
     ],
     'blocks' => [
-        ['p' => 'En nuestro catálogo hay dos AirPods, y la elección es entre los AirPods 4 con cancelación activa de ruido y los AirPods Pro 3. Estos son los precios pagando por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha:'],
+        ['p' => 'En nuestro catálogo hay dos {categoria:airpods:AirPods}, y la elección es entre los AirPods 4 con cancelación activa de ruido y los AirPods Pro 3. Estos son los precios pagando por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha:'],
         ['ul' => [
             'AirPods 4 con cancelación activa de ruido: {precio:airpods-4-cancelacion-activa-de-ruido}.',
             'AirPods Pro 3: {precio:airpods-pro-3}.',

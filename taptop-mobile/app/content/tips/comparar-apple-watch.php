@@ -55,7 +55,7 @@ return [
         ['p' => 'El modelo GPS se apoya en tu iPhone para llamadas, mensajes y datos móviles. El GPS + celular tiene LTE y 5G propios: con un plan de tu operador puede funcionar sin el iPhone cerca. Apple pide que el plan sea con un operador compatible y que el reloj esté en el mismo operador que tu iPhone, así que pregúntale primero a tu operador si ofrece el plan para Apple Watch.'],
         ['p' => 'En nuestro catálogo el Ultra 4 está solo en versión GPS + celular. Apple ofrece el Series 12 en GPS y GPS + celular; revisa la ficha para ver qué configuraciones tenemos.'],
         ['h2' => 'Antes de comprar'],
-        ['p' => 'Si no te decides entre los dos modelos o tienes dudas de tamaño, escríbenos por WhatsApp. Nuestros Apple Watch son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
+        ['p' => 'Si no te decides entre los dos modelos o tienes dudas de tamaño, escríbenos por WhatsApp. Nuestros {categoria:relojes:Apple Watch} son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
         ['products' => ['apple-watch-series-12', 'apple-watch-ultra-4']],
     ],
     'faq' => [

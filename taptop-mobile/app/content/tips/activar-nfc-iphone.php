@@ -38,7 +38,7 @@ return [
         ['p' => 'Algunos negocios usan etiquetas NFC para abrir un menú o una mini app (Apple las llama clips de apps). Para leerlas, acerca el iPhone a la etiqueta de NFC y, cuando aparezca el clip, toca Abrir.'],
         ['p' => 'También puedes crear tus propias acciones. En la app Atajos, una automatización personal puede usar NFC como activador. Así, al acercar el iPhone a una etiqueta tuya, se ejecuta el atajo que tú armes.'],
         ['h2' => 'Qué iPhone tienen NFC'],
-        ['p' => 'Todos los iPhone que vendemos tienen NFC. Así aparece en las especificaciones:'],
+        ['p' => 'Todos los {categoria:iphone:iPhone} que vendemos tienen NFC. Así aparece en las especificaciones:'],
         ['ul' => [
             'iPhone 16: {spec:iphone-16:Conectividad}.',
             'iPhone 17: {spec:iphone-17:Conectividad}.',

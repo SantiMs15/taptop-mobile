@@ -639,6 +639,10 @@ expect(str_contains(tip_inline('{precio:no-existe}'), 'consulta el precio'), 'ti
 expect(str_contains(tip_inline('{precio:iphone-17-pro-max:SKU-FALSO}'), 'consulta el precio'), 'tips: SKU inexistente cae en fallback');
 expect(!str_contains(tip_inline('{spec:iphone-17-pro-max:No existe}'), '{spec'), 'tips: spec ausente no deja el token');
 expect(tip_inline('a < b & "c"') === 'a &lt; b &amp; &quot;c&quot;', 'tips: texto escapado');
+expect(tip_inline('{categoria:iphone}') === '<a href="' . category_url('iphone') . '">' . category_label('iphone') . '</a>' && category_url('iphone') === '/iphone', 'tips: token categoria = enlace limpio con la etiqueta');
+expect(tip_inline('{categoria:relojes:Apple Watch <b>}') === '<a href="/apple-watch">Apple Watch &lt;b&gt;</a>', 'tips: token categoria con texto propio, escapado');
+expect(tip_inline('{categoria:nada:Mi texto}') === 'Mi texto' && tip_inline('{categoria:nada}') === 'nada', 'tips: categoria inválida imprime solo el texto');
+expect(tip_plain('Mira {categoria:iphone:todos los iPhone} ya') === 'Mira todos los iPhone ya' && tip_plain('{categoria:iphone}') === 'iPhone', 'tips: tip_plain deja solo el texto de categoria');
 $tipOk = ['slug' => 'prueba', 'title' => 'Prueba', 'seo_title' => 'Prueba', 'description' => 'D', 'excerpt' => 'E', 'published' => '2026-12-06', 'updated' => '2026-12-06', 'blocks' => [['p' => 'Hola {precio:iphone-17-pro-max}']]];
 expect(tip_validate($tipOk) === [], 'tips: artículo válido', tip_validate($tipOk));
 expect(tip_validate(['blocks' => [['p' => 'Cuesta $5.400.000']]] + $tipOk) !== [], 'tips: precio escrito a mano es error');
@@ -648,6 +652,12 @@ expect(tip_find('../router') === null && tip_find('no-existe') === null, 'tips: 
 expect(tip_validate(['blocks' => [['p' => 'Mira {precio:no-existe}']]] + $tipOk) !== [], 'tips: token con slug inexistente es error');
 expect(tip_validate(['blocks' => [['p' => 'Mira {precio:iphone-17-pro-max:SKU-FALSO}']]] + $tipOk) !== [], 'tips: token con SKU inexistente es error');
 expect(tip_validate(['faq' => [['q' => 'Q', 'a' => 'Cuesta $1.200.000']]] + $tipOk) !== [], 'tips: precio en faq es error');
+$tipCat = static fn (string $p): array => ['blocks' => [['p' => $p]]] + $tipOk;
+expect(tip_validate($tipCat('Mira {categoria:iphone:iPhone en Colombia}')) === [] && tip_validate($tipCat('Mira {categoria:mac}')) === [], 'tips: token categoria válido');
+expect(tip_validate($tipCat('Mira {categoria:adaptadores}')) !== [] && tip_validate($tipCat('Mira {categoria:nada:Texto}')) !== [], 'tips: categoria fuera del menú es error');
+expect(tip_validate($tipCat('Mira {categoria:iphone:a:b}')) !== [] && tip_validate($tipCat('Mira {categoria:iphone:a{b}')) !== [] && tip_validate($tipCat('Mira {categoria:iphone:}')) !== [], 'tips: texto de categoria con : { } o vacío es error');
+expect(tip_validate(['title' => 'Ver {categoria:iphone}'] + $tipOk) !== [], 'tips: categoria no se admite en el título');
+expect(tip_product_slugs($tipCat('Mira {categoria:iphone}')) === [], 'tips: token categoria no cuenta como producto');
 expect(tip_validate(['blocks' => [['dl' => ['T' => 'x'], 'p' => 'y']]] + $tipOk) !== [], 'tips: bloque con dos claves es error');
 $specProduct = null; foreach (product_repository()->all() as $cand) { if (($cand['specs_status'] ?? '') !== 'pendiente' && !empty($cand['specs'])) { $specProduct = $cand; break; } }
 expect($specProduct !== null && tip_validate(['blocks' => [['p' => 'Mira {spec:' . $specProduct['slug'] . ':Título que no existe}']]] + $tipOk) !== [], 'tips: título de spec inexistente es error');

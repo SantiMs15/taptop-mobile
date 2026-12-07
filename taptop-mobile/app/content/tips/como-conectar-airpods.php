@@ -56,7 +56,7 @@ return [
         ['h2' => 'Cómo conectar audífonos inalámbricos en general'],
         ['p' => 'Con otras marcas la idea es la misma: activas el Bluetooth del celular, pones los audífonos en modo de enlace y los eliges en la lista. Lo que cambia es cómo se entra al modo de enlace; eso lo dice el manual de cada marca.'],
         ['h2' => 'Si estás buscando AirPods'],
-        ['p' => 'En nuestro catálogo están los {producto:airpods-4-cancelacion-activa-de-ruido}, {precio:airpods-4-cancelacion-activa-de-ruido} pagando por transferencia o consignación (con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha). Los AirPods Pro 3 también están en nuestro catálogo. Son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
+        ['p' => 'En nuestro catálogo están los {producto:airpods-4-cancelacion-activa-de-ruido}, {precio:airpods-4-cancelacion-activa-de-ruido} pagando por transferencia o consignación (con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha). Los AirPods Pro 3 también están en nuestro catálogo de {categoria:airpods:audífonos AirPods}. Son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
         ['products' => ['airpods-4-cancelacion-activa-de-ruido', 'airpods-pro-3']],
     ],
     'faq' => [

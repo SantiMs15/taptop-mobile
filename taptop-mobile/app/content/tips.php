@@ -3,13 +3,14 @@
  * Artículos de /tips. Cada artículo es un archivo app/content/tips/<slug>.php que devuelve un array.
  * Los precios (de contado, como en las tarjetas) y datos técnicos de productos a la venta se escriben como tokens en vivo, nunca a mano:
  *   {precio:<slug>}  {precio:<slug>:<sku>}  {spec:<slug>:<título>}  {producto:<slug>}
+ * Enlace a una categoría del menú: {categoria:<clave>} o {categoria:<clave>:<texto>}.
  */
 
 declare(strict_types=1);
 
 const TIP_SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
 const TIP_PRICE_PATTERN = '/\$\s?\d{1,3}(\.\d{3})+/u';
-const TIP_TOKEN_PATTERN = '/\{(precio|spec|producto):([^{}]+)\}/u';
+const TIP_TOKEN_PATTERN = '/\{(precio|spec|producto|categoria):([^{}]+)\}/u';
 
 function tip_dir(): string
 {
@@ -158,8 +159,20 @@ function content_validate_body(array $raw): array
         if (preg_match(TIP_PRICE_PATTERN, $text) === 1) {
             $errors[] = 'precio escrito a mano (usa {precio:<slug>}): ' . mb_substr($text, 0, 60);
         }
+        if (substr_count($text, '{categoria:') !== preg_match_all('/\{categoria:[^{}]+\}/u', $text)) {
+            $errors[] = 'token {categoria:...} mal formado: ' . mb_substr($text, 0, 60);
+        }
         if (preg_match_all(TIP_TOKEN_PATTERN, $text, $matches, PREG_SET_ORDER) > 0) {
             foreach ($matches as $m) {
+                if ($m[1] === 'categoria') {
+                    $catParts = explode(':', $m[2], 2);
+                    if (!in_array($catParts[0], nav_category_keys(), true)) {
+                        $errors[] = "token {$m[0]}: categoría inexistente.";
+                    } elseif (isset($catParts[1]) && (trim($catParts[1]) === '' || str_contains($catParts[1], ':'))) {
+                        $errors[] = "token {$m[0]}: el texto no puede estar vacío ni llevar ':'.";
+                    }
+                    continue;
+                }
                 $parts = explode(':', $m[2], 3);
                 $product = $repository->findBySlug($parts[0]);
                 if ($product === null) {
@@ -283,6 +296,14 @@ function tip_find(string $slug): ?array
 function tip_inline(string $text): string
 {
     return (string) preg_replace_callback(TIP_TOKEN_PATTERN, static function (array $m): string {
+        if ($m[1] === 'categoria') {
+            [$key, $label] = array_pad(explode(':', html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'), 2), 2, '');
+            $label = $label !== '' ? $label : category_label($key);
+            if (!in_array($key, nav_category_keys(), true)) {
+                return e($label);
+            }
+            return '<a href="' . e(category_url($key)) . '">' . e($label) . '</a>';
+        }
         $parts = explode(':', html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'), 3);
         $slug = $parts[0];
         $product = preg_match(TIP_SLUG_PATTERN, $slug) === 1 ? product_repository()->findBySlug($slug) : null;

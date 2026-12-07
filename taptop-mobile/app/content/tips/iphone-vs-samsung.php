@@ -23,7 +23,7 @@ return [
         'ecosistema apple',
     ],
     'blocks' => [
-        ['p' => 'En iPhone vs Samsung no hay un ganador para todos. Los dos hacen celulares de gama alta con muy buena cámara y pantalla grande, así que la decisión casi siempre sale de otro lado: qué otros aparatos tienes, qué sistema te resulta más cómodo y qué esperas de la cámara. Si ya usas Mac, iPad, AirPods o Apple Watch, el iPhone encaja mejor con lo que tienes. Si quieres Android, un lápiz dentro del celular o mucho zoom, mira los Galaxy Ultra.'],
+        ['p' => 'En iPhone vs Samsung no hay un ganador para todos. Los dos hacen celulares de gama alta con muy buena cámara y pantalla grande, así que la decisión casi siempre sale de otro lado: qué otros aparatos tienes, qué sistema te resulta más cómodo y qué esperas de la cámara. Si ya usas Mac, iPad, AirPods o Apple Watch, el {categoria:iphone:iPhone} encaja mejor con lo que tienes. Si quieres Android, un lápiz dentro del celular o mucho zoom, mira los Galaxy Ultra entre los {categoria:samsung:celulares Samsung}.'],
         ['p' => 'Estos son los precios de referencia en nuestro catálogo. El precio que mostramos es de contado, por transferencia o consignación; con tarjeta, PSE o Nequi sube un poco.'],
         ['ul' => [
             'iPhone 17 Pro Max: {precio:iphone-17-pro-max}.',

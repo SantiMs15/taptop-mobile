@@ -20,7 +20,7 @@ return [
         'iphone duo',
     ],
     'blocks' => [
-        ['p' => 'Cuál es el mejor iPhone depende de para qué lo vas a usar y cuánto quieres invertir. Si te importa sobre todo la cámara, te conviene uno con tres cámaras traseras. Si quieres un iPhone actual sin irte al precio de un Pro, mira el iPhone 17. Y si quieres la pantalla más grande en un iPhone, el Duo es plegable. Aquí comparamos los modelos de iPhone que vendemos para que veas cuál encaja contigo.'],
+        ['p' => 'Cuál es el mejor iPhone depende de para qué lo vas a usar y cuánto quieres invertir. Si te importa sobre todo la cámara, te conviene uno con tres cámaras traseras. Si quieres un iPhone actual sin irte al precio de un Pro, mira el iPhone 17. Y si quieres la pantalla más grande en un iPhone, el Duo es plegable. Aquí comparamos los {categoria:iphone:modelos de iPhone} que vendemos para que veas cuál encaja contigo.'],
         ['h2' => 'Respuesta corta: el mejor iPhone para ti si…'],
         ['ul' => [
             'Quieres gastar menos y tener un iPhone que cumpla bien: iPhone 16.',

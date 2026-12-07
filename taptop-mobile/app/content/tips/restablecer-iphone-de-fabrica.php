@@ -63,7 +63,7 @@ return [
         ['p' => 'Qué pasa después, según Apple: se eliminan las redes que habías usado (vas a tener que escribir otra vez las claves del Wi-Fi), las VPN que no se instalaron con un perfil de configuración o MDM, y el nombre del dispositivo vuelve a ser "iPhone". El Wi-Fi se apaga y se vuelve a prender, y puede que el roaming de datos quede desactivado. Tus fotos, mensajes y apps no se tocan.'],
         ['p' => 'En ese mismo menú está Restablecer toda la configuración. Esa opción devuelve todos los ajustes a como venían, incluidas la red y las tarjetas de Apple Pay, pero tampoco borra tus datos ni tus contenidos.'],
         ['h2' => 'Si vas a cambiar de iPhone'],
-        ['p' => 'Haz el respaldo, borra el viejo con los pasos de arriba y configura el nuevo desde ese respaldo. Si estás buscando el siguiente, en Taptop Mobile todos los iPhone son originales, tienen garantía con nosotros y te los enviamos a toda Colombia. Cualquier duda con el cambio, escríbenos por WhatsApp.'],
+        ['p' => 'Haz el respaldo, borra el viejo con los pasos de arriba y configura el nuevo desde ese respaldo. Si estás buscando el siguiente, en Taptop Mobile todos los {categoria:iphone:iPhone} son originales, tienen garantía con nosotros y te los enviamos a toda Colombia. Cualquier duda con el cambio, escríbenos por WhatsApp.'],
         ['products' => ['iphone-17', 'iphone-17-pro-max', 'iphone-18-pro']],
     ],
     'faq' => [
