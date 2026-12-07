@@ -9,6 +9,15 @@
 (function () {
   'use strict';
 
+  // Trusted Types: DOMParser solo acepta HTML aprobado. Esta política se usa únicamente con páginas
+  // del propio sitio pedidas con fetch (mismo origen), nunca con texto del usuario.
+  var samePageHtml = window.trustedTypes && window.trustedTypes.createPolicy
+    ? window.trustedTypes.createPolicy('taptop-pagina', { createHTML: function (s) { return s; } })
+    : null;
+  function parsePage(text) {
+    return new DOMParser().parseFromString(samePageHtml ? samePageHtml.createHTML(text) : text, 'text/html');
+  }
+
   var doc = document;
 
   function debounce(fn, wait) {
@@ -365,14 +374,15 @@
         if (id !== request) {
           return;
         }
-        var next = new DOMParser().parseFromString(result[0], 'text/html');
+        var next = parsePage(result[0]);
         var nextList = next.querySelector('.section--list');
         var nextHead = next.querySelector('.page-head');
         if (!nextList || !nextHead) {
           throw new Error('Respuesta sin listado');
         }
-        list.innerHTML = nextList.innerHTML;
-        head.innerHTML = nextHead.innerHTML;
+        // Se mueven los nodos ya parseados (sin innerHTML: la página exige Trusted Types).
+        list.replaceChildren.apply(list, Array.prototype.slice.call(nextList.childNodes));
+        head.replaceChildren.apply(head, Array.prototype.slice.call(nextHead.childNodes));
         doc.title = next.title;
         if (push) {
           window.history.pushState({ ttCatalog: true }, '', url);

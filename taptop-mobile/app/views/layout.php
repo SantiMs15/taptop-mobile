@@ -23,11 +23,11 @@ $isHome = $pageId === 'home';
 <?php if (analytics_enabled()) { partial('consent-banner'); } ?>
 <?php if (dev_data_set() !== null) { partial('dev-data-toggle', ['current' => dev_data_set()]); } ?>
 <script type="application/json" id="tt-config"><?= json_for_script(analytics_client_config()) ?></script>
-<script src="<?= e(asset('js/site.js')) ?>" defer></script>
-<script src="<?= e(asset('js/analytics.js')) ?>" defer></script>
-<script src="<?= e(asset('js/liquid-metal.js')) ?>" data-vendor="<?= e(asset('vendor/paper-shaders/liquid-metal.min.js')) ?>" defer></script>
+<script nonce="<?= e(csp_nonce()) ?>" src="<?= e(asset('js/site.js')) ?>" defer></script>
+<script nonce="<?= e(csp_nonce()) ?>" src="<?= e(asset('js/analytics.js')) ?>" defer></script>
+<script nonce="<?= e(csp_nonce()) ?>" src="<?= e(asset('js/liquid-metal.js')) ?>" data-vendor="<?= e(asset('vendor/paper-shaders/liquid-metal.min.js')) ?>" defer></script>
 <?php foreach ((array) ($meta['scripts'] ?? []) as $script): ?>
-<script src="<?= e(asset('js/' . $script)) ?>" defer></script>
+<script nonce="<?= e(csp_nonce()) ?>" src="<?= e(asset('js/' . $script)) ?>" defer></script>
 <?php endforeach; ?>
 </body>
 </html>

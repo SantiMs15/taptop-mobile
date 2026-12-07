@@ -6,6 +6,15 @@
 (function () {
   'use strict';
 
+  // Trusted Types: DOMParser solo acepta HTML aprobado. Esta política se usa únicamente con páginas
+  // del propio sitio pedidas con fetch (mismo origen), nunca con texto del usuario.
+  var samePageHtml = window.trustedTypes && window.trustedTypes.createPolicy
+    ? window.trustedTypes.createPolicy('taptop-pagina', { createHTML: function (s) { return s; } })
+    : null;
+  function parsePage(text) {
+    return new DOMParser().parseFromString(samePageHtml ? samePageHtml.createHTML(text) : text, 'text/html');
+  }
+
   var doc = document;
   var dock = doc.querySelector('[data-dock]');
   var results = doc.querySelector('[data-dock-results]');
@@ -231,7 +240,8 @@
     card.classList.remove('reveal', 'is-in');
     card.style.removeProperty('--reveal-delay');
   });
-  var featured = { html: snapshot.innerHTML, title: title.textContent, count: count.textContent };
+  // Se guardan nodos, no HTML en texto: la página exige Trusted Types y no admite innerHTML con strings.
+  var featured = { grid: snapshot, title: title.textContent, count: count.textContent };
 
   function bounce(link) {
     var tile = link.querySelector('.dock__tile');
@@ -298,14 +308,14 @@
       }
       return response.text();
     }).then(function (html) {
-      var page = new DOMParser().parseFromString(html, 'text/html');
+      var page = parsePage(html);
       var nextGrid = page.querySelector('.section--list .grid-cards');
       var nextCount = page.querySelector('.section--list .list-count');
       if (!nextGrid || !nextCount) {
         throw new Error('Respuesta sin listado');
       }
       cache[key] = {
-        html: nextGrid.innerHTML,
+        grid: nextGrid,
         title: link.getAttribute('data-dock-label'),
         count: nextCount.textContent
       };
@@ -331,7 +341,7 @@
       if (id !== request) {
         return;
       }
-      grid.innerHTML = done[0].html;
+      grid.replaceChildren.apply(grid, Array.prototype.slice.call(done[0].grid.cloneNode(true).childNodes));
       grid.scrollLeft = 0;
       title.textContent = done[0].title;
       count.textContent = done[0].count;

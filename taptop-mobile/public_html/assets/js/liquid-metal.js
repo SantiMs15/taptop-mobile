@@ -115,7 +115,22 @@
     });
   }
 
+  // La librería mete su CSS con innerHTML si no encuentra este <style>; con Trusted Types eso falla,
+  // así que se crea antes con textContent (mismas reglas que trae paper-shaders).
+  function shaderStyle() {
+    if (document.querySelector('style[data-paper-shader]')) {
+      return;
+    }
+    var style = document.createElement('style');
+    style.setAttribute('data-paper-shader', '');
+    style.textContent = '@layer paper-shaders { :where([data-paper-shader]) { isolation: isolate; position: relative; }'
+      + ' :where([data-paper-shader]) canvas { contain: strict; display: block; position: absolute; inset: 0; z-index: -1;'
+      + ' width: 100%; height: 100%; border-radius: inherit; corner-shape: inherit; } }';
+    document.head.prepend(style);
+  }
+
   function load() {
+    shaderStyle();
     var script = document.createElement('script');
     script.src = vendor;
     script.async = true;

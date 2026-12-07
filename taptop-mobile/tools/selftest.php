@@ -522,6 +522,9 @@ expect(checkout_fallback_url(['producto' => 'airpods-pro-3', 'sku' => 'NO'], fal
 expect(checkout_fallback_url(['producto' => '../x'], false) === null && checkout_fallback_url(['producto' => 'no-existe-zz'], false) === null && checkout_fallback_url(['producto' => ['x']], false) === null && checkout_fallback_url([], false) === null, 'envío: entrada basura = 404');
 expect(str_contains(content_security_policy(true), "form-action 'self' https://checkout.wompi.co;") && str_contains(content_security_policy(false), "form-action 'self';"), 'CSP: form-action permite el checkout de Wompi solo con Wompi activo');
 expect(wompi() === null || str_contains(content_security_policy(), 'form-action \'self\' https://checkout.wompi.co'), 'CSP: con la configuración actual de Wompi, form-action lo incluye');
+$cspNow = content_security_policy(false);
+expect(str_contains($cspNow, "'strict-dynamic'") && str_contains($cspNow, "'nonce-" . csp_nonce() . "'") && preg_match("/script-src[^;]*'self'/", $cspNow) !== 1, 'CSP: script-src estricta (nonce + strict-dynamic, sin lista de hosts)', $cspNow);
+expect(str_contains($cspNow, "require-trusted-types-for 'script'") && str_contains($cspNow, "object-src 'none'") && str_contains($cspNow, "base-uri 'self'"), 'CSP: Trusted Types, object-src y base-uri', $cspNow);
 $cfgEnv = config('environment');
 $cfgWompi = config('wompi');
 $cfgMail = config('mail');

@@ -35,6 +35,21 @@ $noindex = is_noindex() || !empty($meta['noindex']);
 <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
 <script nonce="<?= e(csp_nonce()) ?>">
+// Trusted Types: los src de scripts y workers solo pueden ser del sitio (o blob:) y de Google/Meta (analytics).
+// Sin createHTML: un innerHTML con texto suelto falla en vez de ejecutar código inyectado.
+if (window.trustedTypes && window.trustedTypes.createPolicy) {
+  try {
+    window.trustedTypes.createPolicy('default', {
+      createScriptURL: function (value) {
+        var url = new URL(value, location.href);
+        if (url.origin === location.origin || url.origin === 'https://www.googletagmanager.com' || url.origin === 'https://connect.facebook.net') {
+          return value;
+        }
+        throw new TypeError('Script no permitido: ' + value);
+      }
+    });
+  } catch (e) {}
+}
 (function (d) {
   var root = d.documentElement;
   root.className = root.className.replace('no-js', 'js');

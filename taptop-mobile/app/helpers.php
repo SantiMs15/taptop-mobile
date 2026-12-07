@@ -693,17 +693,17 @@ function content_security_policy(?bool $payments = null): string
     if ($payments) {
         $formAction[] = 'https://checkout.wompi.co';
     }
+    // CSP estricta: solo corren scripts con el nonce de la página y los que ellos cargan ('strict-dynamic').
+    // 'https:' y 'unsafe-inline' son respaldo para navegadores viejos; los que entienden nonce los ignoran.
     // 'wasm-unsafe-eval' solo permite compilar WebAssembly (lo usa model-viewer); no habilita eval() de JS.
-    $script = ["'self'", "'nonce-" . csp_nonce() . "'", "'wasm-unsafe-eval'"];
+    $script = ["'nonce-" . csp_nonce() . "'", "'strict-dynamic'", "'wasm-unsafe-eval'", 'https:', "'unsafe-inline'"];
     $connect = ["'self'"];
     $image = ["'self'", 'data:', 'blob:'];
     if (analytics_ga4_id() !== '') {
-        $script[] = 'https://www.googletagmanager.com';
         array_push($connect, 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com');
         array_push($image, 'https://*.google-analytics.com', 'https://*.googletagmanager.com');
     }
     if (analytics_meta_pixel_id() !== '') {
-        $script[] = 'https://connect.facebook.net';
         $connect[] = 'https://www.facebook.com';
         $image[] = 'https://www.facebook.com';
     }
@@ -720,6 +720,8 @@ function content_security_policy(?bool $payments = null): string
         "base-uri 'self'",
         'form-action ' . implode(' ', $formAction),
         "frame-ancestors 'self'",
+        // Trusted Types: innerHTML y src de scripts solo aceptan valores aprobados (política 'default' en head.php).
+        "require-trusted-types-for 'script'",
     ];
     if (is_https_request()) {
         $directives[] = 'upgrade-insecure-requests';
@@ -739,8 +741,10 @@ function send_page_headers(): void
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('X-Frame-Options: SAMEORIGIN');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    // Aísla la ventana de otros orígenes. Wompi abre por navegación (formulario), no por popup.
+    header('Cross-Origin-Opener-Policy: same-origin');
     if (is_https_request()) {
-        header('Strict-Transport-Security: max-age=15552000');
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
     }
     if (is_noindex()) {
         header('X-Robots-Tag: noindex, nofollow');
