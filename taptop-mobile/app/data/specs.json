@@ -175,7 +175,7 @@
     "samsung-galaxy-z-flip8": {
       "status": "borrador",
       "slides": [
-        { "title": "Pantalla principal de 6,7 pulgadas", "images": { "Crema": "/assets/images/products/samsung-galaxy-z-flip8-crema-frontal.webp", "Grafito": "/assets/images/products/samsung-galaxy-z-flip8-grafito-frontal.webp", "Menta": "/assets/images/products/samsung-galaxy-z-flip8-menta-frontal.webp", "Rosa": "/assets/images/products/samsung-galaxy-z-flip8-rosa-frontal.webp" } },
+        { "title": "Pantalla principal de 6,9 pulgadas", "images": { "Crema": "/assets/images/products/samsung-galaxy-z-flip8-crema-frontal.webp", "Grafito": "/assets/images/products/samsung-galaxy-z-flip8-grafito-frontal.webp", "Menta": "/assets/images/products/samsung-galaxy-z-flip8-menta-frontal.webp", "Rosa": "/assets/images/products/samsung-galaxy-z-flip8-rosa-frontal.webp" } },
         { "title": "Pantalla externa FlexWindow de 4,1 pulgadas", "images": { "Crema": "/assets/images/products/samsung-galaxy-z-flip8-crema-trasera.webp", "Grafito": "/assets/images/products/samsung-galaxy-z-flip8-grafito-trasera.webp", "Menta": "/assets/images/products/samsung-galaxy-z-flip8-menta-trasera.webp", "Rosa": "/assets/images/products/samsung-galaxy-z-flip8-rosa-trasera.webp" } },
         { "title": "Batería de 4300 mAh", "images": { "Crema": "/assets/images/products/samsung-galaxy-z-flip8-crema-lateral.webp", "Grafito": "/assets/images/products/samsung-galaxy-z-flip8-grafito-lateral.webp", "Menta": "/assets/images/products/samsung-galaxy-z-flip8-menta-lateral.webp", "Rosa": "/assets/images/products/samsung-galaxy-z-flip8-rosa-lateral.webp" } }
       ],

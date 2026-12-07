@@ -6,7 +6,7 @@
  * Datos del tip iphone-vs-samsung, con sus fuentes: samsung.com/co/smartphones/galaxy-s26-ultra (S Pen, Pantalla de
  * Privacidad), samsung.com/latin/smartphones/galaxy-s26-ultra/faq (S Pen integrado); el Z Flip8 se dobla a lo alto.
  * specs.json (texto que coincide con la ficha): pantallas de 6,9" a 120 Hz, 200 MP, teleobjetivo 5x, cuatro cámaras
- * traseras, 5000 mAh, carga de 60 W (S26) y 45 W (S25), procesadores, IP68; Z Flip8: 6,7", FlexWindow 4,1",
+ * traseras, 5000 mAh, carga de 60 W (S26) y 45 W (S25), procesadores, IP68; Z Flip8: 6,9", FlexWindow 4,1",
  * 50 MP + 12 MP, 4300 mAh, IP48. Precios solo con {precio}.
  */
 return [
@@ -27,7 +27,7 @@ return [
         ['p' => 'Los dos Ultra comparten pantalla de 6,9 pulgadas a 120 Hz, cámara principal de 200 MP con teleobjetivo de 5x, S Pen integrado y batería de 5000 mAh. Ese teleobjetivo se nota si fotografías conciertos o partidos.'],
         ['p' => 'El S26 Ultra es el más reciente. Trae el procesador Snapdragon 8 Elite Gen 5 for Galaxy, Pantalla de Privacidad y carga de 60 W por cable, frente a 45 W del S25 Ultra, que usa el Snapdragon 8 Elite.'],
         ['h2' => 'Plegable: Galaxy Z Flip8'],
-        ['p' => 'El Z Flip8 se dobla a lo alto, como una concha. Abierto tiene una pantalla de 6,7 pulgadas y cerrado usas la pantalla externa FlexWindow de 4,1 pulgadas. A cambio, tiene dos cámaras traseras (principal de 50 MP y ultra gran angular de 12 MP), batería de 4300 mAh y resistencia IP48, frente a la IP68 de los Ultra.'],
+        ['p' => 'El Z Flip8 se dobla a lo alto, como una concha. Abierto tiene una pantalla de 6,9 pulgadas y cerrado usas la pantalla externa FlexWindow de 4,1 pulgadas. A cambio, tiene dos cámaras traseras (principal de 50 MP y ultra gran angular de 12 MP), batería de 4300 mAh y resistencia IP48, frente a la IP68 de los Ultra.'],
         ['p' => 'Si estás comparando marcas de celulares buenos, en la guía iPhone vs Samsung ponemos lado a lado los celulares de gama alta de las dos. Todos los de nuestro catálogo son originales, con 1 año de garantía con Taptop Mobile y envío a toda Colombia.'],
     ],
     'faq' => [
