@@ -1,0 +1,71 @@
+<?php
+/**
+ * Tip: NFC en iPhone y celulares con NFC.
+ * Fuentes externas: support.apple.com/es-lamr/102626 (pagar con Apple Pay), support.apple.com/es-lamr/102775 (Apple Pay en Colombia),
+ * support.apple.com/es-es/guide/iphone/iphb3a73ec53/ios (etiquetas NFC), support.apple.com/guide/shortcuts/apdfbdbd7123/ios (activador NFC en Atajos),
+ * apple.com/co/iphone-18-pro/specs y apple.com/co/iphone-duo/specs (NFC con modo de lectura),
+ * samsung.com/co/support/mobile-devices/galaxy-phones-with-nfc/ (modelos Galaxy con NFC y cómo activarlo).
+ */
+return [
+    'slug' => 'activar-nfc-iphone',
+    'title' => 'Cómo activar el NFC en el iPhone y qué celulares tienen NFC',
+    'seo_title' => 'Cómo activar NFC en iPhone y qué celulares tienen NFC',
+    'description' => 'Cómo usar el NFC en el iPhone para pagar con Apple Pay o leer etiquetas, qué iPhone tienen NFC y cómo se activa en un Samsung Galaxy.',
+    'excerpt' => 'En el iPhone no tienes que activar el NFC. Te explicamos cómo pagar con Apple Pay, leer etiquetas y qué celulares tienen NFC.',
+    'published' => '2026-12-07',
+    'updated' => '2026-12-07',
+    'keywords' => [
+        'como activar nfc en iphone',
+        'como activar el nfc en iphone',
+        'activar nfc en iphone',
+        'nfc en iphone',
+        'celulares con nfc',
+        'que celulares tienen nfc',
+    ],
+    'blocks' => [
+        ['p' => 'Para activar el NFC en el iPhone no tienes que hacer nada: el NFC del iPhone funciona solo cuando lo necesitas. Las instrucciones de Apple para pagar o para leer una etiqueta no incluyen ningún paso para encenderlo, a diferencia de un Samsung Galaxy, donde sí hay un interruptor. Lo que sí tienes que configurar es Apple Pay, si lo quieres usar para pagar.'],
+        ['h2' => 'Cómo activar el NFC en el iPhone'],
+        ['p' => 'El NFC del iPhone se usa en dos casos: cuando pagas con Apple Pay y cuando acercas el iPhone a una etiqueta NFC. En los dos, el iPhone lo maneja por su cuenta.'],
+        ['h2' => 'Cómo pagar con el iPhone usando NFC'],
+        ['p' => 'Apple Pay funciona en Colombia. Para usarlo, primero agrega tu tarjeta en la app Wallet; tu banco tiene que admitir Apple Pay. Después, en la tienda:'],
+        ['ol' => [
+            'Haz doble clic en el botón lateral para abrir tu tarjeta predeterminada.',
+            'Si se te solicita, autentícate con Face ID, Touch ID o tu código.',
+            'Si quieres pagar con otra tarjeta, toca la tarjeta predeterminada y elige otra.',
+            'Sostén la parte superior del iPhone cerca del lector sin contacto hasta que veas Listo y una marca de verificación.',
+        ]],
+        ['h2' => 'Cómo leer una etiqueta NFC con el iPhone'],
+        ['p' => 'Algunos negocios usan etiquetas NFC para abrir una carta, un menú o una mini app (Apple las llama clips de apps). Para leerlas, acerca el iPhone a la etiqueta de NFC y, cuando aparezca el clip, toca Abrir.'],
+        ['p' => 'También puedes crear tus propias acciones. En la app Atajos, una automatización personal puede usar NFC como activador. Así, al acercar el iPhone a una etiqueta tuya, se ejecuta el atajo que tú armes.'],
+        ['h2' => 'Qué iPhone tienen NFC'],
+        ['p' => 'Todos los iPhone que vendemos tienen NFC. Así aparece en las especificaciones:'],
+        ['ul' => [
+            'iPhone 16: {spec:iphone-16:Conectividad}.',
+            'iPhone 17: {spec:iphone-17:Conectividad}.',
+            'iPhone 17 Pro Max: {spec:iphone-17-pro-max:Conectividad}.',
+            'iPhone 18 Pro, iPhone 18 Pro Max e iPhone Duo: Apple indica NFC con modo de lectura en sus especificaciones.',
+        ]],
+        ['h2' => 'Qué celulares tienen NFC'],
+        ['p' => 'Entre los Samsung que vendemos, el {producto:samsung-galaxy-s26-ultra} y el {producto:samsung-galaxy-s25-ultra} lo tienen, y Samsung Colombia los incluye en su lista de modelos con NFC.'],
+        ['p' => 'Si tienes otro celular y no sabes si trae NFC, la forma más rápida de saberlo es revisar las especificaciones del fabricante. En los Samsung hay un truco: si la opción no aparece en el menú de Conexiones, ese modelo no tiene NFC.'],
+        ['h2' => 'Cómo activar el NFC en un Samsung Galaxy'],
+        ['p' => 'En los Galaxy el NFC sí se enciende y se apaga. Estos son los pasos que da Samsung:'],
+        ['ol' => [
+            'Entra a Ajustes y selecciona Conexiones.',
+            'Toca Pagos NFC y sin contacto.',
+            'Activa el interruptor de la parte superior.',
+        ]],
+        ['p' => 'También lo puedes encender desde el panel rápido: desliza hacia abajo desde la parte superior de la pantalla y revisa que el ícono de NFC esté resaltado en azul.'],
+        ['h2' => 'Si vas a comprar celular pensando en el NFC'],
+        ['p' => 'Si ya tienes uno de los iPhone de esta lista, el NFC viene listo: solo configura Apple Pay en Wallet. Si vas a comprar y el NFC te importa para pagar, todos los iPhone que vendemos funcionan con Apple Pay. En los Galaxy Ultra, el pago depende de la app de pagos que elijas en Pagos NFC y sin contacto. Todos son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
+        ['products' => ['iphone-17', 'iphone-17-pro-max', 'iphone-16', 'samsung-galaxy-s26-ultra']],
+    ],
+    'faq' => [
+        ['q' => '¿Cómo activar el NFC en el iPhone?', 'a' => 'No hace falta activarlo. El iPhone usa el NFC solo cuando pagas con Apple Pay o acercas el teléfono a una etiqueta. Para pagar, agrega tu tarjeta en Wallet y haz doble clic en el botón lateral.'],
+        ['q' => '¿Funciona Apple Pay en Colombia?', 'a' => 'Sí. Colombia está en la lista de países donde Apple Pay está disponible. Tu banco tiene que admitirlo para que puedas agregar la tarjeta en Wallet.'],
+        ['q' => '¿El iPhone 16 tiene NFC?', 'a' => 'Sí. Sus especificaciones de conectividad son: {spec:iphone-16:Conectividad}.'],
+        ['q' => '¿Qué celulares tienen NFC?', 'a' => 'Todos los iPhone que vendemos y, entre los Samsung, el {producto:samsung-galaxy-s26-ultra} y el {producto:samsung-galaxy-s25-ultra}. En otros modelos, revisa las especificaciones del fabricante.'],
+    ],
+    'products' => ['iphone-17', 'iphone-17-pro-max', 'iphone-16', 'samsung-galaxy-s26-ultra', 'samsung-galaxy-s25-ultra'],
+    'related' => ['iphone-vs-samsung', 'cual-es-el-mejor-iphone'],
+];
