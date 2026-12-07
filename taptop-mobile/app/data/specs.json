@@ -32,7 +32,9 @@
         { "title": "Cámara", "images": { "Blanco estrella": "/assets/images/products/iphone-duo-blanco-estrella-camara.webp", "Cielo nocturno": "/assets/images/products/iphone-duo-cielo-nocturno-camara.webp" } },
         { "title": "Diseño ultradelgado", "images": { "Blanco estrella": "/assets/images/products/iphone-duo-blanco-estrella-lateral.webp", "Cielo nocturno": "/assets/images/products/iphone-duo-cielo-nocturno-lateral.webp" } }
       ],
-      "specs": []
+      "specs": [
+        { "title": "SIM", "detail": "Solo eSIM (sin SIM física)" }
+      ]
     },
     "iphone-17": {
       "status": "borrador",
