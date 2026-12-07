@@ -375,7 +375,12 @@ expect(!str_ends_with($siteHost, '.hostingersite.com') || is_noindex(), 'noindex
 expect(str_contains(catalog_lede('iphone', null), 'iPhone') && str_ends_with(catalog_lede('iphone', null), 'Originales, con 1 año de garantía directa y envío a toda Colombia.'), 'catálogo: texto de iPhone con garantía de 1 año', catalog_lede('iphone', null));
 expect(str_contains(catalog_lede('airpods', null), '3 meses de garantía'), 'catálogo: AirPods con garantía de accesorios', catalog_lede('airpods', null));
 expect(catalog_lede('iphone', 'apple') === catalog_lede('iphone', null) && str_contains(catalog_lede(null, 'samsung'), 'Galaxy') && catalog_lede(null, null) !== '', 'catálogo: categoría, marca y general');
-expect(str_ends_with(catalog_lede(null, null), 'Originales, con garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede(null, 'apple'), '1 año'), 'catálogo: sin categoría no promete un plazo de garantía');
+expect(str_ends_with(catalog_lede(null, null, [product()]), 'Originales, con garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede(null, 'apple'), '1 año'), 'catálogo: sin categoría no promete un plazo de garantía');
+$generic = product(['slug' => 'cargador-prueba', 'brand' => 'generico', 'category' => 'adaptadores']);
+expect(brand_label('generico') === 'Genérico' && brand_label('apple') === 'Apple' && !brand_is_original('generico') && brand_is_original('apple') && brand_is_original('nicols'), 'marcas: genérico con etiqueta y sin original');
+expect(catalog_lede(null, null, [product(), $generic]) === config('catalog_lede') . ' Con garantía directa y envío a toda Colombia.', 'catálogo: sin categoría y con un genérico no dice Originales', catalog_lede(null, null, [product(), $generic]));
+expect(str_ends_with(catalog_lede('accesorios', null, [$generic]), 'Con 3 meses de garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede('accesorios', null, [$generic]), 'Originales'), 'catálogo: Accesorios con un genérico no dice Originales', catalog_lede('accesorios', null, [$generic]));
+expect(!str_contains(catalog_lede(null, null), 'Originales') && !str_contains(catalog_lede('accesorios', null), 'Originales') && str_contains(catalog_lede('iphone', null), 'Originales'), 'catálogo real: el cargador genérico quita Originales de /productos y Accesorios, no de iPhone');
 $ledes = array_map(static fn (string $c): string => catalog_lede($c, null), nav_category_keys());
 expect(count(array_unique($ledes)) === count($ledes) && !str_contains(implode(' ', $ledes), 'IVA'), 'catálogo: un texto propio por categoría', $ledes);
 $catTitles = array_map('category_seo_title', nav_category_keys());
@@ -690,6 +695,17 @@ ob_start();
 @page_tips();
 $tipsOut = (string) ob_get_clean();
 expect(str_contains($tipsOut, 'href="/tips/prueba"'), 'tips: lista enlaza al artículo');
+
+// --- Productos genéricos: sin sello de original ni marca en el schema -------------------
+ob_start();
+@page_product('adaptador-apple-sin-nfc');
+$genericOut = (string) ob_get_clean();
+ob_start();
+@page_product('adaptador-apple-nfc');
+$appleOut = (string) ob_get_clean();
+expect(str_contains($genericOut, 'Cargador genérico para iPhone') && !str_contains($genericOut, '100 % original') && str_contains($appleOut, 'Producto 100 % original.'), 'ficha: el sello de original no sale en un producto genérico');
+expect(!str_contains($genericOut, '"@type":"Brand"') && str_contains($appleOut, '"brand":{"@type":"Brand","name":"Apple"}'), 'ficha: schema sin marca para un producto genérico');
+expect((new ProductPresenter('mark', true))->detail(product_repository()->findBySlug('adaptador-apple-sin-nfc'))['brand_original'] === false, 'ficha: el presenter marca el genérico como no original');
 $tipsEmpty = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
 mkdir($tipsEmpty);
 config_override('tips_dir', $tipsEmpty);

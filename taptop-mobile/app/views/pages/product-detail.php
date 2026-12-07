@@ -70,7 +70,7 @@ $ctaTrack = $product['track'] + [
       </div>
 
       <ul class="trust" aria-label="Por qué comprar aquí">
-<?php if ($product['brand'] !== 'generico'): ?>
+<?php if ($product['brand_original']): ?>
         <li><?= icon('seal', 'icon') ?><span>Producto 100 % original.</span></li>
 <?php endif; ?>
         <li><?= icon('shield', 'icon') ?><span><?= e(warranty_label(warranty_months_for($product['category']))) ?> de garantía directa con <?= e($business) ?>: si presenta un fallo, te lo cambiamos o te devolvemos tu dinero.</span></li>

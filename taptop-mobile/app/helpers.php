@@ -115,8 +115,9 @@ function warranty_months_for(string $category): int
  * Texto bajo el título del catálogo: el de la categoría (o el de la marca, o el general) más
  * la garantía de esa categoría y el envío. Sin categoría (equipos y accesorios mezclados) no se da plazo.
  */
-function catalog_lede(?string $category, ?string $brand): string
+function catalog_lede(?string $category, ?string $brand, ?array $products = null): string
 {
+    $products ??= product_repository()->filter($category !== null ? category_data_keys($category) : [], $brand);
     if ($category !== null) {
         $text = (string) (config('categories')[$category]['lede'] ?? '');
     } elseif ($brand !== null) {
@@ -125,9 +126,8 @@ function catalog_lede(?string $category, ?string $brand): string
         $text = (string) config('catalog_lede', '');
     }
     $term = $category !== null ? warranty_label(warranty_months_for($category)) . ' de ' : '';
-    // Categorías con productos genéricos (all_original => false) no prometen "Originales".
-    $original = $category === null || (bool) (config('categories')[$category]['all_original'] ?? true);
-    $tail = ($original ? 'Originales, con ' : 'Con ') . $term . 'garantía directa y envío a toda Colombia.';
+    // Si entre los productos listados hay alguno genérico, el texto no promete "Originales".
+    $tail = (products_all_original($products) ? 'Originales, con ' : 'Con ') . $term . 'garantía directa y envío a toda Colombia.';
     return trim($text . ' ' . $tail);
 }
 
@@ -569,9 +569,29 @@ function category_label(string $key): string
     return (string) (config('categories.' . $key . '.label') ?? $key);
 }
 
+/** Marcas en config: 'apple' => 'Apple' o, con más datos, 'generico' => ['label' => 'Genérico', 'original' => false]. */
 function brand_label(string $key): string
 {
-    return (string) (config('brands.' . $key) ?? $key);
+    $brand = config('brands.' . $key);
+    return (string) (is_array($brand) ? ($brand['label'] ?? $key) : ($brand ?? $key));
+}
+
+/** false para marcas marcadas 'original' => false (productos genéricos, sin marca reconocida). */
+function brand_is_original(string $key): bool
+{
+    $brand = config('brands.' . $key);
+    return !is_array($brand) || ($brand['original'] ?? true) !== false;
+}
+
+/** true si ninguno de los productos es de una marca genérica. */
+function products_all_original(array $products): bool
+{
+    foreach ($products as $product) {
+        if (!brand_is_original((string) ($product['brand'] ?? ''))) {
+            return false;
+        }
+    }
+    return true;
 }
 
 /** Lee un JSON de app/data. Devuelve null (y registra) si falta o está roto. */

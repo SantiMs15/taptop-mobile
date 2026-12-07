@@ -25,7 +25,7 @@ return [
         'cargador apple',
     ],
     'blocks' => [
-        ['p' => 'Un cargador de iPhone original es el adaptador de corriente que fabrica Apple, y hoy se compra aparte porque el iPhone ya no lo trae en la caja. En Taptop Mobile el original es el {producto:adaptador-apple-nfc}, que está {precio:adaptador-apple-nfc}. También tenemos el {producto:adaptador-apple-sin-nfc}, que está {precio:adaptador-apple-sin-nfc}. Esos son precios de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha.'],
+        ['p' => 'Un cargador de iPhone original es el adaptador de corriente que fabrica Apple, y hoy se compra aparte porque el iPhone ya no lo trae en la caja. En Taptop Mobile el original es el {producto:adaptador-apple-nfc}, que está {precio:adaptador-apple-nfc}. También tenemos un cargador genérico para iPhone, que está {precio:adaptador-apple-sin-nfc}. Esos son precios de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha.'],
         ['p' => 'Solo el primero es original de Apple. El segundo es un cargador genérico para iPhone: no lo fabrica Apple. Si no sabes cuál elegir, escríbenos por WhatsApp y te ayudamos.'],
         ['h2' => '¿Por qué el iPhone no trae cargador?'],
         ['p' => 'Apple dejó de incluir el adaptador de corriente en la caja del iPhone. En el caso del iPhone 17 Pro Max, por ejemplo, la caja trae el teléfono, un cable de carga USB-C de 1 metro y la documentación. Ni adaptador ni audífonos.'],

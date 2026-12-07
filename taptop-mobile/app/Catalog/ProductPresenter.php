@@ -225,6 +225,7 @@ final class ProductPresenter
             'name' => $product['name'],
             'brand' => $product['brand'],
             'brand_label' => brand_label($product['brand']),
+            'brand_original' => brand_is_original($product['brand']),
             'category' => $product['category'],
             'category_label' => category_label($product['category']),
             'url' => url('/productos/' . $product['slug']),

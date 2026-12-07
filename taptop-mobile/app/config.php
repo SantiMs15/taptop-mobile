@@ -124,15 +124,17 @@ return [
         'ipad' => ['label' => 'iPad', 'lede' => 'Precio en Colombia de iPad Pro, iPad Air e iPad, para estudiar, trabajar o crear.'],
         'relojes' => ['label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra con su precio en Colombia, según la caja, la correa y el tamaño.'],
         'airpods' => ['label' => 'AirPods', 'lede' => 'Precios de AirPods con cancelación activa de ruido, para música, llamadas y deporte.'],
-        'accesorios' => ['label' => 'Accesorios', 'lede' => 'Apple Pencil y cargadores (adaptadores de corriente) para tus equipos.', 'includes' => ['accesorios', 'adaptadores'], 'all_original' => false],
+        'accesorios' => ['label' => 'Accesorios', 'lede' => 'Apple Pencil y cargadores (adaptadores de corriente) para tus equipos.', 'includes' => ['accesorios', 'adaptadores']],
         'adaptadores' => ['label' => 'Adaptadores', 'nav' => false],
     ],
     'brands' => [
         'apple' => 'Apple',
         'samsung' => 'Samsung',
         'nicols' => 'Nicols',
-        // Productos sin marca (p. ej. el cargador genérico): la ficha no muestra "Producto 100 % original".
-        'generico' => 'Genérico',
+        // original => false: productos sin marca (p. ej. el cargador genérico). La ficha no muestra
+        // "Producto 100 % original", el catálogo que los lista no dice "Originales" y el feed y el
+        // schema no declaran marca.
+        'generico' => ['label' => 'Genérico', 'original' => false],
     ],
     'brand_filters' => ['apple', 'samsung'],
     // Texto bajo el título del catálogo sin categoría: general y por marca.

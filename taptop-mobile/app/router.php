@@ -165,7 +165,8 @@ function page_products(): void
 
     $presenter = product_presenter();
     $cards = [];
-    foreach (product_repository()->filter($category !== null ? category_data_keys($category) : [], $brand) as $product) {
+    $listed = product_repository()->filter($category !== null ? category_data_keys($category) : [], $brand);
+    foreach ($listed as $product) {
         $card = $presenter->card($product, 'productos');
         if ($card !== null) {
             $cards[] = $card;
@@ -176,7 +177,7 @@ function page_products(): void
     if ($brand !== null) {
         $heading .= ' de ' . brand_label($brand);
     }
-    $lede = catalog_lede($category, $brand);
+    $lede = catalog_lede($category, $brand, $listed);
     // SEO: el filtro de marca no es una página propia; su canonical es la misma vista sin marca.
     $seoTitle = $brand !== null ? $heading
         : ($category !== null ? category_seo_title($category) : 'Celulares y tecnología Apple y Samsung originales');
@@ -191,7 +192,7 @@ function page_products(): void
             'jsonld' => [breadcrumb_jsonld($crumbs)],
         ]),
         'heading' => $heading,
-        'lede' => catalog_lede($category, $brand),
+        'lede' => $lede,
         'cards' => sold_out_last($cards),
         'categories' => category_nav($category, $brand),
         'active_category' => $category,
@@ -480,6 +481,10 @@ function page_merchant_feed(): void
                 'g:google_product_category' => $googleCategory,
                 'g:product_type' => $type,
             ];
+            // Genéricos: sin g:brand (no tienen una marca que declarar); identifier_exists sigue en no.
+            if (!brand_is_original((string) $product['brand'])) {
+                unset($item['g:brand']);
+            }
             if ($color !== null) {
                 $item['g:color'] = $color;
             }
@@ -862,6 +867,10 @@ function product_jsonld(array $product, array $detail, string $description): arr
         'category' => category_label(nav_category_for((string) $product['category'])),
         'url' => absolute_url('/productos/' . $product['slug']),
     ];
+    // Genéricos: sin marca en el schema (no tienen una que declarar).
+    if (!brand_is_original((string) $product['brand'])) {
+        unset($data['brand']);
+    }
     if ($images !== []) {
         $data['image'] = array_values(array_unique($images));
     }
