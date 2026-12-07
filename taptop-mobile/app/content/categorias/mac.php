@@ -26,7 +26,7 @@ return [
     ],
     'faq' => [
         ['q' => '¿Qué MacBook comprar?', 'a' => 'Si lo usas para clases, documentos y entretenimiento, el MacBook Neo. Si trabajas muchas horas, editas fotos o conectas dos monitores, el MacBook Air con M5.'],
-        ['q' => '¿MacBook Neo o MacBook Air?', 'a' => 'El Air tiene chip M5, al menos 16 GB de memoria, pantalla de 13,6 pulgadas con gama P3, MagSafe 3 y soporte para dos monitores. El Neo tiene chip A18 Pro, 8 GB de memoria y pantalla de 13 pulgadas. En 13 pulgadas pesan lo mismo: 1,23 kg.'],
+        ['q' => '¿MacBook Neo o MacBook Air?', 'a' => 'El Air tiene chip M5, al menos 16 GB de memoria, pantalla de 13,6 pulgadas con gama P3, MagSafe 3 y soporte para dos monitores. El Neo tiene chip A18 Pro, 8 GB de memoria y pantalla de 13 pulgadas. Pesan lo mismo: 1,23 kg (el Air de 13 pulgadas).'],
         ['q' => '¿Cuánto vale un MacBook en Colombia?', 'a' => 'Precios de contado en nuestro catálogo. MacBook Neo: {precio:macbook-neo}. MacBook Air de 13 pulgadas con M5: {precio:macbook-air-m5}. Con tarjeta, PSE o Nequi el valor sube un poco.'],
         ['q' => '¿El Mac mini trae pantalla y teclado?', 'a' => 'No. Según Apple, en la caja vienen el Mac mini y el cable de corriente. Lo conectas a tu monitor, teclado y mouse, y admite hasta tres monitores a la vez.'],
     ],

@@ -71,7 +71,8 @@ function dispatch(string $method, string $uri): void
     } elseif (preg_match('#^/productos/([a-z0-9]+(?:-[a-z0-9]+)*)$#', $path, $match) === 1) {
         $legacy = legacy_product_slug($match[1]);
         if ($legacy !== null) {
-            redirect('/productos/' . $legacy, 301);
+            $carry = http_build_query(legacy_carry_query($_GET), '', '&', PHP_QUERY_RFC3986);
+            redirect('/productos/' . $legacy . ($carry !== '' ? '?' . $carry : ''), 301);
         }
         page_product($match[1]);
     } elseif ($path === '/carrito') {
@@ -1113,7 +1114,7 @@ function hero_slide_problem(mixed $slide): ?string
     }
     $cta = $slide['cta'] ?? null;
     if (!is_array($cta) || !is_string($cta['label'] ?? null) || !is_string($cta['href'] ?? null)
-        || ($cta['href'] !== 'whatsapp' && preg_match('#^/[a-z0-9/_-]*(\?categoria=[a-z0-9-]+)?$#', $cta['href']) !== 1)) {
+        || ($cta['href'] !== 'whatsapp' && preg_match('#^/[a-z0-9/_-]*$#', $cta['href']) !== 1)) {
         return 'cta inválido (href debe ser una ruta interna o "whatsapp")';
     }
     $image = $slide['image'] ?? null;

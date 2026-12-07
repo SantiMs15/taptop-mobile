@@ -750,6 +750,9 @@ foreach ($catPages as $catName => $catRender) {
 }
 expect(str_contains($catOut['sitemap'], '<loc>' . e(absolute_url('/apple-watch')) . '</loc>'), 'categorías: sitemap con /apple-watch');
 expect(str_contains($catOut['iphone'], '<link rel="canonical" href="' . e(absolute_url('/iphone')) . '"'), 'categorías: canonical de /iphone');
+expect(legacy_category_redirect(['categoria' => 'relojes', 'marca' => 'apple', 'utm_source' => 'ig', 'gclid' => 'x']) === '/apple-watch?marca=apple&utm_source=ig&gclid=x', 'categorías: el 301 conserva utm_source y gclid');
+expect(legacy_category_redirect(['categoria' => 'iphone', 'marca' => 'zzz', 'utm_campaign' => 'a b', 'fbclid' => 'q']) === '/iphone?utm_campaign=a%20b&fbclid=q', 'categorías: marca inválida se descarta y utm se conserva');
+expect(!str_contains((string) legacy_category_redirect(['categoria' => 'mac', 'utm_source' => 'x', 'z' => ['a']]), 'categoria') && legacy_category_redirect(['categoria' => 'mac', 'z' => ['a']]) === '/mac', 'categorías: categoria no va en el destino y los arrays se ignoran');
 expect(legacy_category_redirect(['categoria' => ['x']]) === null, 'categorías: sin 301 si ?categoria= es un array');
 
 // --- Categorías: guía y preguntas frecuentes ---

@@ -621,7 +621,26 @@ function legacy_category_redirect(array $query): ?string
     if (!is_string($brand) || !in_array($brand, (array) config('brand_filters', []), true)) {
         $brand = null;
     }
-    return category_url($category, $brand);
+    // El resto de parámetros (utm_*, gclid, fbclid...) viaja al destino; solo se descartan categoria y una marca inválida.
+    $extra = legacy_carry_query($query, ['categoria', 'marca']);
+    $target = category_url($category, $brand);
+    $qs = http_build_query($extra, '', '&', PHP_QUERY_RFC3986);
+    if ($qs !== '') {
+        $target .= (str_contains($target, '?') ? '&' : '?') . $qs;
+    }
+    return $target;
+}
+
+/** Parámetros de query de texto (no arrays), sin las claves de $drop, para conservarlos en un 301. */
+function legacy_carry_query(array $query, array $drop = []): array
+{
+    $carry = [];
+    foreach ($query as $key => $value) {
+        if (is_string($key) && is_string($value) && $value !== '' && !in_array($key, $drop, true)) {
+            $carry[$key] = $value;
+        }
+    }
+    return $carry;
 }
 
 /** Marcas en config: 'apple' => 'Apple' o, con más datos, 'generico' => ['label' => 'Genérico', 'original' => false]. */
