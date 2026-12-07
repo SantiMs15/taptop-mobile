@@ -22,7 +22,7 @@ return [
         ['h2' => 'AirPods 4 con cancelación activa de ruido'],
         ['p' => 'Duran hasta 5 horas por carga (hasta 4 con la cancelación activada) y hasta 30 horas con el estuche, y tienen resistencia IP54 al agua y al polvo. Para música, llamadas y el bus de todos los días, cumplen. Apple también hace unos AirPods 4 sin cancelación, así que fíjate en el nombre completo cuando compares precios.'],
         ['h2' => 'AirPods Pro 3'],
-        ['p' => 'Dan hasta 8 horas por carga con cancelación de ruido, tienen resistencia IP57 y traen almohadillas en cinco tallas. Suman sensor de ritmo cardíaco para tus entrenamientos. Su estuche da hasta 24 horas en total, menos que el de los AirPods 4.'],
+        ['p' => 'Dan hasta 8 horas por carga con cancelación de ruido, tienen resistencia IP57 y traen almohadillas en cinco tallas. Incluyen sensor de ritmo cardíaco para tus entrenamientos. Con el estuche suman hasta 24 horas en total.'],
         ['h2' => 'Audífonos tipo C'],
         ['p' => 'Si buscas audífonos tipo C, el estuche de los dos modelos carga con cable USB-C, el mismo conector de los iPhone de nuestro catálogo. También cargan sin cable: los AirPods 4 con cargadores Qi o el del Apple Watch, y los Pro 3 además con MagSafe.'],
         ['p' => 'Los AirPods de nuestro catálogo son originales, con 3 meses de garantía con Taptop Mobile y envío a toda Colombia.'],

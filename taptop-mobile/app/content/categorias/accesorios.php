@@ -6,7 +6,7 @@
  * ya no trae adaptador; el iPhone funciona con adaptadores de otros fabricantes que cumplan las normas de seguridad) y
  * support.apple.com/es-lamr/102574 (carga rápida: iPhone 16 con 20 W o más; iPhone 17 y 17 Pro Max con 40 W o más).
  * adaptador-apple-nfc: original, fabricado por Apple. adaptador-apple-sin-nfc: genérico, NO es de Apple (dato de Santi,
- * 2026-12-07). adaptador-nicols: marca Nicols, sin más datos (no se escribe potencia ni compatibilidad). Ningún cargador
+ * 2026-12-07). adaptador-nicols: marca Nicols, sin más datos (se nombra fuera de "Cargador para iPhone": no se le atribuye uso, potencia ni compatibilidad). Ningún cargador
  * tiene potencia confirmada: no se escriben vatios para ellos.
  * Apple Pencil, datos del tip apple-pencil-compatibilidad, con su fuente support.apple.com/es-lamr/108937 (Pencil Pro con
  * iPad Pro M4/M5, iPad Air M2/M3/M4 e iPad mini A17 Pro/A20 Pro; iPad A16 con Apple Pencil USB-C, no con el Pro) y
@@ -19,9 +19,9 @@ return [
     'keywords' => ['cargador apple', 'cargador para iphone', 'accesorios para celulares', 'accesorios celulares'],
     'blocks' => [
         ['h2' => 'Accesorios para iPhone y iPad'],
-        ['p' => 'En nuestro catálogo de accesorios para celulares y iPad hay cargadores para iPhone y el {producto:apple-pencil-pro}. El precio de cada tarjeta es de contado (transferencia o consignación); con tarjeta, PSE o Nequi sube un poco.'],
+        ['p' => 'En nuestro catálogo de accesorios para celulares y iPad hay cargadores para iPhone, el {producto:adaptador-nicols} y el {producto:apple-pencil-pro}. El precio de cada tarjeta es de contado (transferencia o consignación); con tarjeta, PSE o Nequi sube un poco.'],
         ['h2' => 'Cargador para iPhone'],
-        ['p' => 'Apple dejó de incluir el adaptador de corriente en la caja del iPhone, así que se compra aparte. Si buscas un cargador Apple, está el {producto:adaptador-apple-nfc}, que fabrica Apple. El {producto:adaptador-apple-sin-nfc} es de otro fabricante, no de Apple. También está el {producto:adaptador-nicols}, de la marca Nicols.'],
+        ['p' => 'Apple dejó de incluir el adaptador de corriente en la caja del iPhone, así que se compra aparte. Si buscas un cargador Apple, está el {producto:adaptador-apple-nfc}, que fabrica Apple. El {producto:adaptador-apple-sin-nfc} es de otro fabricante, no de Apple.'],
         ['p' => 'Según Apple, el iPhone funciona con adaptadores de otros fabricantes que cumplan las normas de seguridad. La potencia cambia la velocidad: para la carga rápida, Apple pide 20 W o más en el iPhone 16 y 40 W o más en el iPhone 17. Con un adaptador de menos potencia carga igual, pero más despacio.'],
         ['h2' => 'Apple Pencil Pro'],
         ['p' => 'Funciona con el iPad Pro con M4 o M5, el iPad Air con M2, M3 o M4 y el iPad mini con A17 Pro o A20 Pro. No sirve con el iPad con chip A16, que usa el Apple Pencil (USB-C). Se pega con imán al lateral del iPad, y ahí se enlaza y se carga.'],
