@@ -1,0 +1,78 @@
+<?php
+/**
+ * Tip: restablecer un iPhone de fábrica y restablecer la configuración de red.
+ * Fuentes externas: support.apple.com/es-lamr/ht204686 (pasos de Borrar todo el contenido y configuración),
+ * support.apple.com/es-lamr/guide/iphone/iphea1c2fe48/ios (opciones de Restablecer, red),
+ * support.apple.com/es-lamr/109511 (antes de vender: respaldo, cerrar sesión, Buscar y Bloqueo de activación),
+ * support.apple.com/es-lamr/118107 (restaurar con computadora).
+ * Los nombres de menú son los de las páginas de Apple en español de Latinoamérica.
+ */
+return [
+    'slug' => 'restablecer-iphone-de-fabrica',
+    'title' => 'Cómo restablecer de fábrica un iPhone (y solo la red)',
+    'seo_title' => 'Cómo restablecer de fábrica un iPhone paso a paso',
+    'description' => 'Pasos de Apple para restablecer de fábrica un iPhone, qué hacer antes (respaldo, Buscar, cuenta de Apple) y cómo restablecer solo la configuración de red.',
+    'excerpt' => 'Los pasos oficiales para dejar tu iPhone como nuevo, qué hacer antes de borrarlo y cuándo basta con restablecer la configuración de red.',
+    'published' => '2026-12-07',
+    'updated' => '2026-12-07',
+    'keywords' => [
+        'como restablecer de fabrica un iphone',
+        'como resetear un iphone',
+        'restablecer iphone de fabrica',
+        'restablecer ajustes de red',
+        'restablecer configuracion de red iphone',
+        'how to reset network settings on iphone',
+    ],
+    'blocks' => [
+        ['p' => 'Para restablecer de fábrica un iPhone ve a Configuración > General > Transferir o restablecer iPhone y toca Borrar todo el contenido y configuración. El iPhone te pide el código, termina el respaldo, te pide la contraseña de tu cuenta de Apple y se borra. Al terminar aparece la pantalla Hola, como el día que lo sacaste de la caja.'],
+        ['p' => 'Antes de hacerlo, piensa si de verdad necesitas borrarlo todo. Si el problema es que no conecta al Wi-Fi o a los datos, a veces basta con restablecer la configuración de red, que no toca tus fotos ni tus apps.'],
+        ['h2' => 'Antes de borrar: respaldo, cuenta de Apple y Buscar'],
+        ['p' => 'Borrar el iPhone elimina todo lo que tiene guardado. Apple recomienda tres cosas antes de empezar, sobre todo si lo vas a vender o regalar:'],
+        ['ul' => [
+            'Haz un respaldo. Con él puedes pasar tus datos a otro iPhone o devolverlos a este después de borrarlo.',
+            'Ten a mano la contraseña de tu cuenta de Apple. El iPhone te la pide durante el proceso.',
+            'Si el iPhone va a cambiar de dueño, cierra sesión en iCloud y en la App Store. Desde iOS 26, al cerrar sesión puedes elegir entre Borrar este iPhone o Cerrar sesión sin borrar.',
+        ]],
+        ['p' => 'Según Apple, cuando borras el contenido del iPhone desde Configuración, Buscar mi iPhone y el Bloqueo de activación se desactivan. Por eso, si el iPhone va a cambiar de dueño, bórralo así. Lo que guardaste en iCloud no se borra; sigue en tu cuenta.'],
+        ['h2' => 'Cómo restablecer de fábrica un iPhone paso a paso'],
+        ['p' => 'Estos son los pasos que publica Apple:'],
+        ['ol' => [
+            'Ve a Configuración.',
+            'Toca General.',
+            'Toca Transferir o restablecer iPhone.',
+            'Toca Borrar todo el contenido y configuración.',
+            'Toca Continuar.',
+            'Elige si quieres conservar o eliminar tu eSIM.',
+            'Ingresa el código de tu iPhone.',
+            'Espera a que termine el respaldo.',
+            'Ingresa la contraseña de tu cuenta de Apple.',
+            'Toca Listo en el teclado.',
+            'Espera a que el iPhone se restablezca. Cuando veas la pantalla Hola, terminó.',
+        ]],
+        ['p' => 'Ojo con la eSIM. Si la eliminas, Apple advierte que tienes que comunicarte con tu operador para reactivar tu plan de datos. Si el iPhone se queda contigo, lo normal es conservarla.'],
+        ['h2' => 'Resetear un iPhone desde la computadora'],
+        ['p' => 'También puedes restaurarlo conectándolo a una computadora: en una Mac con el Finder y en un PC con la app Dispositivos Apple (o iTunes actualizado). Apple pide desactivar Buscar mi iPhone y hacer un respaldo antes. Después seleccionas tu iPhone y haces clic en Restaurar iPhone. Esta restauración también borra toda la información y la configuración.'],
+        ['h2' => 'Restablecer ajustes de red en el iPhone'],
+        ['p' => 'Si tu iPhone no se conecta bien al Wi-Fi o a los datos, prueba primero esto. En el menú de Apple la opción se llama Restablecer la configuración de red:'],
+        ['ol' => [
+            'Ve a Configuración.',
+            'Toca General.',
+            'Toca Transferir o restablecer iPhone.',
+            'Toca Restablecer.',
+            'Toca Restablecer la configuración de red.',
+        ]],
+        ['p' => 'Qué pasa después, según Apple: se eliminan las redes que habías usado (vas a tener que escribir otra vez las claves del Wi-Fi), las VPN que no vinieron de un perfil de configuración, y el nombre del dispositivo vuelve a ser "iPhone". El Wi-Fi se apaga y se vuelve a prender, y puede que el roaming de datos quede desactivado. Tus fotos, mensajes y apps no se tocan.'],
+        ['p' => 'En ese mismo menú está Restablecer toda la configuración. Esa opción devuelve todos los ajustes a como venían, incluidas la red y las tarjetas de Apple Pay, pero tampoco borra tus datos ni tus contenidos.'],
+        ['h2' => 'Si vas a cambiar de iPhone'],
+        ['p' => 'Haz el respaldo, borra el viejo con los pasos de arriba y configura el nuevo desde ese respaldo. Si estás buscando el siguiente, en Taptop Mobile todos los iPhone son originales, tienen garantía con nosotros y te los enviamos a toda Colombia. Cualquier duda con el cambio, escríbenos por WhatsApp.'],
+        ['products' => ['iphone-17', 'iphone-17-pro-max', 'iphone-18-pro']],
+    ],
+    'faq' => [
+        ['q' => '¿Restablecer de fábrica un iPhone borra lo que tengo en iCloud?', 'a' => 'No. Borrar el iPhone elimina lo que está guardado en el teléfono, pero lo que tienes en iCloud sigue en tu cuenta de Apple.'],
+        ['q' => '¿Qué pasa si restablezco los ajustes de red del iPhone?', 'a' => 'Se borran las redes Wi-Fi guardadas y sus claves, las VPN que configuraste a mano y el nombre del equipo vuelve a "iPhone". Tus fotos, apps y mensajes quedan igual.'],
+        ['q' => '¿Cómo se restablecen los ajustes de red en el iPhone?', 'a' => 'Ve a Configuración > General > Transferir o restablecer iPhone > Restablecer y toca Restablecer la configuración de red.'],
+        ['q' => '¿Tengo que quitar Buscar antes de vender mi iPhone?', 'a' => 'Si lo borras desde Configuración con Borrar todo el contenido y configuración, Apple dice que Buscar mi iPhone y el Bloqueo de activación se desactivan. Si lo restauras con una computadora, Apple pide desactivar Buscar antes.'],
+    ],
+    'products' => ['iphone-17', 'iphone-17-pro-max', 'iphone-18-pro'],
+    'related' => ['cual-es-el-mejor-iphone', 'activar-nfc-iphone'],
+];

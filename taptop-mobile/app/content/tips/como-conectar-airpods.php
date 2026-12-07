@@ -1,0 +1,70 @@
+<?php
+/**
+ * Tip: cómo conectar los AirPods (iPhone, Mac, Android) y ver la carga.
+ * Fuentes externas: support.apple.com/es-lamr/104989 (conectar al iPhone, requisitos de iOS),
+ * support.apple.com/es-lamr/guide/airpods/dev7c85810f2 (Mac y conexión automática con la misma cuenta de Apple),
+ * support.apple.com/es-lamr/guide/airpods/dev499c9718b/web (dispositivos de otro fabricante: Android, sin Siri),
+ * support.apple.com/es-lamr/119912 (nivel de carga en iPhone y Mac, luz de estado).
+ */
+return [
+    'slug' => 'como-conectar-airpods',
+    'title' => 'Cómo conectar AirPods al iPhone, a la Mac o a un Android',
+    'seo_title' => 'Cómo conectar AirPods a iPhone, Mac y Android',
+    'description' => 'Pasos de Apple para conectar AirPods al iPhone, a la Mac y a un Android, cómo saber si los AirPods están cargados y qué hacer si no aparecen.',
+    'excerpt' => 'Conectar AirPods toma segundos en un iPhone y un poco más en Mac o Android. Te contamos los pasos y cómo ver cuánta batería les queda.',
+    'published' => '2026-12-07',
+    'updated' => '2026-12-07',
+    'keywords' => [
+        'como conectar airpods',
+        'como conectar los airpods',
+        'como conectar airpods a iphone',
+        'airpods mac',
+        'los airpods funcionan con android',
+        'como saber si los airpods estan cargados',
+        'como conectar audifonos inalambricos',
+    ],
+    'blocks' => [
+        ['p' => 'Para conectar AirPods a un iPhone, ve a la pantalla de inicio, abre la tapa del estuche con los AirPods adentro y ponlo junto al iPhone. En la pantalla aparece la opción Conectar: tócala, sigue las instrucciones y toca Listo. Si tienes sesión iniciada en iCloud, los AirPods quedan configurados también en tus otros dispositivos Apple con la misma cuenta.'],
+        ['h2' => 'Cómo conectar AirPods a iPhone si no aparece la ventana'],
+        ['p' => 'Si ya los habías enlazado con otro equipo o la animación no sale, conéctalos a mano:'],
+        ['ol' => [
+            'Con los AirPods dentro del estuche, abre la tapa.',
+            'En los AirPods 4 y los AirPods Pro 3, toca dos veces la parte frontal del estuche hasta que la luz de estado parpadee en blanco. En modelos anteriores, mantén presionado el botón de configuración de la parte de atrás del estuche.',
+            'Ve a Configuración y toca Bluetooth.',
+            'Selecciona tus AirPods cuando aparezcan en la lista.',
+        ]],
+        ['p' => 'Revisa también la versión de iOS. Apple pide iOS 18 o posterior para los AirPods 4 e iOS 26 o posterior para los AirPods Pro 3.'],
+        ['h2' => 'Cómo conectar AirPods a la Mac'],
+        ['p' => 'Si ya los configuraste con tu iPhone y la Mac usa la misma cuenta de Apple, se conectan solos. Si no, Apple indica estos pasos:'],
+        ['ol' => [
+            'En la Mac, abre Configuración del Sistema.',
+            'Haz clic en Bluetooth en la barra lateral y verifica que esté activado.',
+            'Abre el estuche con los AirPods adentro y ponlos en modo de enlace (doble toque en el frente del estuche en AirPods 4 y Pro 3).',
+            'Selecciona tus AirPods en la lista de dispositivos y haz clic en Conectar.',
+        ]],
+        ['h2' => '¿Los AirPods funcionan con Android?'],
+        ['p' => 'Sí. Apple dice que puedes usar los AirPods como audífonos Bluetooth en un dispositivo de otro fabricante: escuchas y hablas, pero no puedes usar Siri. Los pasos que da Apple son estos:'],
+        ['ol' => [
+            'En el Android, activa el Bluetooth. Apple da como ejemplo la ruta Ajustes > Conexiones > Bluetooth.',
+            'Con los AirPods 4 o los AirPods Pro 3, abre el estuche con los AirPods adentro, ponlo junto al teléfono y toca dos veces el frente del estuche hasta que la luz parpadee en blanco.',
+            'Cuando los AirPods aparezcan en la lista de dispositivos Bluetooth, selecciónalos.',
+        ]],
+        ['h2' => 'Cómo saber si los AirPods están cargados'],
+        ['p' => 'En el iPhone, abre la tapa del estuche o saca los AirPods, ve a Configuración > Bluetooth y toca el botón de información junto a tus AirPods. Ahí ves el nivel de carga. El iPhone también te avisa cuando quedan 20, 10 y 5 %.'],
+        ['p' => 'En la Mac, pon los AirPods cerca, haz clic en el Centro de control, luego en Sonido, y selecciónalos en la lista.'],
+        ['p' => 'Sin ningún equipo a la mano, mira la luz del estuche. Con los AirPods adentro y la tapa abierta, la luz muestra la carga de los AirPods; sin ellos, la del estuche. Verde quiere decir carga completa y ámbar, menos de una carga completa. Si no ves ninguna luz, Apple dice que puede que tengas que cargarlos antes de volver a usarlos.'],
+        ['h2' => 'Cómo conectar audífonos inalámbricos en general'],
+        ['p' => 'Con otras marcas la idea es la misma: activas el Bluetooth del celular, pones los audífonos en modo de enlace y los eliges en la lista. Lo que cambia es cómo se entra al modo de enlace; eso lo dice el manual de cada marca.'],
+        ['h2' => 'Si estás buscando AirPods'],
+        ['p' => 'Hoy tienes los {producto:airpods-4-cancelacion-activa-de-ruido}, {precio:airpods-4-cancelacion-activa-de-ruido} pagando por transferencia o consignación (con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha). Los AirPods Pro 3 también están en nuestro catálogo. Son originales, con garantía con Taptop Mobile y envío a toda Colombia.'],
+        ['products' => ['airpods-4-cancelacion-activa-de-ruido', 'airpods-pro-3']],
+    ],
+    'faq' => [
+        ['q' => '¿Los AirPods funcionan con Android?', 'a' => 'Sí, como audífonos Bluetooth. Apple aclara que en un dispositivo de otro fabricante puedes escuchar y hablar, pero no usar Siri.'],
+        ['q' => '¿Cómo saber si los AirPods están cargados?', 'a' => 'En el iPhone, abre el estuche y ve a Configuración > Bluetooth > botón de información de tus AirPods. Sin iPhone, mira la luz del estuche: verde es carga completa y ámbar, menos de una carga completa.'],
+        ['q' => '¿Por qué mis AirPods no aparecen en el iPhone?', 'a' => 'Ponlos en modo de enlace: en AirPods 4 y Pro 3 toca dos veces el frente del estuche abierto hasta que la luz parpadee en blanco. Luego búscalos en Configuración > Bluetooth y revisa que tu iOS sea compatible con tu modelo.'],
+        ['q' => '¿Tengo que conectar los AirPods otra vez en mi Mac?', 'a' => 'Si la Mac tiene la misma cuenta de Apple que tu iPhone, no. Según Apple, se conectan automáticamente a tus otros dispositivos Apple con esa cuenta.'],
+    ],
+    'products' => ['airpods-4-cancelacion-activa-de-ruido', 'airpods-pro-3'],
+    'related' => ['cuales-airpods-comprar'],
+];
