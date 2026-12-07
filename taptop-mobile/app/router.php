@@ -173,7 +173,7 @@ function page_products(): void
         }
     }
 
-    $heading = $category !== null ? category_label($category) : 'Productos';
+    $heading = $category !== null ? category_label($category) : 'Celulares y tecnología Apple y Samsung';
     if ($brand !== null) {
         $heading .= ' de ' . brand_label($brand);
     }
@@ -335,7 +335,7 @@ function page_tip(string $slug): void
 function page_contact(): void
 {
     render_page('contact', [
-        'meta' => page_meta('contact', 'Contáctanos', '/contacto', [], [
+        'meta' => page_meta('contact', 'Contacto por WhatsApp: asesoría Apple y Samsung', '/contacto', [], [
             'description' => seo_clip('Escríbenos por WhatsApp al ' . config('whatsapp_display') . ', '
                 . mb_strtolower((string) config('support_days_label')) . ' de ' . rtrim((string) config('support_hours_label'), '.')
                 . '. Te asesoramos para comprar Apple y Samsung originales.'),

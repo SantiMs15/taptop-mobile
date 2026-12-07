@@ -463,6 +463,18 @@ function is_noindex(): bool
 }
 
 /** JSON-LD de la organización: tienda en línea sin local, con cobertura nacional (7 y 11 del brief). */
+/** WebSite: le dice a Google el nombre del sitio que muestra en los resultados. */
+function website_jsonld(): array
+{
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => (string) config('business_name'),
+        'url' => absolute_url('/'),
+        'inLanguage' => 'es-CO',
+    ];
+}
+
 function organization_jsonld(): array
 {
     $data = [

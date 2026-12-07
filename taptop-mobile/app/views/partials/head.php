@@ -84,6 +84,7 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
 })(document);
 </script>
 <?php if ($meta['id'] === 'home'): ?>
+<script type="application/ld+json"><?= json_for_script(website_jsonld()) ?></script>
 <script type="application/ld+json"><?= json_for_script(organization_jsonld()) ?></script>
 <?php endif; ?>
 <?php foreach ((array) ($meta['jsonld'] ?? []) as $jsonld): ?>
