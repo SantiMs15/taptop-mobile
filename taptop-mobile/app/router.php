@@ -757,12 +757,12 @@ function product_seo_description(array $product): string
 function category_seo_title(string $key): string
 {
     return [
-        'iphone' => 'iPhone originales precio en Colombia',
+        'iphone' => 'iPhone originales: precio en Colombia',
         'samsung' => 'Celulares Samsung gama alta en Colombia',
-        'mac' => 'MacBook y Mac mini precio en Colombia',
-        'ipad' => 'iPad precio en Colombia',
-        'relojes' => 'Apple Watch precio en Colombia',
-        'airpods' => 'AirPods originales precio en Colombia',
+        'mac' => 'MacBook y Mac mini: precio en Colombia',
+        'ipad' => 'iPad: precio en Colombia',
+        'relojes' => 'Apple Watch: precio en Colombia',
+        'airpods' => 'AirPods originales: precio en Colombia',
         'accesorios' => 'Apple Pencil y cargadores originales',
     ][$key] ?? category_label($key) . ' originales en Colombia';
 }
