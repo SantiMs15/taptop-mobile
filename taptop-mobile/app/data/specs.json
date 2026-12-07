@@ -14,7 +14,7 @@
       "specs": [
         { "title": "Pantalla", "detail": "6,1\" OLED Super Retina XDR, 2556 × 1179, 460 ppi, hasta 2000 nits en exteriores" },
         { "title": "Chip", "detail": "A18, CPU de 6 núcleos, GPU de 5 núcleos, Neural Engine de 16 núcleos" },
-        { "title": "Cámara trasera", "detail": "Fusion principal de 48 MP (ƒ/1,6), telefoto 2x de 12 MP, ultra gran angular de 12 MP" },
+        { "title": "Cámara trasera", "detail": "Sistema avanzado de dos cámaras: Fusion principal de 48 MP (ƒ/1,6) y ultra gran angular de 12 MP; también permite teleobjetivo 2x de 12 MP" },
         { "title": "Cámara frontal", "detail": "TrueDepth de 12 MP" },
         { "title": "Batería", "detail": "Hasta 22 h de video; carga rápida al 50 % en unos 30 min (adaptador de 20 W o más); MagSafe y Qi2 hasta 25 W" },
         { "title": "Conectividad", "detail": "5G, Wi-Fi 7, Bluetooth 5.3, NFC, Ultra Wideband, satélite (SOS)" },
@@ -45,7 +45,7 @@
       "specs": [
         { "title": "Pantalla", "detail": "6,3\" OLED Super Retina XDR, 2622 × 1206, 460 ppi, 120 Hz, siempre activa, Dynamic Island" },
         { "title": "Chip", "detail": "A19, CPU de 6 núcleos, GPU de 5 núcleos, Neural Engine de 16 núcleos" },
-        { "title": "Cámara trasera", "detail": "Fusion principal de 48 MP (ƒ/1,6), telefoto 2x de 12 MP, ultra gran angular de 48 MP" },
+        { "title": "Cámara trasera", "detail": "Sistema de dos cámaras Fusion de 48 MP: principal (ƒ/1,6) y ultra gran angular; también permite teleobjetivo de calidad óptica 2x de 12 MP" },
         { "title": "Cámara frontal", "detail": "Center Stage de 18 MP" },
         { "title": "Batería", "detail": "Hasta 30 h de video; carga rápida al 50 % en unos 20 min (40 W); MagSafe y Qi2 hasta 25 W" },
         { "title": "Conectividad", "detail": "5G, Wi-Fi 7, Bluetooth 6, chip N1, NFC, Ultra Wideband, satélite" },
