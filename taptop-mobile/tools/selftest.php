@@ -641,6 +641,9 @@ expect(tip_validate(['blocks' => [['p' => 'Mira {precio:no-existe}']]] + $tipOk)
 expect(tip_validate(['blocks' => [['p' => 'Mira {precio:iphone-17-pro-max:SKU-FALSO}']]] + $tipOk) !== [], 'tips: token con SKU inexistente es error');
 expect(tip_validate(['faq' => [['q' => 'Q', 'a' => 'Cuesta $1.200.000']]] + $tipOk) !== [], 'tips: precio en faq es error');
 expect(tip_validate(['blocks' => [['dl' => ['T' => 'x'], 'p' => 'y']]] + $tipOk) !== [], 'tips: bloque con dos claves es error');
+$specProduct = null; foreach (product_repository()->all() as $cand) { if (($cand['specs_status'] ?? '') !== 'pendiente' && !empty($cand['specs'])) { $specProduct = $cand; break; } }
+expect($specProduct !== null && tip_validate(['blocks' => [['p' => 'Mira {spec:' . $specProduct['slug'] . ':Título que no existe}']]] + $tipOk) !== [], 'tips: título de spec inexistente es error');
+expect($specProduct !== null && tip_validate(['blocks' => [['p' => 'Mira {spec:' . $specProduct['slug'] . ':' . $specProduct['specs'][0]['title'] . '}']]] + $tipOk) === [], 'tips: título de spec existente es válido');
 $tipsTmp = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
 mkdir($tipsTmp);
 file_put_contents($tipsTmp . '/prueba.php', '<?php return ' . var_export($tipOk + ['products' => ['iphone-17-pro-max']], true) . ';');
@@ -696,6 +699,16 @@ $sitemapOut = (string) ob_get_clean();
 expect(!str_contains($sitemapOut, '/tips<'), 'tips: sin artículos, /tips fuera del sitemap');
 rmdir($tipsEmpty);
 config_override('tips_dir', APP_PATH . '/content/tips');
+
+// Todos los artículos reales deben validar: si un producto citado se retira, el deploy se bloquea aquí.
+config_override('tips_dir', APP_PATH . '/content/tips');
+$tipsBad = [];
+foreach (tip_load_all() as $tipName => $tipEntry) {
+    if ($tipEntry['errors'] !== []) {
+        $tipsBad[] = $tipName . ' (' . implode('; ', $tipEntry['errors']) . ')';
+    }
+}
+expect($tipsBad === [], 'tips: todos los artículos reales validan', implode(' | ', $tipsBad));
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

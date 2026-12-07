@@ -182,7 +182,7 @@ function tip_validate(mixed $raw): array
         }
         if (preg_match_all(TIP_TOKEN_PATTERN, $text, $matches, PREG_SET_ORDER) > 0) {
             foreach ($matches as $m) {
-                $parts = explode(':', $m[2]);
+                $parts = explode(':', $m[2], 3);
                 $product = $repository->findBySlug($parts[0]);
                 if ($product === null) {
                     $errors[] = "token {$m[0]}: producto inexistente.";
@@ -192,6 +192,12 @@ function tip_validate(mixed $raw): array
                     $skus = array_column($product['variants'], 'sku');
                     if (!in_array($parts[1], $skus, true)) {
                         $errors[] = "token {$m[0]}: SKU inexistente.";
+                    }
+                }
+                if ($m[1] === 'spec' && ($product['specs_status'] ?? '') !== 'pendiente' && ($product['specs'] ?? []) !== []) {
+                    $titles = array_column($product['specs'], 'title');
+                    if (!isset($parts[1]) || !in_array($parts[1], $titles, true)) {
+                        $errors[] = "token {$m[0]}: título de spec inexistente en {$parts[0]}.";
                     }
                 }
             }
