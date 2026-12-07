@@ -24,7 +24,11 @@ return [
     ],
     'blocks' => [
         ['p' => 'En iPhone vs Samsung no hay un ganador para todos. Los dos hacen celulares de gama alta con muy buena cámara y pantalla grande, así que la decisión casi siempre sale de otro lado: qué otros aparatos tienes, qué sistema te resulta más cómodo y qué esperas de la cámara. Si ya usas Mac, iPad, AirPods o Apple Watch, el iPhone encaja mejor con lo que tienes. Si quieres Android, un lápiz dentro del celular o mucho zoom, mira los Galaxy Ultra.'],
-        ['p' => 'Como referencia de precio, el iPhone 17 Pro Max está {precio:iphone-17-pro-max} y el Galaxy S26 Ultra {precio:samsung-galaxy-s26-ultra}. Son precios de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en cada ficha.'],
+        ['p' => 'Estos son los precios de referencia en nuestro catálogo. El precio que mostramos es de contado, por transferencia o consignación; con tarjeta, PSE o Nequi sube un poco.'],
+        ['ul' => [
+            'iPhone 17 Pro Max: {precio:iphone-17-pro-max}.',
+            'Galaxy S26 Ultra: {precio:samsung-galaxy-s26-ultra}.',
+        ]],
         ['h2' => 'Apple vs Samsung: la diferencia de fondo'],
         ['p' => 'El iPhone usa iOS y solo lo fabrica Apple. Los Galaxy usan Android con la capa de Samsung, One UI; el S26 Ultra, por ejemplo, sale con One UI 8.5 basada en Android 16, según Samsung. Si llevas años en uno de los dos sistemas, ya tienes tus apps, tus fotos y tus costumbres ahí, y cambiar tiene un costo de tiempo.'],
         ['h2' => 'Celulares gama alta: qué comparar'],
@@ -38,9 +42,9 @@ return [
         ['p' => 'En tamaño de pantalla están parejos: los cuatro tienen 6,9 pulgadas. La diferencia está en la cámara y en lo que cada uno trae aparte.'],
         ['h2' => 'Cámaras: dos formas de hacer zoom'],
         ['p' => 'Los iPhone Pro Max tienen tres cámaras traseras, todas de 48 MP. En el 18 Pro Max la principal tiene apertura variable, que te da más control sobre la luz y el desenfoque del fondo.'],
-        ['p' => 'Samsung apuesta por más cámaras y más zoom. El S26 Ultra trae {spec:samsung-galaxy-s26-ultra:Cámaras traseras}. Si fotografías mucho de lejos, como conciertos, partidos o animales, ese teleobjetivo de 5x pesa. Si tomas sobre todo fotos de personas, comida o viajes, los dos te van a dar buenos resultados.'],
+        ['p' => 'Samsung apuesta por más cámaras y un teleobjetivo de 5x. El S26 Ultra trae {spec:samsung-galaxy-s26-ultra:Cámaras traseras}. Si fotografías mucho de lejos, como conciertos, partidos o animales, ese teleobjetivo de 5x pesa. Si tomas sobre todo fotos de personas, comida o viajes, los dos te van a dar buenos resultados.'],
         ['h2' => 'Plegables: iPhone Duo y Galaxy Z Flip8'],
-        ['p' => 'Las dos marcas tienen plegable, pero se usan distinto. El iPhone Duo se abre como un libro: cerrado tiene una pantalla de 5,4 pulgadas y abierto una de 7,6 pulgadas, cómoda para leer o ver series. El Galaxy Z Flip8, que está en nuestro catálogo, se dobla al revés: abierto tiene una pantalla de 6,7 pulgadas y cerrado usas la pantalla externa FlexWindow de 4,1 pulgadas. Si quieres más pantalla, mira el Duo; si quieres un celular normal que se doble, mira el Flip.'],
+        ['p' => 'Las dos marcas tienen plegable, pero se usan distinto. El iPhone Duo se abre como un libro: cerrado tiene una pantalla de 5,4 pulgadas y abierto una de 7,6 pulgadas, cómoda para leer o ver series. El Galaxy Z Flip8, que está en nuestro catálogo, se dobla a lo alto, como una concha: abierto tiene una pantalla de 6,7 pulgadas y cerrado usas la pantalla externa FlexWindow de 4,1 pulgadas. Si quieres más pantalla, mira el Duo; si quieres un celular normal que se doble, mira el Flip.'],
         ['h2' => 'Ecosistema Apple: cuándo pesa más que el celular'],
         ['p' => 'Si ya tienes otros productos Apple, el ecosistema puede pesar más que el celular mismo. Con Continuidad, el iPhone, la Mac y el iPad trabajan juntos si usas la misma cuenta. Estas son algunas funciones que Apple describe:'],
         ['ul' => [
@@ -48,7 +52,7 @@ return [
             'Portapapeles Universal: copias en el iPhone y pegas en la Mac.',
             'Duplicación del iPhone: ves y usas tu iPhone desde la Mac.',
             'AirDrop: pasas fotos y archivos entre dispositivos Apple.',
-            'Llamadas y mensajes: los mensajes de iMessage y SMS del iPhone también aparecen en la Mac, el iPad y el Apple Watch.',
+            'Mensajes: los mensajes de iMessage y SMS del iPhone también aparecen en la Mac, el iPad y el Apple Watch.',
         ]],
         ['p' => 'El Apple Watch, además, necesita un iPhone: Apple pide un iPhone 11 o posterior. Con los AirPods es distinto: también se conectan a un Android, pero como audífonos Bluetooth y sin Siri. Samsung tiene su propio ecosistema, con relojes Galaxy Watch y audífonos Galaxy Buds. Si ya tienes accesorios de una marca, eso suele inclinar la balanza.'],
         ['h2' => 'Celulares parecidos al iPhone'],

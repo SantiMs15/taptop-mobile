@@ -24,7 +24,7 @@ return [
     ],
     'blocks' => [
         ['p' => 'Entre el MacBook Neo y el MacBook Air, la pregunta es para qué lo vas a usar. El MacBook Neo, con chip A18 Pro, alcanza para estudiar, trabajar en documentos, navegar y ver series. El MacBook Air con chip M5 tiene al menos el doble de memoria, mejor pantalla, más batería y más puertos, y te conviene si trabajas todo el día en el computador o editas fotos y video. Los dos pesan 1,23 kg en la versión de 13 pulgadas.'],
-        ['p' => 'Estos son los precios de nuestro catálogo, de contado por transferencia o consignación. Con tarjeta, PSE o Nequi el valor sube un poco; lo ves en cada ficha.'],
+        ['p' => 'Estos son los precios en nuestro catálogo. El precio que mostramos es de contado, por transferencia o consignación; con tarjeta, PSE o Nequi sube un poco.'],
         ['ul' => [
             'MacBook Neo de 512 GB: {precio:macbook-neo}.',
             'MacBook Air de 13 pulgadas con M5: {precio:macbook-air-m5}.',
@@ -46,7 +46,7 @@ return [
         ['h2' => 'MacBook Air 13: cuándo vale la pena la diferencia'],
         ['p' => 'El MacBook Air de 13 pulgadas con M5 es el que vendemos. Frente al Neo, suma al menos 16 GB de memoria, pantalla un poco más grande y con gama de color P3, dos horas más de video, carga por MagSafe 3 y soporte para dos monitores externos. Si conectas el portátil a pantallas en la oficina o editas fotos, esa diferencia sí la vas a sentir.'],
         ['h2' => 'MacBook Air 15 pulgadas'],
-        ['p' => 'Apple también ofrece el MacBook Air con M5 en 15 pulgadas. Tiene pantalla Liquid Retina de 15,3 pulgadas, seis bocinas en lugar de cuatro y GPU de 10 núcleos desde la versión base. Pesa 1,51 kg, frente a 1,23 kg del de 13, y Apple le da la misma autonomía. En la ficha del MacBook Air ves si tenemos el de 15 pulgadas.'],
+        ['p' => 'Apple también ofrece el MacBook Air con M5 en 15 pulgadas. Tiene pantalla Liquid Retina de 15,3 pulgadas, seis bocinas en lugar de cuatro y GPU de 10 núcleos desde la versión base. Pesa 1,51 kg, frente a 1,23 kg del de 13, y Apple le da la misma autonomía. Si te interesa el de 15 pulgadas, escríbenos por WhatsApp.'],
         ['h2' => 'Cuál te conviene'],
         ['ul' => [
             'Estudias o usas el portátil para tareas de oficina y entretenimiento: MacBook Neo.',
@@ -58,7 +58,7 @@ return [
     ],
     'faq' => [
         ['q' => '¿Cuánto vale un MacBook en Colombia?', 'a' => 'Precios de contado en nuestro catálogo. MacBook Neo de 512 GB: {precio:macbook-neo}. MacBook Air de 13 pulgadas con M5: {precio:macbook-air-m5}. Con tarjeta, PSE o Nequi el valor cambia un poco.'],
-        ['q' => '¿Cuál es la diferencia entre el MacBook Neo y el MacBook Air?', 'a' => 'El Air tiene chip M5, 16 GB de memoria, pantalla de 13,6 pulgadas con gama P3, MagSafe 3 y soporte para dos monitores. El Neo tiene chip A18 Pro, 8 GB de memoria y pantalla de 13 pulgadas. Pesan lo mismo en 13 pulgadas: 1,23 kg.'],
+        ['q' => '¿Cuál es la diferencia entre el MacBook Neo y el MacBook Air?', 'a' => 'El Air tiene chip M5, 16 GB o 24 GB de memoria, pantalla de 13,6 pulgadas con gama P3, MagSafe 3 y soporte para dos monitores. El Neo tiene chip A18 Pro, 8 GB de memoria y pantalla de 13 pulgadas. Pesan lo mismo en 13 pulgadas: 1,23 kg.'],
         ['q' => '¿El MacBook Neo de 512 GB tiene Touch ID?', 'a' => 'Sí. Según Apple, el MacBook Neo de 512 GB trae Touch ID.'],
         ['q' => '¿Qué diferencia hay entre el MacBook Air 13 y 15 pulgadas?', 'a' => 'El de 15 tiene pantalla de 15,3 pulgadas, seis bocinas y GPU de 10 núcleos desde la base, y pesa 1,51 kg. El de 13 pesa 1,23 kg. Apple les da la misma autonomía.'],
     ],

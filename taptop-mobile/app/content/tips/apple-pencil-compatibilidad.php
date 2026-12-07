@@ -22,7 +22,7 @@ return [
     ],
     'blocks' => [
         ['p' => 'Antes de comprar un Apple Pencil, revisa qué iPad tienes: cada Apple Pencil funciona solo con ciertos modelos. En su página de compatibilidad, Apple incluye cuatro: Apple Pencil Pro, Apple Pencil (USB-C), Apple Pencil (2.ª generación) y Apple Pencil (1.ª generación). Los iPad Pro con M4 o M5 y los iPad Air con M2, M3 o M4 funcionan con el Apple Pencil Pro. El iPad con chip A16 no; con ese va el Apple Pencil (USB-C).'],
-        ['p' => 'En nuestro catálogo está el Apple Pencil Pro: {precio:apple-pencil-pro}. Es precio de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha.'],
+        ['p' => 'En nuestro catálogo está el Apple Pencil Pro: {precio:apple-pencil-pro}. El precio que mostramos es de contado, por transferencia o consignación; con tarjeta, PSE o Nequi sube un poco.'],
         ['h2' => 'Qué Apple Pencil va con los iPad de nuestro catálogo'],
         ['dl' => [
             'iPad Pro 11" (M5)' => 'Apple Pencil Pro y Apple Pencil (USB-C).',
@@ -45,7 +45,7 @@ return [
             'iPad Air de 13 y de 11 pulgadas (M2, M3 y M4) e iPad Air (4.ª y 5.ª generación).',
             'iPad (A16) e iPad (10.ª generación).',
             'iPad mini (A17 Pro y A20 Pro) e iPad mini (6.ª generación).',
-            'iPhone Duo.',
+            'iPhone Duo, con iOS 27.2.',
         ]],
         ['p' => 'Se enlaza y se carga con un cable USB-C. Tiene sensibilidad a la inclinación y puntero flotante, pero no sensibilidad a la presión, doble toque ni respuesta háptica. Con el iPhone Duo, Apple aclara que el puntero flotante no está disponible.'],
         ['h2' => 'Apple Pencil de 1.ª y 2.ª generación'],
@@ -64,7 +64,7 @@ return [
         ['q' => '¿Qué Apple Pencil es compatible con el iPad A16?', 'a' => 'El Apple Pencil (USB-C) y el Apple Pencil (1.ª generación), este último con el adaptador de USB-C a Apple Pencil. El iPad (A16) no es compatible con el Apple Pencil Pro.'],
         ['q' => '¿Cuál es la diferencia entre el Apple Pencil Pro y el Apple Pencil USB-C?', 'a' => 'El Pro tiene sensibilidad a la presión, doble toque, gesto de apretar, giroscopio, respuesta háptica y la app Encontrar, y se carga pegado al iPad. El USB-C tiene sensibilidad a la inclinación y puntero flotante, y se carga con cable.'],
         ['q' => '¿Cuánto cuesta el Apple Pencil Pro?', 'a' => 'Apple Pencil Pro: {precio:apple-pencil-pro}.'],
-        ['q' => '¿El Apple Pencil funciona con el iPhone?', 'a' => 'Según Apple, el Apple Pencil (USB-C) es compatible con el iPhone Duo, sin puntero flotante. Ningún otro iPhone aparece en su lista de compatibilidad.'],
+        ['q' => '¿El Apple Pencil funciona con el iPhone?', 'a' => 'Según Apple, el Apple Pencil (USB-C) es compatible con el iPhone Duo con iOS 27.2, sin puntero flotante. Ningún otro iPhone aparece en su lista de compatibilidad.'],
     ],
     'products' => ['apple-pencil-pro', 'ipad-pro-11-m5', 'ipad-air-11-m4', 'ipad-a16'],
     'related' => ['macbook-neo-vs-macbook-air', 'cual-es-el-mejor-iphone'],
