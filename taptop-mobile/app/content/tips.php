@@ -171,6 +171,11 @@ function tip_validate(mixed $raw): array
             $errors[] = "producto inexistente: {$productSlug}";
         }
     }
+    foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
+        if (preg_match(TIP_TOKEN_PATTERN, $raw[$plainKey]) === 1) {
+            $errors[] = "{$plainKey}: no admite tokens (se imprime como texto plano).";
+        }
+    }
     foreach (tip_texts($raw) as $text) {
         if (preg_match(TIP_PRICE_PATTERN, $text) === 1) {
             $errors[] = 'precio escrito a mano (usa {precio:<slug>}): ' . mb_substr($text, 0, 60);

@@ -645,7 +645,15 @@ expect(tip_find('prueba') !== null && count(tips_for_product('iphone-17-pro-max'
 expect(home_tips() === [['title' => 'Prueba', 'text' => 'E', 'href' => '/tips/prueba']], 'tips: home_tips');
 unlink($tipsTmp . '/prueba.php'); unlink($tipsTmp . '/otro-nombre.php'); rmdir($tipsTmp);
 config_override('tips_dir', APP_PATH . '/content/tips');
+$tipsEmpty = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
+mkdir($tipsEmpty);
+config_override('tips_dir', $tipsEmpty);
 expect(home_tips() === [], 'tips: sin artículos, home_tips vacío');
+rmdir($tipsEmpty);
+config_override('tips_dir', APP_PATH . '/content/tips');
+foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
+    expect(tip_validate([$plainKey => 'Hola {precio:iphone-17-pro-max}'] + $tipOk) !== [], "tips: token en $plainKey es error");
+}
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);
