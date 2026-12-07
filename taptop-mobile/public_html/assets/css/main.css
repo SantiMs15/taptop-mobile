@@ -3237,6 +3237,18 @@ ul.trust {
   background: var(--c-ink);
 }
 
+/* Intro SEO de la ficha */
+.product-intro {
+  padding-block: 8px 0;
+}
+
+.product-intro p {
+  max-width: 70ch;
+  margin-inline: auto;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
 /* Acordeón de características */
 .specs-section {
   display: grid;

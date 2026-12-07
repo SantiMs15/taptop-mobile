@@ -603,5 +603,19 @@ $rv = payment_result_view('TT-ABCDEF123456', ['amount_in_cents' => 81700099] + $
 expect($rv['amount_matches'] === false, 'resultado: centavos distintos no coinciden');
 expect(expected_amount_for('TT-ABCDEF123456', $resOrder) === 81700000 && expected_amount_for('TT-APP3-0123456789', null) === 77600000 && expected_amount_for('TT-ABCDEF123456', null) === null, 'monto esperado: pedido, SKU viejo y desconocido');
 
+// --- SEO de ficha ---
+$seo = $validator->validateCatalog(['products' => [product(['seo_title' => 'Teléfono Prueba precio en Colombia', 'seo_description' => 'Compra el Teléfono Prueba {precio}. Garantía.', 'seo_intro' => 'Intro corta.'])]])['products'][0]['product'];
+expect($seo['seo_title'] === 'Teléfono Prueba precio en Colombia' && $seo['seo_intro'] === 'Intro corta.', 'seo: campos opcionales se conservan');
+$plainSeo = $validator->validateCatalog(['products' => [product()]])['products'][0]['product'];
+expect($plainSeo['seo_title'] === null && $plainSeo['seo_description'] === null && $plainSeo['seo_intro'] === null, 'seo: sin campos quedan null');
+expect($validator->validateCatalog(['products' => [product(['seo_title' => str_repeat('a', 61)])]])['products'][0]['product'] === null, 'seo: título > 60 es error');
+expect($validator->validateCatalog(['products' => [product(['seo_intro' => 'Desde {precio}'])]])['products'][0]['product'] === null, 'seo: {precio} solo en seo_description');
+expect(product_seo_title($seo) === 'Teléfono Prueba precio en Colombia | ' . config('business_name'), 'seo: título propio + marca si cabe');
+expect(product_seo_title($plainSeo) === 'Teléfono Prueba precio en Colombia | ' . config('business_name'), 'seo: sin campo = plantilla de hoy');
+expect(str_contains(product_seo_description($seo), 'por ' . format_price(1033000)) && !str_contains(product_seo_description($seo), '{precio}'), 'seo: {precio} = desde precio en línea');
+$noPrice = $seo; foreach ($noPrice['variants'] as &$v0) { $v0['price_gateway'] = 0; } unset($v0);
+expect(product_seo_description($noPrice) === 'Compra el Teléfono Prueba. Garantía.', 'seo: {precio} sin precio desaparece limpio');
+expect(product_price_phrase($seo) === 'por ' . format_price(1033000) && product_price_phrase($noPrice) === '', 'seo: product_price_phrase');
+
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

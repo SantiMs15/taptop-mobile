@@ -217,6 +217,9 @@ final class ProductValidator
         }
         $variants = $this->validateVariants($raw['variants'] ?? null, $colorIndex, $options, $label, $errors, $warnings);
         $sizes = $this->validateSizes($raw['sizes'] ?? [], $label, $errors);
+        $seoTitle = $this->seoText($raw, 'seo_title', 60, false, $label, $errors);
+        $seoDescription = $this->seoText($raw, 'seo_description', 160, true, $label, $errors);
+        $seoIntro = $this->seoText($raw, 'seo_intro', 320, false, $label, $errors);
 
         $product = $errors === [] ? [
             'slug' => $slug,
@@ -234,6 +237,9 @@ final class ProductValidator
             'slides' => [],
             'specs' => [],
             'specs_status' => null,
+            'seo_title' => $seoTitle,
+            'seo_description' => $seoDescription,
+            'seo_intro' => $seoIntro,
         ] : null;
 
         return ['index' => $index, 'slug' => $slug, 'product' => $product, 'errors' => $errors, 'warnings' => $warnings];
@@ -540,6 +546,23 @@ final class ProductValidator
             return true;
         }
         return $data[$key];
+    }
+
+    /** Texto SEO opcional (null si falta). {precio} solo se permite en seo_description. */
+    private function seoText(array $data, string $key, int $max, bool $allowPrice, string $label, array &$errors): ?string
+    {
+        $value = $data[$key] ?? null;
+        if ($value === null) {
+            return null;
+        }
+        if (!is_string($value) || trim($value) === '' || mb_strlen(trim($value)) > $max) {
+            $errors[] = "{$label}: {$key} debe ser texto (máx. {$max} caracteres) o null.";
+            return null;
+        }
+        if (!$allowPrice && str_contains($value, '{precio}')) {
+            $errors[] = "{$label}: {precio} solo se permite en seo_description.";
+        }
+        return trim($value);
     }
 
     private function optionalString(array $data, string $key, string $label, array &$errors): ?string

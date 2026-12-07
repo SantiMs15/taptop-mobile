@@ -83,6 +83,10 @@ $ctaTrack = $product['track'] + [
 
 <?php partial('description-slides', ['product' => $product]); ?>
 
+<?php if (!empty($seo_intro)): ?>
+<section class="container product-intro"><p><?= e($seo_intro) ?></p></section>
+<?php endif; ?>
+
 <section class="container section specs-section" aria-labelledby="specs-title">
   <div class="specs-section__head">
     <h2 class="section-title" id="specs-title">Características</h2>

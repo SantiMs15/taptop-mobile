@@ -248,6 +248,7 @@ function page_product(string $slug): void
             ],
         ])),
         'product' => $detail,
+        'seo_intro' => $product['seo_intro'] ?? null,
         'nav_category' => $navCategory,
         'changed' => isset($_GET['cambio']),
     ]);
@@ -622,14 +623,27 @@ function product_online_prices(array $product): array
     return $available !== [] ? $available : $all;
 }
 
-/** "Compra iPhone 18 Pro Max original en Colombia desde $5.400.000. Garantía de 1 año…" */
-function product_seo_description(array $product): string
+/** "desde $5.400.000" (varios precios en línea), "por $5.400.000" (uno) o "" (sin precio). */
+function product_price_phrase(array $product): string
 {
     $prices = product_online_prices($product);
-    $text = 'Compra ' . $product['name'] . ' original en Colombia';
-    if ($prices !== []) {
-        $text .= (count(array_unique($prices)) > 1 ? ' desde ' : ' por ') . format_price(min($prices));
+    if ($prices === []) {
+        return '';
     }
+    return (count(array_unique($prices)) > 1 ? 'desde ' : 'por ') . format_price(min($prices));
+}
+
+/** "Compra iPhone 18 Pro Max original en Colombia desde $5.400.000. Garantía de 1 año…" (o seo_description propia, con {precio}). */
+function product_seo_description(array $product): string
+{
+    $custom = $product['seo_description'] ?? null;
+    if (is_string($custom) && $custom !== '') {
+        $text = str_replace('{precio}', product_price_phrase($product), $custom);
+        $text = preg_replace(['/\s+/u', '/\s+([.,;:])/u'], [' ', '$1'], $text) ?? $text;
+        return seo_clip($text);
+    }
+    $phrase = product_price_phrase($product);
+    $text = 'Compra ' . $product['name'] . ' original en Colombia' . ($phrase !== '' ? ' ' . $phrase : '');
     $text .= '. Garantía de ' . warranty_label(warranty_months_for((string) $product['category']))
         . ' con ' . config('business_name') . ' y envío a toda Colombia.';
     $summary = ltrim(llms_product_summary($product), ': ');
@@ -639,10 +653,11 @@ function product_seo_description(array $product): string
     return seo_clip($text);
 }
 
-/** Título de la ficha: "{nombre} precio en Colombia | Taptop Mobile", sin la marca si queda muy largo. */
+/** Título de la ficha: seo_title o "{nombre} precio en Colombia", más " | Taptop Mobile" si cabe en 65. */
 function product_seo_title(array $product): string
 {
-    $title = $product['name'] . ' precio en Colombia';
+    $custom = $product['seo_title'] ?? null;
+    $title = is_string($custom) && $custom !== '' ? $custom : $product['name'] . ' precio en Colombia';
     $full = $title . ' | ' . config('business_name');
     return mb_strlen($full) <= 65 ? $full : $title;
 }
