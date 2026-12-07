@@ -118,13 +118,13 @@ return [
     // El orden es el orden en la web. 'includes': categorías de datos que agrupa el menú.
     // 'lede': texto bajo el título del catálogo; la frase de garantía y envío se agrega sola.
     'categories' => [
-        'iphone' => ['label' => 'iPhone', 'lede' => 'Los iPhone que tenemos disponibles, en sus distintas capacidades y colores.'],
-        'samsung' => ['label' => 'Samsung', 'lede' => 'El plegable Galaxy Z Flip y la línea Galaxy S, en sus distintas capacidades y colores.'],
-        'mac' => ['label' => 'Mac', 'lede' => 'MacBook para llevar a todas partes y Mac mini para el escritorio, con chips de Apple.'],
-        'ipad' => ['label' => 'iPad', 'lede' => 'iPad Pro, iPad Air e iPad para estudiar, trabajar o crear.'],
-        'relojes' => ['label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra: elige el acabado de la caja, el color de la correa y el tamaño.'],
-        'airpods' => ['label' => 'AirPods', 'lede' => 'AirPods con cancelación activa de ruido para escuchar música, hablar y entrenar.'],
-        'accesorios' => ['label' => 'Accesorios', 'lede' => 'Apple Pencil y adaptadores de corriente para tus equipos.', 'includes' => ['accesorios', 'adaptadores']],
+        'iphone' => ['label' => 'iPhone', 'lede' => 'Precios en Colombia de los iPhone que tenemos, en sus distintas capacidades y colores.'],
+        'samsung' => ['label' => 'Samsung', 'lede' => 'Celulares Samsung de gama alta: el plegable Galaxy Z Flip y la línea Galaxy S.'],
+        'mac' => ['label' => 'Mac', 'lede' => 'MacBook para llevar a todas partes y Mac mini para el escritorio, con su precio en Colombia.'],
+        'ipad' => ['label' => 'iPad', 'lede' => 'Precio en Colombia de iPad Pro, iPad Air e iPad, para estudiar, trabajar o crear.'],
+        'relojes' => ['label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra con su precio en Colombia, según la caja, la correa y el tamaño.'],
+        'airpods' => ['label' => 'AirPods', 'lede' => 'Precios de AirPods con cancelación activa de ruido, para música, llamadas y deporte.'],
+        'accesorios' => ['label' => 'Accesorios', 'lede' => 'Apple Pencil y cargadores (adaptadores de corriente) para tus equipos.', 'includes' => ['accesorios', 'adaptadores']],
         'adaptadores' => ['label' => 'Adaptadores', 'nav' => false],
     ],
     'brands' => [

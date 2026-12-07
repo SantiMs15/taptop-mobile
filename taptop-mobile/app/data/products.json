@@ -9,6 +9,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 18 Pro Max",
+      "seo_title": "Apple iPhone 18 Pro Max precio en Colombia",
+      "seo_description": "Compra el iPhone 18 Pro Max original {precio}: 256 GB, 512 GB o 1 TB, chip A20 Pro y pantalla de 6,9 pulgadas. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone 18 Pro Max tiene pantalla de 6,9 pulgadas, chip A20 Pro, cámara Fusion de 48 MP con apertura variable y hasta 29 h de uso por carga. Viene en 256 GB, 512 GB y 1 TB, en Negro, Plata, Glaciar y Borgoña. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro", "hex": "#2A2B2E", "image": "/assets/images/products/iphone-18-pro-max-negro.webp" },
         { "name": "Plata", "hex": "#DADBDD", "image": "/assets/images/products/iphone-18-pro-max-plata.webp" },
@@ -31,6 +34,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 18 Pro",
+      "seo_title": "iPhone 18 Pro de 256 GB: precio en Colombia",
+      "seo_description": "Compra el iPhone 18 Pro original de 256 GB {precio}: chip A20 Pro, pantalla de 6,3 pulgadas y doble SIM. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone 18 Pro tiene pantalla de 6,3 pulgadas, chip A20 Pro, cámara Fusion de 48 MP con apertura variable y hasta 34 h de reproducción de video. El modelo para Colombia es doble SIM (nano SIM y eSIM). Viene en 256 GB, en Negro, Plata, Glaciar y Borgoña. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro", "hex": "#2A2B2E", "image": "/assets/images/products/iphone-18-pro-negro.webp" },
         { "name": "Plata", "hex": "#DADBDD", "image": "/assets/images/products/iphone-18-pro-plata.webp" },
@@ -47,6 +53,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone Duo",
+      "seo_title": "iPhone Duo plegable: precio en Colombia",
+      "seo_description": "Compra el iPhone Duo original {precio}: el iPhone con pantalla plegable, en Blanco estrella y Cielo nocturno. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone Duo es el iPhone con pantalla plegable y diseño ultradelgado. Viene en 256 GB y 512 GB, en Blanco estrella y Cielo nocturno. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Blanco estrella", "hex": "#E8E6E2", "image": "/assets/images/products/iphone-duo-blanco-estrella.webp" },
         { "name": "Cielo nocturno", "hex": "#26303D", "image": "/assets/images/products/iphone-duo-cielo-nocturno.webp" }
@@ -61,6 +70,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 17 Pro Max",
+      "seo_title": "Precio iPhone 17 Pro Max en Colombia, 256 GB",
+      "seo_description": "¿Cuánto vale el iPhone 17 Pro Max en Colombia? Original de 256 GB {precio}, en Plata, Naranja cósmico y Azul profundo. Garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone 17 Pro Max tiene pantalla de 6,9 pulgadas, chip A19 Pro, tres cámaras de 48 MP con zoom óptico hasta 8x y hasta 39 h de video. Viene en 256 GB, en versión solo eSIM o con SIM física, y en Plata, Naranja cósmico y Azul profundo. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Plata", "hex": "#DCDDDF", "image": "/assets/images/products/iphone-17-pro-max-plata.webp" },
         { "name": "Naranja cósmico", "hex": "#E5793B", "image": "/assets/images/products/iphone-17-pro-max-naranja-cosmico.webp" },
@@ -78,6 +90,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 17",
+      "seo_title": "Precio iPhone 17 de 256 GB en Colombia",
+      "seo_description": "Compra el iPhone 17 original de 256 GB {precio}: pantalla de 6,3 pulgadas a 120 Hz y chip A19, en cinco colores. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone 17 tiene pantalla de 6,3 pulgadas a 120 Hz, chip A19, cámara Fusion de 48 MP y hasta 30 h de video. Viene en 256 GB y en cinco colores: Negro, Blanco, Azul neblina, Salvia y Lavanda. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro", "hex": "#2E2F33", "image": "/assets/images/products/iphone-17-negro.webp" },
         { "name": "Blanco", "hex": "#F3F2EE", "image": "/assets/images/products/iphone-17-blanco.webp" },
@@ -94,6 +109,9 @@
       "brand": "apple",
       "category": "iphone",
       "name": "iPhone 16",
+      "seo_title": "Precio iPhone 16 de 128 GB en Colombia",
+      "seo_description": "Compra el iPhone 16 original de 128 GB {precio}: chip A18 y cámara Fusion de 48 MP, en Rosa, Verde azulado y Ultramar. Garantía y envío a toda Colombia.",
+      "seo_intro": "El iPhone 16 tiene pantalla OLED de 6,1 pulgadas, chip A18, cámara Fusion de 48 MP y hasta 22 h de reproducción de video. Viene en 128 GB, en Rosa, Verde azulado y Ultramar. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro", "hex": "#3B3D40", "image": null, "available": false },
         { "name": "Blanco", "hex": "#F2F1EC", "image": null, "available": false },
@@ -111,6 +129,8 @@
       "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy Z Flip8",
+      "seo_description": "Compra el Samsung Galaxy Z Flip8 original {precio}: celular plegable de gama alta, 512 GB y pantalla de 6,7 pulgadas. Garantía y envío a toda Colombia.",
+      "seo_intro": "El Galaxy Z Flip8 es el celular plegable de Samsung: pantalla principal de 6,7 pulgadas, pantalla externa FlexWindow de 4,1 pulgadas y batería de 4300 mAh. Viene en 512 GB, en Crema, Grafito, Rosa y Menta. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Crema", "hex": "#ECE4D3", "image": "/assets/images/products/samsung-galaxy-z-flip8-crema.webp" },
         { "name": "Grafito", "hex": "#3A3C40", "image": "/assets/images/products/samsung-galaxy-z-flip8-grafito.webp" },
@@ -126,6 +146,8 @@
       "brand": "samsung",
       "category": "samsung",
       "name": "Samsung Galaxy S26 Ultra",
+      "seo_description": "Compra el Samsung Galaxy S26 Ultra original {precio}: celular de gama alta con cámara de 200 MP y video 8K. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Galaxy S26 Ultra es el celular Samsung de gama alta con pantalla QHD+ de 6,9 pulgadas, Snapdragon 8 Elite Gen 5 for Galaxy, cámara principal de 200 MP y video 8K a 30 fps. Viene en 256 GB y 512 GB, en Violeta cobalto, Azul cielo, Negro y Blanco. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Violeta cobalto", "hex": "#4A3E86", "image": "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto.webp" },
         { "name": "Azul cielo", "hex": "#A8C8E6", "image": "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo.webp" },
@@ -143,6 +165,8 @@
       "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy S25 Ultra",
+      "seo_description": "Compra el Samsung Galaxy S25 Ultra original {precio}: celular de gama alta con S Pen y cámara de 200 MP. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Galaxy S25 Ultra es un celular Samsung de gama alta con pantalla de 6,9 pulgadas a 120 Hz, Snapdragon 8 Elite, cámara principal de 200 MP, S Pen integrado y batería de 5000 mAh. Viene en 256 GB y 512 GB. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Gris azulado titanio", "hex": "#A3B1C2", "image": "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio.webp" },
         { "name": "Negro titanio", "hex": "#2E3034", "image": "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio.webp" },
@@ -160,6 +184,9 @@
       "available": false,
       "category": "mac",
       "name": "MacBook Neo",
+      "seo_title": "MacBook Neo de 512 GB: precio en Colombia",
+      "seo_description": "Compra el MacBook Neo original de 512 GB {precio}, en Índigo y Amarillo cítrico. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El MacBook Neo viene con 512 GB de almacenamiento, en Índigo y Amarillo cítrico. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [ { "name": "Amarillo cítrico", "hex": "#DEDE82", "image": "/assets/images/products/macbook-neo-amarillo-citrico.webp" }, { "name": "Índigo", "hex": "#48546E", "image": "/assets/images/products/macbook-neo-indigo.webp" } ],
       "variants": [
         { "sku": "MBNEO-512", "storage": "512 GB", "color": null, "price_cash": 3100000, "price_gateway": 3202000 }
@@ -170,6 +197,9 @@
       "brand": "apple",
       "category": "mac",
       "name": "MacBook Air 13\" M5",
+      "seo_title": "MacBook Air 13 pulgadas M5: precio en Colombia",
+      "seo_description": "Compra el MacBook Air de 13 pulgadas con chip M5 original {precio}: pantalla Liquid Retina y hasta 18 h de video. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El MacBook Air de 13 pulgadas con chip M5 tiene pantalla Liquid Retina de 13,6 pulgadas, hasta 18 h de video en streaming, Wi-Fi 7 y pesa 1,23 kg. Viene con 16 GB o 24 GB de memoria unificada y 512 GB o 1 TB, en Plata, Azul cielo, Medianoche y Blanco estrella. Es original, con garantía directa y envío a toda Colombia.",
       "sizes": [
         { "label": "13\"", "available": true },
         { "label": "15\"", "available": false }
@@ -192,6 +222,8 @@
       "available": false,
       "category": "mac",
       "name": "Mac mini M4 Pro",
+      "seo_description": "Compra el Mac mini con chip M4 Pro original {precio}: 24 GB de memoria, 512 GB y tres puertos Thunderbolt 5. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Mac mini M4 Pro mide 12,7 × 12,7 cm y trae chip M4 Pro con CPU de 12 núcleos y GPU de 16 núcleos, 24 GB de memoria y 512 GB. Tiene tres puertos Thunderbolt 5, HDMI y Ethernet Gigabit. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [ { "name": "Plata", "hex": "#E3E4E6", "image": "/assets/images/products/mac-mini-m4-pro-plata.webp" } ],
       "variants": [
         { "sku": "MACMINI-M4PRO-24-512", "storage": "24 GB / 512 GB", "color": null, "price_cash": 5750000, "price_gateway": 5939000 }
@@ -202,6 +234,8 @@
       "brand": "apple",
       "category": "mac",
       "name": "Mac mini M4",
+      "seo_description": "Compra el Mac mini con chip M4 original {precio}: CPU de 10 núcleos y dos puertos USB-C al frente. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Mac mini M4 mide 12,7 × 12,7 cm y trae chip M4 con CPU y GPU de 10 núcleos. Viene en dos configuraciones: 16 GB de memoria con 256 GB, o 24 GB con 512 GB. Tiene dos puertos USB-C al frente, HDMI y tres Thunderbolt 4. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [ { "name": "Plata", "hex": "#E3E4E6", "image": "/assets/images/products/mac-mini-m4-plata.webp" } ],
       "variants": [
         { "sku": "MACMINI-M4-16-256", "storage": "16 GB / 256 GB", "color": null, "price_cash": 3050000, "price_gateway": 3151000, "available": false },
@@ -214,6 +248,9 @@
       "available": false,
       "category": "ipad",
       "name": "iPad Pro 11\" (M5)",
+      "seo_title": "Apple iPad Pro 11 pulgadas M5: precio en Colombia",
+      "seo_description": "Compra el iPad Pro de 11 pulgadas con chip M5 original {precio}: pantalla Ultra Retina XDR y 256 GB. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPad Pro de 11 pulgadas con chip M5 tiene pantalla Ultra Retina XDR tandem OLED con ProMotion a 120 Hz, Face ID y es compatible con Apple Pencil Pro. Viene en 256 GB, en Negro espacial. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro espacial", "hex": "#2F3034", "image": "/assets/images/products/ipad-pro-11-m5-negro-espacial.webp" },
         { "name": "Plata", "hex": "#DFE0E2", "image": null, "available": false }
@@ -228,6 +265,9 @@
       "available": false,
       "category": "ipad",
       "name": "iPad Air 11\" (M4)",
+      "seo_title": "iPad Air 11 pulgadas M4: precio en Colombia",
+      "seo_description": "Compra el iPad Air de 11 pulgadas con chip M4 original {precio}: pantalla Liquid Retina y 128 GB. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPad Air de 11 pulgadas tiene chip M4 y pantalla Liquid Retina. Viene en 128 GB, en Gris espacial. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Gris espacial", "hex": "#3A3B3F", "image": "/assets/images/products/ipad-air-11-m4-gris-espacial.webp" },
         { "name": "Azul", "hex": "#A7BCD0", "image": "/assets/images/products/ipad-air-11-m4-azul.webp", "available": false },
@@ -244,6 +284,9 @@
       "available": false,
       "category": "ipad",
       "name": "iPad 11 Chip A16",
+      "seo_title": "iPad 11 con chip A16: precio en Colombia",
+      "seo_description": "Compra el iPad de 11 pulgadas con chip A16 original {precio}: 128 GB, Touch ID y USB-C, en Azul, Rosa y Amarillo. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El iPad con chip A16 tiene pantalla Liquid Retina de 11 pulgadas, Touch ID en el botón superior, puerto USB-C y hasta 10 h de batería, y es compatible con Apple Pencil (USB-C). Viene en 128 GB, en Azul, Rosa y Amarillo. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Azul", "hex": "#88A9CC", "image": "/assets/images/products/ipad-a16-azul.webp" },
         { "name": "Rosa", "hex": "#FA7B8F", "image": "/assets/images/products/ipad-a16-rosa.webp" },
@@ -260,6 +303,9 @@
       "available": false,
       "category": "relojes",
       "name": "Apple Watch Ultra 4",
+      "seo_title": "Apple Watch Ultra 4 de 49 mm: precio en Colombia",
+      "seo_description": "Compra el Apple Watch Ultra 4 original {precio}: caja de titanio de 49 mm, GPS + celular y hasta 50 h de batería. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Apple Watch Ultra 4 tiene caja de titanio de 49 mm, pantalla siempre activa de hasta 3000 nits, GPS de doble frecuencia, resistencia al agua WR100 y hasta 50 h de uso normal. La configuración que vendemos es acabado Negro con correa Negro y GPS + celular. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "options": [
         { "name": "Acabado de la caja", "values": ["Natural", "Negro"],
@@ -281,6 +327,8 @@
       "available": false,
       "category": "relojes",
       "name": "Apple Watch Series 12",
+      "seo_description": "Compra el Apple Watch Series 12 original {precio}: caja de aluminio de 42 mm con GPS. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Apple Watch Series 12 que vendemos tiene caja de aluminio de 42 mm y GPS, en dos combinaciones: acabado Oro claro con correa Arena, o acabado Negro con correa Negro. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "options": [
         { "name": "Acabado de la caja", "values": ["Bronce oscuro", "Oro claro", "Negro", "Gris espacial", "Blanco perla", "Azul noche", "Natural", "Oro radiante"],
@@ -302,6 +350,9 @@
       "brand": "apple",
       "category": "airpods",
       "name": "AirPods Pro 3",
+      "seo_title": "AirPods Pro 3 originales: precio en Colombia",
+      "seo_description": "Compra los AirPods Pro 3 originales {precio}: cancelación activa de ruido, chip H2 y hasta 8 h por carga. Con garantía y envío a toda Colombia.",
+      "seo_intro": "Los AirPods Pro 3 tienen chip H2, cancelación activa de ruido, modo Transparencia y sensor de ritmo cardíaco. Duran hasta 8 h por carga con cancelación de ruido y hasta 24 h con el estuche, que carga por USB-C, MagSafe o Qi. Son originales, con garantía directa y envío a toda Colombia.",
       "article": "los",
       "available": false,
       "colors": [
@@ -316,6 +367,9 @@
       "brand": "apple",
       "category": "airpods",
       "name": "AirPods 4 con cancelación activa de ruido",
+      "seo_title": "AirPods 4 con cancelación de ruido precio en Colombia",
+      "seo_description": "Compra los AirPods 4 con cancelación activa de ruido originales {precio}: chip H2 y estuche con USB-C. Con garantía y envío a toda Colombia.",
+      "seo_intro": "Los AirPods 4 con cancelación activa de ruido tienen chip H2, Audio adaptable y Audio espacial personalizado. Duran hasta 5 h por carga (hasta 4 h con cancelación de ruido) y hasta 30 h con el estuche, que carga por USB-C o de forma inalámbrica. Son originales, con garantía directa y envío a toda Colombia.",
       "article": "los",
       "colors": [
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco.webp" }
@@ -330,6 +384,9 @@
       "available": false,
       "category": "accesorios",
       "name": "Apple Pencil Pro",
+      "seo_title": "Apple Pencil Pro original: precio en Colombia",
+      "seo_description": "Apple Pencil Pro original {precio}, compatible con iPad Pro (M4 y M5), iPad Air (M2 a M4) e iPad mini (A17 Pro). Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Apple Pencil Pro se aprieta para abrir la paleta de herramientas, gira el trazo con su giroscopio y tiene respuesta háptica. Funciona con iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro). Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-PENCIL-PRO", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000 }
@@ -340,6 +397,9 @@
       "brand": "apple",
       "category": "adaptadores",
       "name": "Adaptador Apple (NFC)",
+      "seo_title": "Cargador Apple original (NFC): precio en Colombia",
+      "seo_description": "Compra el adaptador de corriente Apple (NFC) original, el cargador de Apple, {precio}. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Adaptador Apple (NFC) es el adaptador de corriente original de Apple, el que muchos llaman cargador Apple, en su versión con NFC. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-ADAPT-NFC", "storage": null, "color": null, "price_cash": 95000, "price_gateway": 99000 }
@@ -350,6 +410,9 @@
       "brand": "apple",
       "category": "adaptadores",
       "name": "Adaptador Apple (sin NFC)",
+      "seo_title": "Cargador Apple original (sin NFC): precio en Colombia",
+      "seo_description": "Compra el adaptador de corriente Apple (sin NFC) original, el cargador de Apple, {precio}. Con garantía y envío a toda Colombia.",
+      "seo_intro": "El Adaptador Apple (sin NFC) es el adaptador de corriente original de Apple, el que muchos llaman cargador Apple, en su versión sin NFC. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-ADAPT-NONFC", "storage": null, "color": null, "price_cash": 85000, "price_gateway": 89000 }

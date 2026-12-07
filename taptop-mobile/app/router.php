@@ -179,7 +179,7 @@ function page_products(): void
     $lede = catalog_lede($category, $brand);
     // SEO: el filtro de marca no es una página propia; su canonical es la misma vista sin marca.
     $seoTitle = $brand !== null ? $heading
-        : ($category !== null ? category_label($category) . ' originales en Colombia' : 'Celulares y tecnología Apple y Samsung originales');
+        : ($category !== null ? category_seo_title($category) : 'Celulares y tecnología Apple y Samsung originales');
     $crumbs = [['Inicio', '/'], ['Productos', '/productos']];
     if ($category !== null) {
         $crumbs[] = [category_label($category), url('/productos', ['categoria' => $category])];
@@ -751,6 +751,20 @@ function product_seo_description(array $product): string
         $text .= ' ' . mb_strtoupper(mb_substr($summary, 0, 1)) . mb_substr($summary, 1) . '.';
     }
     return seo_clip($text);
+}
+
+/** Título SEO de /productos?categoria= (sin la marca de la tienda), con la búsqueda principal de la categoría. */
+function category_seo_title(string $key): string
+{
+    return [
+        'iphone' => 'iPhone originales precio en Colombia',
+        'samsung' => 'Celulares Samsung gama alta en Colombia',
+        'mac' => 'MacBook y Mac mini precio en Colombia',
+        'ipad' => 'iPad precio en Colombia',
+        'relojes' => 'Apple Watch precio en Colombia',
+        'airpods' => 'AirPods originales precio en Colombia',
+        'accesorios' => 'Apple Pencil y cargadores originales',
+    ][$key] ?? category_label($key) . ' originales en Colombia';
 }
 
 /** Título de la ficha: seo_title o "{nombre} precio en Colombia", más " | Taptop Mobile" si cabe en 65. */

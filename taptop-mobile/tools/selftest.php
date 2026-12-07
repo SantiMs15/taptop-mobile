@@ -378,6 +378,9 @@ expect(catalog_lede('iphone', 'apple') === catalog_lede('iphone', null) && str_c
 expect(str_ends_with(catalog_lede(null, null), 'Originales, con garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede(null, 'apple'), '1 año'), 'catálogo: sin categoría no promete un plazo de garantía');
 $ledes = array_map(static fn (string $c): string => catalog_lede($c, null), nav_category_keys());
 expect(count(array_unique($ledes)) === count($ledes) && !str_contains(implode(' ', $ledes), 'IVA'), 'catálogo: un texto propio por categoría', $ledes);
+$catTitles = array_map('category_seo_title', nav_category_keys());
+expect(category_seo_title('airpods') === 'AirPods originales precio en Colombia' && category_seo_title('otra') === 'otra originales en Colombia'
+    && max(array_map('mb_strlen', $catTitles)) <= 49, 'catálogo: título SEO por categoría (cabe con la marca en 65)', $catTitles);
 
 // --- Logo del header ---------------------------------------------------------------
 $headerMark = logo_mark_3d('brand__mark');
