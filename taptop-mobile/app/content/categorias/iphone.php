@@ -5,7 +5,7 @@
  * Datos de los tips cual-es-el-mejor-iphone y precio-iphone-17-pro-max-colombia, con sus fuentes:
  * apple.com/co/iphone/compare (cámaras de cada modelo), apple.com/co/iphone-18-pro/specs (tres cámaras de 48 MP y
  * apertura variable del 18 Pro), apple.com/co/iphone-duo/specs (pantallas de 5,4 y 7,6 pulgadas, chip A20 Pro, dos cámaras).
- * specs.json: pantallas, chips, horas de video del 16 y el 17 y tipo de SIM (este último con tokens {spec}).
+ * specs.json: pantallas, chips, horas de video del 16 y el 17.
  * Precios solo con {precio}. Contado por transferencia o consignación: igual que en los tips.
  */
 return [
@@ -27,7 +27,7 @@ return [
     'faq' => [
         ['q' => '¿Cuánto vale un iPhone en Colombia?', 'a' => 'Depende del modelo. Precios de contado en nuestro catálogo. iPhone 16: {precio:iphone-16}. iPhone 17: {precio:iphone-17}. iPhone 18 Pro Max: {precio:iphone-18-pro-max}. Con tarjeta, PSE o Nequi el valor sube un poco.'],
         ['q' => '¿Qué iPhone tiene mejor cámara?', 'a' => 'Los que tienen tres cámaras traseras de 48 MP con teleobjetivo: el iPhone 17 Pro Max, el iPhone 18 Pro y el iPhone 18 Pro Max. Los dos 18 Pro suman apertura variable en la cámara principal.'],
-        ['q' => '¿iPhone con eSIM o con SIM física?', 'a' => 'Con eSIM la línea se activa de forma digital, sin chip; antes de comprar, confirma con tu operador que te la activa. Cada modelo es distinto. iPhone 17: {spec:iphone-17:SIM}. iPhone 18 Pro: {spec:iphone-18-pro:SIM}. Lo ves en la ficha de cada uno.'],
+        ['q' => '¿iPhone con eSIM o con SIM física?', 'a' => 'Depende del modelo y de la versión: en la ficha de cada iPhone ves si es solo eSIM o si también acepta nano SIM. Con eSIM la línea se activa de forma digital, sin chip; antes de comprar, confirma con tu operador que te la activa.'],
     ],
     'related' => ['cual-es-el-mejor-iphone', 'precio-iphone-17-pro-max-colombia', 'iphone-vs-samsung'],
 ];
