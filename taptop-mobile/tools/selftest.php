@@ -728,6 +728,29 @@ foreach (tip_load_all() as $tipName => $tipEntry) {
     }
 }
 expect($tipsBad === [], 'tips: todos los artículos reales validan', implode(' | ', $tipsBad));
+// --- Categorías: URLs ---
+expect(category_url('iphone') === '/iphone' && category_url('relojes') === '/apple-watch' && category_url('mac', 'apple') === '/mac?marca=apple', 'categorías: URL limpia');
+expect(category_key_from_path('/apple-watch') === 'relojes' && category_key_from_path('/relojes') === null && category_key_from_path('/adaptadores') === null, 'categorías: ruta a clave');
+expect(legacy_category_redirect(['categoria' => 'iphone', 'marca' => 'apple']) === '/iphone?marca=apple' && legacy_category_redirect(['categoria' => 'relojes']) === '/apple-watch', 'categorías: 301 desde ?categoria=');
+expect(legacy_category_redirect(['categoria' => 'nada']) === null && legacy_category_redirect(['categoria' => 'adaptadores']) === null && legacy_category_redirect([]) === null, 'categorías: sin 301 para valores inválidos');
+$catPages = [
+    'home' => static fn () => page_home(),
+    'productos' => static fn () => page_products(),
+    'iphone' => static fn () => page_products('iphone'),
+    'ficha' => static fn () => page_product('iphone-17-pro-max'),
+    'sitemap' => static fn () => page_sitemap(),
+    'llms' => static fn () => page_llms(),
+];
+$catOut = [];
+foreach ($catPages as $catName => $catRender) {
+    ob_start();
+    @$catRender();
+    $catOut[$catName] = (string) ob_get_clean();
+    expect($catOut[$catName] !== '' && !str_contains($catOut[$catName], 'categoria='), 'categorías: sin ?categoria= en ' . $catName);
+}
+expect(str_contains($catOut['sitemap'], '<loc>' . e(absolute_url('/apple-watch')) . '</loc>'), 'categorías: sitemap con /apple-watch');
+expect(str_contains($catOut['iphone'], '<link rel="canonical" href="' . e(absolute_url('/iphone')) . '"'), 'categorías: canonical de /iphone');
+
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

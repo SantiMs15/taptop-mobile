@@ -11,7 +11,7 @@
       "subtitle": "iPhone 18 Pro, 18 Pro Max, iPhone Duo, 17 Pro Max, 17 y 16. Originales, con envío a toda Colombia.",
       "cta": {
         "label": "Ver iPhone",
-        "href": "/productos?categoria=iphone"
+        "href": "/iphone"
       },
       "image": {
         "src": "/assets/images/hero/iphone.webp",
@@ -38,7 +38,7 @@
       "subtitle": "Galaxy S26 Ultra, S25 Ultra y Z Flip8.",
       "cta": {
         "label": "Ver Samsung",
-        "href": "/productos?categoria=samsung"
+        "href": "/samsung"
       },
       "image": {
         "src": "/assets/images/hero/samsung.webp",
@@ -63,7 +63,7 @@
       "subtitle": "MacBook Air M5, Mac mini M4 y Mac mini M4 Pro.",
       "cta": {
         "label": "Ver Mac",
-        "href": "/productos?categoria=mac"
+        "href": "/mac"
       },
       "image": {
         "src": "/assets/images/hero/mac.webp",
@@ -94,7 +94,7 @@
       "subtitle": "iPad Pro de 11 pulgadas con chip M5.",
       "cta": {
         "label": "Ver iPad",
-        "href": "/productos?categoria=ipad"
+        "href": "/ipad"
       },
       "image": {
         "src": "/assets/images/hero/ipad.webp",
@@ -123,7 +123,7 @@
       "subtitle": "Apple Watch Ultra 4 y Apple Watch Series 12.",
       "cta": {
         "label": "Ver Apple Watch",
-        "href": "/productos?categoria=relojes"
+        "href": "/apple-watch"
       },
       "image": {
         "src": "/assets/images/hero/apple-watch.webp",
@@ -148,7 +148,7 @@
       "subtitle": "AirPods Pro 3 y AirPods 4 con cancelación activa de ruido.",
       "cta": {
         "label": "Ver AirPods",
-        "href": "/productos?categoria=airpods"
+        "href": "/airpods"
       },
       "image": {
         "src": "/assets/images/hero/airpods.webp",
@@ -172,7 +172,7 @@
       "subtitle": "Apple Pencil Pro y adaptadores Apple y Nicols.",
       "cta": {
         "label": "Ver accesorios",
-        "href": "/productos?categoria=accesorios"
+        "href": "/accesorios"
       },
       "image": {
         "src": "/assets/images/hero/accesorios.webp",

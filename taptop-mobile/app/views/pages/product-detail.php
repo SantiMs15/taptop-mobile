@@ -20,7 +20,7 @@ $ctaTrack = $product['track'] + [
   <nav class="breadcrumb" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/productos">Productos</a></li>
-      <li><a href="<?= e(url('/productos', ['categoria' => $nav_category])) ?>"><?= e(category_label($nav_category)) ?></a></li>
+      <li><a href="<?= e(category_url($nav_category)) ?>"><?= e(category_label($nav_category)) ?></a></li>
       <li aria-current="page"><?= e($product['name']) ?></li>
     </ol>
   </nav>

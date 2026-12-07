@@ -581,6 +581,49 @@ function category_label(string $key): string
     return (string) (config('categories.' . $key . '.label') ?? $key);
 }
 
+/** URL limpia de la categoría (/iphone, /apple-watch). Sin 'path' en config, cae a /productos?categoria=. */
+function category_url(string $key, ?string $brand = null): string
+{
+    $path = config('categories.' . $key . '.path');
+    if (!is_string($path) || $path === '') {
+        return url('/productos', ['categoria' => $key, 'marca' => $brand]);
+    }
+    return url('/' . $path, ['marca' => $brand]);
+}
+
+/** Clave de categoría para una ruta limpia ('/apple-watch' => 'relojes'), o null. */
+function category_key_from_path(string $path): ?string
+{
+    $path = trim($path, '/');
+    if ($path === '') {
+        return null;
+    }
+    foreach ((array) config('categories', []) as $key => $category) {
+        if (is_array($category) && ($category['path'] ?? null) === $path && ($category['nav'] ?? true) !== false) {
+            return (string) $key;
+        }
+    }
+    return null;
+}
+
+/** Destino del 301 para /productos?categoria=<clave válida>[&marca=], o null si no aplica. */
+function legacy_category_redirect(array $query): ?string
+{
+    $category = $query['categoria'] ?? null;
+    if (!is_string($category)) {
+        return null;
+    }
+    $path = config('categories.' . $category . '.path');
+    if (!is_string($path) || $path === '' || category_key_from_path('/' . $path) !== $category) {
+        return null;
+    }
+    $brand = $query['marca'] ?? null;
+    if (!is_string($brand) || !in_array($brand, (array) config('brand_filters', []), true)) {
+        $brand = null;
+    }
+    return category_url($category, $brand);
+}
+
 /** Marcas en config: 'apple' => 'Apple' o, con más datos, 'generico' => ['label' => 'Genérico', 'original' => false]. */
 function brand_label(string $key): string
 {

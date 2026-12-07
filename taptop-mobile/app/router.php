@@ -62,6 +62,10 @@ function dispatch(string $method, string $uri): void
     if ($path === '/') {
         page_home();
     } elseif ($path === '/productos') {
+        $legacyTarget = legacy_category_redirect($_GET);
+        if ($legacyTarget !== null) {
+            redirect($legacyTarget, 301);
+        }
         page_products();
     } elseif (preg_match('#^/productos/([a-z0-9]+(?:-[a-z0-9]+)*)$#', $path, $match) === 1) {
         $legacy = legacy_product_slug($match[1]);
@@ -91,6 +95,8 @@ function dispatch(string $method, string $uri): void
         page_llms();
     } elseif ($path === '/feeds/google-merchant.xml') {
         page_merchant_feed();
+    } elseif (($categoryKey = category_key_from_path($path)) !== null) {
+        page_products($categoryKey);
     } else {
         page_not_found();
     }
@@ -152,9 +158,8 @@ function page_home(): void
     ]);
 }
 
-function page_products(): void
+function page_products(?string $category = null): void
 {
-    $category = request_query('categoria');
     if ($category !== null && !in_array($category, nav_category_keys(), true)) {
         $category = null;
     }
@@ -183,12 +188,12 @@ function page_products(): void
         : ($category !== null ? category_seo_title($category) : 'Celulares y tecnología Apple y Samsung originales');
     $crumbs = [['Inicio', '/'], ['Productos', '/productos']];
     if ($category !== null) {
-        $crumbs[] = [category_label($category), url('/productos', ['categoria' => $category])];
+        $crumbs[] = [category_label($category), category_url($category)];
     }
     render_page('products', [
-        'meta' => page_meta('products', $seoTitle, url('/productos', ['categoria' => $category, 'marca' => $brand]), ['color-swatches.js'], [
+        'meta' => page_meta('products', $seoTitle, ($category !== null ? category_url($category, $brand) : url('/productos', ['marca' => $brand])), ['color-swatches.js'], [
             'description' => seo_clip($lede),
-            'canonical' => url('/productos', ['categoria' => $category]),
+            'canonical' => $category !== null ? category_url($category) : url('/productos'),
             'jsonld' => [breadcrumb_jsonld($crumbs)],
         ]),
         'heading' => $heading,
@@ -246,7 +251,7 @@ function page_product(string $slug): void
                 breadcrumb_jsonld([
                     ['Inicio', '/'],
                     ['Productos', '/productos'],
-                    [category_label($navCategory), url('/productos', ['categoria' => $navCategory])],
+                    [category_label($navCategory), category_url($navCategory)],
                     [(string) $product['name'], '/productos/' . $slug],
                 ]),
             ],
@@ -398,7 +403,7 @@ function page_sitemap(): void
     $lastmod = date('Y-m-d', is_file($catalogFile) ? (int) filemtime($catalogFile) : time());
     $paths = ['/', '/productos'];
     foreach (nav_category_keys() as $key) {
-        $paths[] = url('/productos', ['categoria' => $key]);
+        $paths[] = category_url($key);
     }
     array_push($paths, '/contacto', '/garantia', '/terminos', '/privacidad');
     foreach (product_repository()->all() as $product) {
@@ -614,7 +619,7 @@ function page_llms(): void
         '- [Todos los productos](' . absolute_url('/productos') . ')',
     ];
     foreach (nav_category_keys() as $key) {
-        $lines[] = '- [' . category_label($key) . '](' . absolute_url(url('/productos', ['categoria' => $key])) . '): '
+        $lines[] = '- [' . category_label($key) . '](' . absolute_url(category_url($key)) . '): '
             . (string) config('categories.' . $key . '.lede');
     }
     foreach (nav_category_keys() as $key) {
@@ -1024,7 +1029,7 @@ function category_nav(?string $current, ?string $brand): array
         $items[] = [
             'key' => $key,
             'label' => category_label($key),
-            'href' => url('/productos', ['categoria' => $key, 'marca' => $brand]),
+            'href' => category_url($key, $brand),
             'count' => count($repository->filter(category_data_keys($key), $brand)),
             'current' => $current === $key,
         ];
