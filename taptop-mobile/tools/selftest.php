@@ -804,8 +804,10 @@ unlink($catEmpty . '/iphone.php');
 rmdir($catEmpty);
 expect(category_seo_title('relojes') === 'Reloj Apple Watch: precio en Colombia', 'categorías: título SEO de Apple Watch');
 config_override('categories_dir', APP_PATH . '/content/categorias');
-// Todo archivo de guía presente debe validar (Tasks 3 y 4 agregan las 7 guías).
+// Todo archivo de guía presente debe validar, y cada categoría del menú debe tener su guía válida.
 expect(category_content_errors() === [], 'guía: todos los archivos reales validan', category_content_errors());
+$catMissing = array_values(array_filter(nav_category_keys(), static fn (string $k): bool => category_content($k) === null));
+expect($catMissing === [], 'guía: las 7 categorías del menú tienen guía válida', $catMissing);
 
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
