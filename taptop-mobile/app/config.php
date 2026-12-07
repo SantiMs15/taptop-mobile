@@ -49,7 +49,7 @@ return [
     'instagram_url' => 'https://www.instagram.com/taptop.mobile/',
     'instagram_placeholder_url' => 'https://www.instagram.com/',
     // Perfil de Empresa de Google (zona de servicio, sin dirección): enlace para compartir y enlace para reseñas.
-    'google_profile_url' => 'https://share.google/MnZe1xM4tmxyNjMrT',
+    'google_profile_url' => 'https://www.google.com/maps?cid=3413867780070183749',
     'google_review_url' => 'https://g.page/r/CUUTPJWofmAvEAI/review',
 
     // --- Envíos ------------------------------------------------------------------
