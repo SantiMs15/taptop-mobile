@@ -2605,6 +2605,23 @@ mark.todo {
   padding-bottom: 20px;
 }
 
+/* Guía de categoría: debajo de la cuadrícula, con los estilos del cuerpo de /tips y ancho de lectura. */
+.category-guide:empty {
+  display: none;
+}
+
+.category-guide {
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.category-guide > * {
+  max-width: 780px;
+}
+
+.category-guide > .tip__body {
+  margin-top: 0;
+}
+
 .tip-links__title {
   margin-bottom: clamp(24px, 3vw, 36px);
 }

@@ -127,6 +127,8 @@ return [
         'accesorios' => ['path' => 'accesorios', 'label' => 'Accesorios', 'lede' => 'Apple Pencil y cargadores (adaptadores de corriente) para tus equipos.', 'includes' => ['accesorios', 'adaptadores']],
         'adaptadores' => ['label' => 'Adaptadores', 'nav' => false],
     ],
+    // Guía y preguntas frecuentes de cada categoría: un archivo <clave>.php por categoría (app/content/categories.php).
+    'categories_dir' => APP_PATH . '/content/categorias',
     'brands' => [
         'apple' => 'Apple',
         'samsung' => 'Samsung',

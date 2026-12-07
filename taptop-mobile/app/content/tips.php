@@ -16,11 +16,11 @@ function tip_dir(): string
     return (string) config('tips_dir', APP_PATH . '/content/tips');
 }
 
-/** Todos los textos que el artículo imprime, para revisar precios escritos a mano y tokens. */
+/** Todos los textos que el artículo (o la guía de categoría: h1) imprime, para revisar precios escritos a mano y tokens. */
 function tip_texts(array $tip): array
 {
     $texts = [];
-    foreach (['title', 'seo_title', 'description', 'excerpt'] as $key) {
+    foreach (['title', 'seo_title', 'description', 'excerpt', 'h1'] as $key) {
         if (is_string($tip[$key] ?? null)) {
             $texts[] = $tip[$key];
         }
@@ -88,32 +88,15 @@ function tip_is_date(mixed $value): bool
     return $date !== false && $date->format('Y-m-d') === $value;
 }
 
-/** @return list<string> errores; vacía = artículo válido */
-function tip_validate(mixed $raw): array
+/**
+ * Validación del cuerpo compartida por /tips y las guías de categoría: listas `keywords` y `related`,
+ * `faq`, `products`, bloques (h2, p, ul, ol, dl y products), productos citados, tokens y precios
+ * escritos a mano. Lo propio de cada tipo de contenido (encabezados, fechas, límites) lo revisa quien llama.
+ * @return list<string> errores; vacía = cuerpo válido
+ */
+function content_validate_body(array $raw): array
 {
-    if (!is_array($raw)) {
-        return ['El artículo debe devolver un array.'];
-    }
     $errors = [];
-
-    $slug = $raw['slug'] ?? null;
-    if (!is_string($slug) || preg_match(TIP_SLUG_PATTERN, $slug) !== 1) {
-        $errors[] = 'slug: obligatorio, en minúsculas, números y guiones.';
-    }
-    foreach (['title' => null, 'seo_title' => 60, 'description' => 160, 'excerpt' => 200] as $key => $max) {
-        $value = $raw[$key] ?? null;
-        if (!is_string($value) || trim($value) === '') {
-            $errors[] = "{$key}: obligatorio.";
-        } elseif ($max !== null && mb_strlen($value) > $max) {
-            $errors[] = "{$key}: máximo {$max} caracteres (tiene " . mb_strlen($value) . ').';
-        }
-    }
-    foreach (['published', 'updated'] as $key) {
-        if (!tip_is_date($raw[$key] ?? null)) {
-            $errors[] = "{$key}: obligatorio, formato AAAA-MM-DD.";
-        }
-    }
-
     foreach (['keywords', 'related'] as $key) {
         if (array_key_exists($key, $raw)) {
             $list = $raw[$key];
@@ -171,11 +154,6 @@ function tip_validate(mixed $raw): array
             $errors[] = "producto inexistente: {$productSlug}";
         }
     }
-    foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
-        if (preg_match(TIP_TOKEN_PATTERN, $raw[$plainKey]) === 1) {
-            $errors[] = "{$plainKey}: no admite tokens (se imprime como texto plano).";
-        }
-    }
     foreach (tip_texts($raw) as $text) {
         if (preg_match(TIP_PRICE_PATTERN, $text) === 1) {
             $errors[] = 'precio escrito a mano (usa {precio:<slug>}): ' . mb_substr($text, 0, 60);
@@ -206,6 +184,44 @@ function tip_validate(mixed $raw): array
     foreach ((array) ($raw['related'] ?? []) as $related) {
         if (preg_match(TIP_SLUG_PATTERN, (string) $related) !== 1) {
             $errors[] = "related: slug inválido ({$related}).";
+        }
+    }
+    return $errors;
+}
+
+/** @return list<string> errores; vacía = artículo válido */
+function tip_validate(mixed $raw): array
+{
+    if (!is_array($raw)) {
+        return ['El artículo debe devolver un array.'];
+    }
+    $errors = [];
+
+    $slug = $raw['slug'] ?? null;
+    if (!is_string($slug) || preg_match(TIP_SLUG_PATTERN, $slug) !== 1) {
+        $errors[] = 'slug: obligatorio, en minúsculas, números y guiones.';
+    }
+    foreach (['title' => null, 'seo_title' => 60, 'description' => 160, 'excerpt' => 200] as $key => $max) {
+        $value = $raw[$key] ?? null;
+        if (!is_string($value) || trim($value) === '') {
+            $errors[] = "{$key}: obligatorio.";
+        } elseif ($max !== null && mb_strlen($value) > $max) {
+            $errors[] = "{$key}: máximo {$max} caracteres (tiene " . mb_strlen($value) . ').';
+        }
+    }
+    foreach (['published', 'updated'] as $key) {
+        if (!tip_is_date($raw[$key] ?? null)) {
+            $errors[] = "{$key}: obligatorio, formato AAAA-MM-DD.";
+        }
+    }
+    $headOk = $errors === [];
+    $errors = array_merge($errors, content_validate_body($raw));
+    if (!$headOk) {
+        return $errors;
+    }
+    foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
+        if (preg_match(TIP_TOKEN_PATTERN, $raw[$plainKey]) === 1) {
+            $errors[] = "{$plainKey}: no admite tokens (se imprime como texto plano).";
         }
     }
     return $errors;

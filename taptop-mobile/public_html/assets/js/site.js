@@ -297,11 +297,13 @@
 
   // --- Catálogo: cambiar de categoría sin recargar ------------------------------
   // Los productos actuales se desvanecen, la cápsula se desliza a la categoría nueva y los
-  // productos de esa categoría entran escalonados. Si algo falla, navega normal.
+  // productos de esa categoría entran escalonados. La guía de la categoría (debajo de la
+  // cuadrícula) se cambia con la página. Si algo falla, navega normal.
   function initCatalogFilter() {
     var nav = doc.querySelector('.filters__categories');
     var list = doc.querySelector('.section--list');
     var head = doc.querySelector('.page-head');
+    var guide = doc.querySelector('[data-category-guide]');
     if (!nav || !list || !head || typeof window.fetch !== 'function' || !window.history.pushState) {
       return;
     }
@@ -331,7 +333,7 @@
         { opacity: 1, filter: 'blur(0)', transform: 'none' },
         { opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' }
       ];
-      var animations = [list, head].map(function (node) {
+      var animations = [list, head].concat(guide ? [guide] : []).map(function (node) {
         return node.animate(frames, { duration: 260, easing: ease, fill: 'forwards' });
       });
       return animations[0].finished.then(function () { return animations; });
@@ -348,6 +350,9 @@
         { opacity: 0, filter: 'blur(4px)' },
         { opacity: 1, filter: 'blur(0)' }
       ], { duration: 520, easing: ease });
+      if (guide && guide.firstElementChild) {
+        guide.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: ease });
+      }
       var count = list.querySelector('.list-count');
       if (count) {
         count.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: ease });
@@ -383,6 +388,10 @@
         // Se mueven los nodos ya parseados (sin innerHTML: la página exige Trusted Types).
         list.replaceChildren.apply(list, Array.prototype.slice.call(nextList.childNodes));
         head.replaceChildren.apply(head, Array.prototype.slice.call(nextHead.childNodes));
+        if (guide) {
+          var nextGuide = next.querySelector('[data-category-guide]');
+          guide.replaceChildren.apply(guide, nextGuide ? Array.prototype.slice.call(nextGuide.childNodes) : []);
+        }
         doc.title = next.title;
         if (push) {
           window.history.pushState({ ttCatalog: true }, '', url);

@@ -750,6 +750,62 @@ foreach ($catPages as $catName => $catRender) {
 }
 expect(str_contains($catOut['sitemap'], '<loc>' . e(absolute_url('/apple-watch')) . '</loc>'), 'categorías: sitemap con /apple-watch');
 expect(str_contains($catOut['iphone'], '<link rel="canonical" href="' . e(absolute_url('/iphone')) . '"'), 'categorías: canonical de /iphone');
+expect(legacy_category_redirect(['categoria' => ['x']]) === null, 'categorías: sin 301 si ?categoria= es un array');
+
+// --- Categorías: guía y preguntas frecuentes ---
+require_once APP_PATH . '/content/categories.php';
+config_override('tips_dir', APP_PATH . '/content/tips');
+config_override('categories_dir', __DIR__ . '/fixtures/categorias');
+$catFixture = require __DIR__ . '/fixtures/categorias/iphone.php';
+expect(category_content_validate($catFixture, 'iphone') === [], 'guía: el fixture es válido', category_content_validate($catFixture, 'iphone'));
+expect((category_content('iphone')['h1'] ?? null) === $catFixture['h1'], 'guía: category_content carga el fixture');
+expect(category_content('samsung') === null && category_content('../router') === null, 'guía: categoría sin archivo o clave inválida = null');
+$catRejects = [
+    'key distinta del archivo' => ['key' => 'samsung'] + $catFixture,
+    'precio escrito a mano' => ['blocks' => [['p' => 'Cuesta $1.000.000']]] + $catFixture,
+    'token de producto inexistente' => ['blocks' => [['p' => 'Mira {precio:no-existe}']]] + $catFixture,
+    'faq con 2 preguntas' => ['faq' => array_slice($catFixture['faq'], 0, 2)] + $catFixture,
+    'faq con 5 preguntas' => ['faq' => array_merge($catFixture['faq'], [['q' => '¿Cuatro?', 'a' => 'Sí.'], ['q' => '¿Cinco?', 'a' => 'Sí.']])] + $catFixture,
+    'bloque products' => ['blocks' => [['products' => ['iphone-17-pro-max']]]] + $catFixture,
+    'related con tip inexistente' => ['related' => ['tip-que-no-existe']] + $catFixture,
+    'h1 de más de 70 caracteres' => ['h1' => str_repeat('a', 71)] + $catFixture,
+];
+foreach ($catRejects as $catCase => $catRaw) {
+    expect(category_content_validate($catRaw, 'iphone') !== [], 'guía: rechaza ' . $catCase);
+}
+expect(category_content_validate(['faq' => array_merge($catFixture['faq'], [['q' => '¿Cuatro?', 'a' => 'Sí.']])] + $catFixture, 'iphone') === [], 'guía: faq con 4 preguntas es válida');
+ob_start();
+@page_products('iphone');
+$guideOut = (string) ob_get_clean();
+expect(str_contains($guideOut, '>' . e($catFixture['h1']) . '</h1>') && str_contains($guideOut, 'data-category-guide') && str_contains($guideOut, '<details') && str_contains($guideOut, 'FAQPage') && !str_contains($guideOut, '{precio'), 'guía: /iphone con H1, guía, preguntas y FAQPage');
+expect(strpos($guideOut, 'data-category-guide') > strpos($guideOut, 'section--list'), 'guía: va debajo del listado');
+expect(str_contains($guideOut, 'href="/tips/cual-es-el-mejor-iphone"'), 'guía: tips relacionados');
+$_GET['marca'] = 'apple';
+ob_start();
+@page_products('iphone');
+$guideBrand = (string) ob_get_clean();
+unset($_GET['marca']);
+expect(str_contains($guideBrand, '>iPhone de Apple</h1>'), 'guía: con filtro de marca el H1 sigue siendo "Categoría de Marca"');
+ob_start();
+@page_products();
+$guideAll = (string) ob_get_clean();
+expect(str_contains($guideAll, '>Celulares y tecnología Apple y Samsung</h1>') && str_contains($guideAll, 'data-category-guide></div>') && !str_contains($guideAll, 'FAQPage'), 'guía: /productos sin guía y con el contenedor vacío');
+$catEmpty = sys_get_temp_dir() . '/taptop-categorias-' . bin2hex(random_bytes(4));
+mkdir($catEmpty);
+config_override('categories_dir', $catEmpty);
+ob_start();
+@page_products('iphone');
+$guideNone = (string) ob_get_clean();
+expect(str_contains($guideNone, '>iPhone</h1>') && str_contains($guideNone, 'data-category-guide></div>') && !str_contains($guideNone, 'FAQPage') && !str_contains($guideNone, '<details'), 'guía: sin archivo, H1 = nombre de la categoría y sin guía');
+file_put_contents($catEmpty . '/iphone.php', '<?php return ' . var_export(['faq' => array_slice($catFixture['faq'], 0, 2)] + $catFixture, true) . ';');
+config_override('categories_dir', $catEmpty . '/');
+expect(category_content('iphone') === null && array_keys(category_content_errors()) === ['iphone'], 'guía: archivo inválido se omite y se reporta');
+unlink($catEmpty . '/iphone.php');
+rmdir($catEmpty);
+expect(category_seo_title('relojes') === 'Reloj Apple Watch: precio en Colombia', 'categorías: título SEO de Apple Watch');
+config_override('categories_dir', APP_PATH . '/content/categorias');
+// Todo archivo de guía presente debe validar (Tasks 3 y 4 agregan las 7 guías).
+expect(category_content_errors() === [], 'guía: todos los archivos reales validan', category_content_errors());
 
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";

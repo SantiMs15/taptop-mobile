@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 require_once APP_PATH . '/content/tips.php';
+require_once APP_PATH . '/content/categories.php';
 
 const POLICY_PAGES = ['garantia', 'terminos', 'privacidad'];
 
@@ -178,10 +179,23 @@ function page_products(?string $category = null): void
         }
     }
 
+    // Guía de la categoría (debajo de la cuadrícula). Su h1 lleva la búsqueda principal; con filtro de
+    // marca el título sigue siendo "Categoría de Marca".
+    $guide = $category !== null ? category_content($category) : null;
     $heading = $category !== null ? category_label($category) : 'Celulares y tecnología Apple y Samsung';
     if ($brand !== null) {
         $heading .= ' de ' . brand_label($brand);
+    } elseif ($guide !== null) {
+        $heading = $guide['h1'];
     }
+    $related = [];
+    foreach ((array) ($guide['related'] ?? []) as $relatedSlug) {
+        $tip = tip_find((string) $relatedSlug);
+        if ($tip !== null) {
+            $related[] = $tip;
+        }
+    }
+    $faq = $guide !== null ? faq_jsonld((array) $guide['faq']) : null;
     $lede = catalog_lede($category, $brand, $listed);
     // SEO: el filtro de marca no es una página propia; su canonical es la misma vista sin marca.
     $seoTitle = $brand !== null ? $heading
@@ -194,9 +208,10 @@ function page_products(?string $category = null): void
         'meta' => page_meta('products', $seoTitle, ($category !== null ? category_url($category, $brand) : url('/productos', ['marca' => $brand])), ['color-swatches.js'], [
             'description' => seo_clip($lede),
             'canonical' => $category !== null ? category_url($category) : url('/productos'),
-            'jsonld' => [breadcrumb_jsonld($crumbs)],
+            'jsonld' => array_values(array_filter([breadcrumb_jsonld($crumbs), $faq])),
         ]),
         'heading' => $heading,
+        'guide' => $guide === null ? null : ['blocks' => $guide['blocks'], 'faq' => $guide['faq'], 'related' => $related],
         'lede' => $lede,
         'cards' => sold_out_last($cards),
         'categories' => category_nav($category, $brand),
@@ -763,7 +778,7 @@ function product_seo_description(array $product): string
     return seo_clip($text);
 }
 
-/** Título SEO de /productos?categoria= (sin la marca de la tienda), con la búsqueda principal de la categoría. */
+/** Título SEO de la página de categoría (/iphone, /apple-watch…; sin la marca de la tienda), con la búsqueda principal. */
 function category_seo_title(string $key): string
 {
     return [
@@ -771,7 +786,7 @@ function category_seo_title(string $key): string
         'samsung' => 'Celulares Samsung gama alta en Colombia',
         'mac' => 'MacBook y Mac mini: precio en Colombia',
         'ipad' => 'iPad: precio en Colombia',
-        'relojes' => 'Apple Watch: precio en Colombia',
+        'relojes' => 'Reloj Apple Watch: precio en Colombia',
         'airpods' => 'AirPods originales: precio en Colombia',
         'accesorios' => 'Apple Pencil y cargadores para iPhone',
     ][$key] ?? category_label($key) . ' originales en Colombia';

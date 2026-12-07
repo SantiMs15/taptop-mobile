@@ -5,6 +5,8 @@
  * @var string $lede texto bajo el título (catalog_lede)
  * @var list<array> $cards
  * @var list<array> $categories
+ * @var ?array $guide guía de la categoría (blocks, faq, related) o null; el contenedor se pinta siempre
+ *      (vacío sin guía) para que el filtro sin recarga de site.js lo reemplace.
  */
 ?>
 <section class="page-head container">
@@ -48,3 +50,7 @@
   </div>
   <?php endif; ?>
 </section>
+
+<div class="container category-guide" data-category-guide><?php if ($guide !== null): ?>
+  <?php partial('category-guide', ['guide' => $guide]); ?>
+<?php endif; ?></div>

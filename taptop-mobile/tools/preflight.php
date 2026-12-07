@@ -89,6 +89,12 @@ foreach (tip_load_all() as $tipName => $tipEntry) {
     }
 }
 item($tipErrors === [], 'Artículos de Tips válidos (sin precios a mano ni productos inexistentes)', $tipErrors === [] ? count(tip_all()) . ' artículos' : implode('; ', $tipErrors));
+require_once APP_PATH . '/content/categories.php';
+$guideErrors = [];
+foreach (category_content_errors() as $guideName => $guideList) {
+    $guideErrors[] = $guideName . ': ' . implode(' | ', $guideList);
+}
+item($guideErrors === [], 'Guías de categoría válidas (sin precios a mano ni productos inexistentes)', $guideErrors === [] ? count(category_content_all()) . ' guías' : implode('; ', $guideErrors));
 $brand = PUBLIC_PATH . '/assets/images/brand/';
 item(is_file($brand . 'logo-mark-512.png') && !is_file($brand . 'favicon.svg'), 'Logo oficial (el 3D) en favicon, ícono de iPhone y datos estructurados', 'assets/images/brand/logo-mark-512.png');
 
