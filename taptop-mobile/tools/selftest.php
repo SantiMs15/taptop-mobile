@@ -620,7 +620,10 @@ expect(product_price_phrase($seo) === 'por ' . format_price(1033000) && product_
 // --- Tips ---
 require_once APP_PATH . '/content/tips.php';
 $p17 = product_repository()->findBySlug('iphone-17-pro-max');
-expect(tip_inline('Vale {precio:iphone-17-pro-max}') === 'Vale ' . e(product_price_phrase($p17)), 'tips: token precio');
+expect(tip_inline('Vale {precio:iphone-17-pro-max}') === 'Vale ' . e(product_cash_price_phrase($p17)) && str_contains(product_cash_price_phrase($p17), format_price(min(array_column(array_filter($p17['variants'], static fn (array $v): bool => !empty($v['available'])), 'price_cash')))), 'tips: token precio = precio de contado');
+$v17 = null; foreach ($p17['variants'] as $vv) { if (!empty($vv['available'])) { $v17 = $vv; break; } }
+expect($v17 !== null && tip_inline('{precio:iphone-17-pro-max:' . $v17['sku'] . '}') === e(format_price((int) $v17['price_cash'])), 'tips: token precio por SKU = contado');
+expect(product_cash_price_phrase($seo) === 'por ' . format_price(1000000) && product_price_phrase($seo) === 'por ' . format_price(1033000), 'tips: frase de contado sin tocar la de la ficha');
 expect(str_contains(tip_inline('{precio:no-existe}'), 'consulta el precio'), 'tips: precio de slug inexistente cae en fallback');
 expect(str_contains(tip_inline('{precio:iphone-17-pro-max:SKU-FALSO}'), 'consulta el precio'), 'tips: SKU inexistente cae en fallback');
 expect(!str_contains(tip_inline('{spec:iphone-17-pro-max:No existe}'), '{spec'), 'tips: spec ausente no deja el token');

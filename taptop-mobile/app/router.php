@@ -692,13 +692,16 @@ function seo_clip(string $text, int $max = 160): string
     return rtrim($space !== false ? mb_substr($cut, 0, $space) : $cut, ' ,.;:') . '…';
 }
 
-/** Precios por consignación de las variantes disponibles (o de todas, si está agotado). */
-function product_online_prices(array $product): array
+/**
+ * Precios de las variantes disponibles (o de todas, si está agotado): en línea (price_gateway,
+ * el de la ficha, el schema y el feed) o de contado con $key = 'price_cash'.
+ */
+function product_online_prices(array $product, string $key = 'price_gateway'): array
 {
     $all = [];
     $available = [];
     foreach ((array) ($product['variants'] ?? []) as $variant) {
-        $price = (int) ($variant['price_gateway'] ?? 0);
+        $price = (int) ($variant[$key] ?? 0);
         if ($price <= 0) {
             continue;
         }
@@ -714,6 +717,16 @@ function product_online_prices(array $product): array
 function product_price_phrase(array $product): string
 {
     $prices = product_online_prices($product);
+    if ($prices === []) {
+        return '';
+    }
+    return (count(array_unique($prices)) > 1 ? 'desde ' : 'por ') . format_price(min($prices));
+}
+
+/** Igual que product_price_phrase, con el precio de contado (el de las tarjetas): tokens {precio} de /tips. */
+function product_cash_price_phrase(array $product): string
+{
+    $prices = product_online_prices($product, 'price_cash');
     if ($prices === []) {
         return '';
     }

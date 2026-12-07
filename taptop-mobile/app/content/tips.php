@@ -1,7 +1,7 @@
 <?php
 /**
  * Artículos de /tips. Cada artículo es un archivo app/content/tips/<slug>.php que devuelve un array.
- * Los precios y datos técnicos de productos a la venta se escriben como tokens en vivo, nunca a mano:
+ * Los precios (de contado, como en las tarjetas) y datos técnicos de productos a la venta se escriben como tokens en vivo, nunca a mano:
  *   {precio:<slug>}  {precio:<slug>:<sku>}  {spec:<slug>:<título>}  {producto:<slug>}
  */
 
@@ -277,12 +277,12 @@ function tip_inline(string $text): string
                 return $fallback;
             }
             if (!isset($parts[1])) {
-                $phrase = product_price_phrase($product);
+                $phrase = product_cash_price_phrase($product);
                 return $phrase !== '' ? e($phrase) : $fallback;
             }
             foreach ($product['variants'] as $variant) {
                 if ($variant['sku'] === $parts[1]) {
-                    return $variant['available'] && (int) $variant['price_gateway'] > 0 ? e(format_price((int) $variant['price_gateway'])) : $fallback;
+                    return $variant['available'] && (int) $variant['price_cash'] > 0 ? e(format_price((int) $variant['price_cash'])) : $fallback;
                 }
             }
             return $fallback;
