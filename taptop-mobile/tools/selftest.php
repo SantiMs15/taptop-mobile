@@ -617,5 +617,35 @@ $noPrice = $seo; foreach ($noPrice['variants'] as &$v0) { $v0['price_gateway'] =
 expect(product_seo_description($noPrice) === 'Compra el Teléfono Prueba. Garantía.', 'seo: {precio} sin precio desaparece limpio');
 expect(product_price_phrase($seo) === 'por ' . format_price(1033000) && product_price_phrase($noPrice) === '', 'seo: product_price_phrase');
 
+// --- Tips ---
+require_once APP_PATH . '/content/tips.php';
+$p17 = product_repository()->findBySlug('iphone-17-pro-max');
+expect(tip_inline('Vale {precio:iphone-17-pro-max}') === 'Vale ' . e(product_price_phrase($p17)), 'tips: token precio');
+expect(str_contains(tip_inline('{precio:no-existe}'), 'consulta el precio'), 'tips: precio de slug inexistente cae en fallback');
+expect(str_contains(tip_inline('{precio:iphone-17-pro-max:SKU-FALSO}'), 'consulta el precio'), 'tips: SKU inexistente cae en fallback');
+expect(!str_contains(tip_inline('{spec:iphone-17-pro-max:No existe}'), '{spec'), 'tips: spec ausente no deja el token');
+expect(tip_inline('a < b & "c"') === 'a &lt; b &amp; &quot;c&quot;', 'tips: texto escapado');
+$tipOk = ['slug' => 'prueba', 'title' => 'Prueba', 'seo_title' => 'Prueba', 'description' => 'D', 'excerpt' => 'E', 'published' => '2026-12-06', 'updated' => '2026-12-06', 'blocks' => [['p' => 'Hola {precio:iphone-17-pro-max}']]];
+expect(tip_validate($tipOk) === [], 'tips: artículo válido', tip_validate($tipOk));
+expect(tip_validate(['blocks' => [['p' => 'Cuesta $5.400.000']]] + $tipOk) !== [], 'tips: precio escrito a mano es error');
+expect(tip_validate(['products' => ['no-existe']] + $tipOk) !== [], 'tips: producto inexistente es error');
+expect(tip_validate(['seo_title' => str_repeat('a', 61)] + $tipOk) !== [], 'tips: seo_title > 60 es error');
+expect(tip_find('../router') === null && tip_find('no-existe') === null, 'tips: slug inválido o ausente = null');
+expect(tip_validate(['blocks' => [['p' => 'Mira {precio:no-existe}']]] + $tipOk) !== [], 'tips: token con slug inexistente es error');
+expect(tip_validate(['blocks' => [['p' => 'Mira {precio:iphone-17-pro-max:SKU-FALSO}']]] + $tipOk) !== [], 'tips: token con SKU inexistente es error');
+expect(tip_validate(['faq' => [['q' => 'Q', 'a' => 'Cuesta $1.200.000']]] + $tipOk) !== [], 'tips: precio en faq es error');
+expect(tip_validate(['blocks' => [['dl' => ['T' => 'x'], 'p' => 'y']]] + $tipOk) !== [], 'tips: bloque con dos claves es error');
+$tipsTmp = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
+mkdir($tipsTmp);
+file_put_contents($tipsTmp . '/prueba.php', '<?php return ' . var_export($tipOk + ['products' => ['iphone-17-pro-max']], true) . ';');
+file_put_contents($tipsTmp . '/otro-nombre.php', '<?php return ' . var_export($tipOk, true) . ';');
+config_override('tips_dir', $tipsTmp);
+expect(array_column(tip_all(), 'slug') === ['prueba'], 'tips: archivo con nombre distinto del slug se omite');
+expect(tip_find('prueba') !== null && count(tips_for_product('iphone-17-pro-max')) === 1 && tips_for_product('otro') === [], 'tips: find y tips_for_product');
+expect(home_tips() === [['title' => 'Prueba', 'text' => 'E', 'href' => '/tips/prueba']], 'tips: home_tips');
+unlink($tipsTmp . '/prueba.php'); unlink($tipsTmp . '/otro-nombre.php'); rmdir($tipsTmp);
+config_override('tips_dir', APP_PATH . '/content/tips');
+expect(home_tips() === [], 'tips: sin artículos, home_tips vacío');
+
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

@@ -81,6 +81,14 @@ item($noSpecs === [], 'Todos los productos con ficha', $noSpecs === [] ? '' : im
 $hero = load_hero_slides();
 $heroPlaceholders = array_filter($hero['slides'], static fn (array $s): bool => $s['type'] === 'image' && $s['image'] === null);
 item($heroPlaceholders === [], 'Fotos del hero', count($heroPlaceholders) . ' slides con silueta');
+require_once APP_PATH . '/content/tips.php';
+$tipErrors = [];
+foreach (tip_load_all() as $tipName => $tipEntry) {
+    if ($tipEntry['errors'] !== []) {
+        $tipErrors[] = $tipName . ': ' . implode(' | ', $tipEntry['errors']);
+    }
+}
+item($tipErrors === [], 'Artículos de Tips válidos (sin precios a mano ni productos inexistentes)', $tipErrors === [] ? count(tip_all()) . ' artículos' : implode('; ', $tipErrors));
 $brand = PUBLIC_PATH . '/assets/images/brand/';
 item(is_file($brand . 'logo-mark-512.png') && !is_file($brand . 'favicon.svg'), 'Logo oficial (el 3D) en favicon, ícono de iPhone y datos estructurados', 'assets/images/brand/logo-mark-512.png');
 
