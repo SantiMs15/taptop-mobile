@@ -45,8 +45,8 @@ return [
         ['h2' => '¿Cuáles son los mejores AirPods para ti?'],
         ['p' => 'Depende de cómo los vas a usar:'],
         ['ul' => [
-            'Si los quieres para el día a día, llamadas y música, y buscas el precio más bajo con cancelación de ruido, los AirPods 4 con cancelación cumplen.',
-            'Si haces ejercicio con ellos, los Pro 3 tienen IP57 y sensor de ritmo cardíaco, y Apple dice que con ellos llevas registro de tu frecuencia cardiaca y las calorías durante el entrenamiento.',
+            'Si los quieres para el día a día, llamadas y música, y buscas el precio más bajo con cancelación de ruido de nuestro catálogo, los AirPods 4 con cancelación cumplen.',
+            'Si haces ejercicio con ellos, los Pro 3 tienen IP57 y sensor de ritmo cardíaco, y Apple dice que con ellos llevas registro de tu ritmo cardíaco y las calorías durante el entrenamiento.',
             'Si viajas o pasas muchas horas en lugares ruidosos, los Pro 3 dan hasta 8 h por carga con cancelación. Además traen almohadillas en cinco tallas para ajustarlos a tu oído, y Apple dice que su cancelación de ruido es el doble que la de los AirPods Pro 2.',
         ]],
         ['h2' => 'AirPods con cancelación de ruido: qué hace'],
