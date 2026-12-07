@@ -125,7 +125,9 @@ function catalog_lede(?string $category, ?string $brand): string
         $text = (string) config('catalog_lede', '');
     }
     $term = $category !== null ? warranty_label(warranty_months_for($category)) . ' de ' : '';
-    $tail = 'Originales, con ' . $term . 'garantía directa y envío a toda Colombia.';
+    // Categorías con productos genéricos (all_original => false) no prometen "Originales".
+    $original = $category === null || (bool) (config('categories')[$category]['all_original'] ?? true);
+    $tail = ($original ? 'Originales, con ' : 'Con ') . $term . 'garantía directa y envío a toda Colombia.';
     return trim($text . ' ' . $tail);
 }
 

@@ -358,7 +358,7 @@
       ],
       "specs": [
         { "title": "Funciones", "detail": "Apretar (paleta de herramientas), girar (giroscopio), respuesta háptica, doble toque, sensibilidad a la presión y a la inclinación, puntero flotante, Encontrar" },
-        { "title": "Compatibilidad", "detail": "iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro)" },
+        { "title": "Compatibilidad", "detail": "iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro y A20 Pro)" },
         { "title": "Carga", "detail": "Se acopla y carga de forma magnética en el lateral del iPad" }
       ]
     }

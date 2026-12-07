@@ -57,7 +57,7 @@ return [
             'Compáralo con las listas de arriba.',
             'Si tu iPad es compatible con el Apple Pencil Pro y vas a dibujar o tomar notas a mano, ese es el que tiene más funciones. Si no, el Apple Pencil (USB-C) es el que más modelos cubre.',
         ]],
-        ['p' => 'Los productos de nuestro catálogo son originales, con garantía con Taptop Mobile y envío a toda Colombia. Si no sabes qué iPad tienes, escríbenos por WhatsApp y te ayudamos a saber qué Apple Pencil le sirve.'],
+        ['p' => 'El Apple Pencil Pro y los iPad de nuestro catálogo son originales, con garantía con Taptop Mobile y envío a toda Colombia. Si no sabes qué iPad tienes, escríbenos por WhatsApp y te ayudamos a saber qué Apple Pencil le sirve.'],
         ['products' => ['apple-pencil-pro', 'ipad-pro-11-m5', 'ipad-air-11-m4', 'ipad-a16']],
     ],
     'faq' => [

@@ -763,7 +763,7 @@ function category_seo_title(string $key): string
         'ipad' => 'iPad: precio en Colombia',
         'relojes' => 'Apple Watch: precio en Colombia',
         'airpods' => 'AirPods originales: precio en Colombia',
-        'accesorios' => 'Apple Pencil y cargadores originales',
+        'accesorios' => 'Apple Pencil y cargadores para iPhone',
     ][$key] ?? category_label($key) . ' originales en Colombia';
 }
 

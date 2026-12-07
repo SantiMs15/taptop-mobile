@@ -384,8 +384,8 @@
       "category": "accesorios",
       "name": "Apple Pencil Pro",
       "seo_title": "Apple Pencil Pro original: precio en Colombia",
-      "seo_description": "Apple Pencil Pro original {precio}, compatible con iPad Pro (M4 y M5), iPad Air (M2 a M4) e iPad mini (A17 Pro). Con garantía y envío a toda Colombia.",
-      "seo_intro": "El Apple Pencil Pro se aprieta para abrir la paleta de herramientas, gira el trazo con su giroscopio y tiene respuesta háptica. Funciona con iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro). Es original, con garantía directa y envío a toda Colombia.",
+      "seo_description": "Apple Pencil Pro original {precio}. Para iPad Pro (M4 y M5), iPad Air (M2 a M4) e iPad mini (A17 Pro y A20 Pro). Garantía y envío a toda Colombia.",
+      "seo_intro": "El Apple Pencil Pro se aprieta para abrir la paleta de herramientas, gira el trazo con su giroscopio y tiene respuesta háptica. Funciona con iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro y A20 Pro). Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-PENCIL-PRO", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000 }
@@ -397,8 +397,8 @@
       "category": "adaptadores",
       "name": "Adaptador Apple (NFC)",
       "seo_title": "Cargador iPhone original Apple con NFC",
-      "seo_description": "Compra el cargador de iPhone original de Apple, versión con NFC, {precio}. Con garantía y envío a toda Colombia.",
-      "seo_intro": "Es el adaptador de corriente de Apple para cargar tu iPhone, en su versión con NFC. Si buscas un cargador de iPhone original, este es de Apple, con garantía directa y envío a toda Colombia.",
+      "seo_description": "Compra el cargador de iPhone original de Apple {precio}. Lo fabrica Apple. Con garantía y envío a toda Colombia.",
+      "seo_intro": "Es el adaptador de corriente original de Apple para cargar tu iPhone: lo fabrica Apple. Tiene garantía directa con Taptop Mobile y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-ADAPT-NFC", "storage": null, "color": null, "price_cash": 95000, "price_gateway": 99000 }
@@ -406,12 +406,12 @@
     },
     {
       "slug": "adaptador-apple-sin-nfc",
-      "brand": "apple",
+      "brand": "generico",
       "category": "adaptadores",
-      "name": "Adaptador Apple (sin NFC)",
-      "seo_title": "Cargador iPhone original Apple sin NFC",
-      "seo_description": "Compra el cargador de iPhone original de Apple, versión sin NFC, {precio}. Con garantía y envío a toda Colombia.",
-      "seo_intro": "Es el adaptador de corriente de Apple para cargar tu iPhone, en su versión sin NFC. Si buscas un cargador de iPhone original, este es de Apple, con garantía directa y envío a toda Colombia.",
+      "name": "Cargador genérico para iPhone",
+      "seo_title": "Cargador genérico para iPhone: precio en Colombia",
+      "seo_description": "Cargador genérico para iPhone {precio}. No es de marca Apple. Con garantía y envío a toda Colombia.",
+      "seo_intro": "Es un adaptador de corriente genérico para cargar tu iPhone: no lo fabrica Apple. Si prefieres el original de Apple, está el Adaptador Apple (NFC). Los dos tienen garantía directa con Taptop Mobile y envío a toda Colombia.",
       "colors": [],
       "variants": [
         { "sku": "APL-ADAPT-NONFC", "storage": null, "color": null, "price_cash": 85000, "price_gateway": 89000 }
