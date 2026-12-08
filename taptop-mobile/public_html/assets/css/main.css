@@ -1218,6 +1218,35 @@ mark.todo {
 /* AirPods: foto se veía exagerada a tamaño completo; más pequeña. */
 #slide-airpods .slide__img--cutout { height: 72%; max-width: 78%; }
 
+/* Pantallas verticales (celular): las fotos horizontales llenan el ancho antes que el alto y
+   quedaban pegadas al piso con un hueco grande arriba. Aquí la foto toma su alto natural y,
+   junto con su sombra, se centra en el espacio libre entre el texto y el controlador. */
+@media (max-aspect-ratio: 3/4) {
+  .slide__media--cutout {
+    container-type: size;
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: clamp(4px, 1.2vh, 12px);
+    padding-bottom: 0;
+  }
+
+  .slide__img--cutout {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 84cqh;
+  }
+
+  .slide__media--cutout::after {
+    position: static;
+    justify-self: start;
+    margin-left: 50%;
+  }
+
+  #slide-accesorios .slide__img--cutout { height: auto; max-height: 74cqh; max-width: 92%; }
+  #slide-airpods .slide__img--cutout { height: auto; max-height: 66cqh; max-width: 78%; }
+}
+
 @keyframes tt-float {
   0%,
   100% {
@@ -2252,28 +2281,76 @@ mark.todo {
   }
 }
 
+/* Celular: igual que en computador, texto a la izquierda y panel diagonal con el reloj a la
+   derecha; los tres puntos bajan a todo el ancho porque en media pantalla quedarían apretados. */
 @media (max-width: 767px) {
   .why {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 42%;
     min-height: 0;
   }
 
   .why__content {
-    padding-inline: var(--gutter);
+    display: contents;
+  }
+
+  .why__content > div {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 48px 8px 32px var(--gutter);
+  }
+
+  .why__brand {
+    gap: 8px;
+  }
+
+  .why__logo {
+    height: 30px;
+  }
+
+  .why__slogan {
+    display: none;
+  }
+
+  .why__title {
+    max-width: none;
+    margin-top: 28px;
+    font-size: clamp(1.75rem, 1.1rem + 3vw, 2.25rem);
+  }
+
+  .why__rule {
+    width: 56px;
+    margin-block: 18px;
+  }
+
+  .why__lede {
+    margin-bottom: 24px;
+    font-size: var(--fs-sm);
+  }
+
+  .why__cta {
+    width: 100%;
+    padding-inline: 16px;
   }
 
   .why__media {
-    padding: 32px 24px 32px 30%;
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    padding: 24px 6px 24px 18%;
+    -webkit-clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .why__media img {
-    height: 340px;
-  }
-}
-
-@media (max-width: 559px) {
-  .why__cta {
     width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+
+  .why .why__list {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 36px var(--gutter) 56px;
   }
 }
 
@@ -2393,6 +2470,13 @@ mark.todo {
 .tips__cta {
   display: flex;
   justify-content: flex-start;
+}
+
+/* Celular (una columna): solo los 4 primeros tips; el resto queda en "Ver todos los tips". */
+@media (max-width: 767px) {
+  .tips__grid > li:nth-child(n + 5) {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2716,6 +2800,11 @@ mark.todo {
     gap: 16px;
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
+    /* El overflow del carrusel recorta todo lo que sobresale: este espacio deja que la sombra
+       del botón "Ver producto" (más corta abajo, ~44 px) se desvanezca completa en vez de
+       cortarse en seco. El margen negativo devuelve parte del espacio al padding de la sección. */
+    padding-bottom: 56px;
+    margin-bottom: -56px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -2729,6 +2818,23 @@ mark.todo {
 
   .section--shop .card {
     scroll-snap-align: start;
+  }
+
+  /* Sombra exterior más corta que la del botón perla normal (0 3rem 3rem), para que quepa
+     dentro de la fila sin dejar un hueco grande antes de la siguiente sección. */
+  .section--shop .card__cta,
+  .section--shop .card__cta:active {
+    box-shadow:
+      inset 0 0.3rem 0.9rem rgb(255 255 255 / 0.3),
+      inset 0 -0.1rem 0.3rem rgb(0 0 0 / 0.7),
+      inset 0 -0.4rem 0.9rem rgb(255 255 255 / 0.5),
+      0 1.25rem 1.5rem -0.25rem rgb(0 0 0 / 0.22),
+      0 1rem 1rem -0.6rem rgb(0 0 0 / 0.8);
+  }
+
+  /* Destacados → Tips: menos aire arriba de Tips (el padding de Destacados ya separa). */
+  .section--shop + .tips {
+    padding-top: 26px;
   }
 }
 

@@ -92,26 +92,26 @@ $indexCategories = array_filter($categories, static fn (array $item): bool => $i
           <p class="why__slogan">Celulares y tecnología Apple y Samsung</p>
         </div>
       </div>
-      <h2 class="why__title why__step" id="why-title" style="--i: 1">Por qué comprar en <?= e($business) ?></h2>
+      <h2 class="why__title why__step" id="why-title" style="--i: 1">Todo el ecosistema Apple en una sola tienda</h2>
       <span class="why__rule why__step" style="--i: 2" aria-hidden="true"></span>
-      <p class="why__lede why__step" style="--i: 3">Productos Apple y Samsung 100 % originales, con garantía directa y atención por WhatsApp todos los días.</p>
+      <p class="why__lede why__step" style="--i: 3">iPhone, Mac, iPad, Apple Watch, AirPods y accesorios en un mismo lugar: arma tu equipo completo sin buscar en varias tiendas.</p>
       <a class="btn btn--metal why__cta why__step" href="/productos" style="--i: 4">Ver productos</a>
     </div>
     <ul class="why__list why__step" style="--i: 5">
       <li class="why__item">
-        <?= icon('tag', 'icon') ?>
-        <h3 class="why__item-title">Precios</h3>
-        <p class="why__item-text">Dos precios claros en cada producto, y el mejor es por consignación o transferencia. Envío gratis desde <?= e($freeShipping) ?>.</p>
+        <?= icon('cat-iphone', 'icon') ?>
+        <h3 class="why__item-title">Todo en un lugar</h3>
+        <p class="why__item-text">Encuentra el iPhone y todo lo que lo acompaña: el Mac para trabajar, el iPad, el Apple Watch, los AirPods y los cargadores.</p>
+      </li>
+      <li class="why__item">
+        <?= icon('cat-relojes', 'icon') ?>
+        <h3 class="why__item-title">Funcionan juntos</h3>
+        <p class="why__item-text">Con tu misma cuenta de Apple, copias en el iPhone y pegas en el Mac, contestas llamadas desde el reloj y los AirPods pasan solos de un equipo a otro.</p>
       </li>
       <li class="why__item">
         <?= icon('shield', 'icon') ?>
-        <h3 class="why__item-title">Garantía</h3>
-        <p class="why__item-text">Garantía directa con <?= e($business) ?>: <?= e(warranty_summary()) ?>. Si presenta un fallo, te lo cambiamos o te devolvemos tu dinero.</p>
-      </li>
-      <li class="why__item">
-        <?= icon('seal', 'icon') ?>
-        <h3 class="why__item-title">Profesionalismo</h3>
-        <p class="why__item-text">Productos Apple y Samsung 100 % originales y atención por WhatsApp todos los días.</p>
+        <h3 class="why__item-title">Un solo pedido</h3>
+        <p class="why__item-text">Compra todo junto, con garantía directa de <?= e($business) ?>, envío gratis desde <?= e($freeShipping) ?> y atención por WhatsApp todos los días.</p>
       </li>
     </ul>
   </div>
