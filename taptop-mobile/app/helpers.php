@@ -436,16 +436,19 @@ function image_srcset(?string $src): string
     }
     $variants = $entry['variants'];
     ksort($variants, SORT_NUMERIC);
+    // ?v= con la huella del original: al reemplazar una foto con el mismo nombre, el navegador
+    // no sigue usando la copia vieja (las imágenes van con caché de un año).
+    $version = is_string($entry['hash'] ?? null) ? '?v=' . $entry['hash'] : '';
     $parts = [];
     foreach ($variants as $width => $variant) {
         if (is_string($variant) && is_file(PUBLIC_PATH . $variant)) {
-            $parts[] = $variant . ' ' . (int) $width . 'w';
+            $parts[] = $variant . $version . ' ' . (int) $width . 'w';
         }
     }
     if ($parts === []) {
         return '';
     }
-    $parts[] = $src . ' ' . (int) $entry['w'] . 'w';
+    $parts[] = $path . $version . ' ' . (int) $entry['w'] . 'w';
     return implode(', ', $parts);
 }
 

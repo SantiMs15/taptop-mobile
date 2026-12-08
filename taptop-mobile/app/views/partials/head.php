@@ -61,7 +61,10 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
       // Primera visita: el logo girando (tira de 118 KB) espera al load para no competir con la
       // imagen principal. En las páginas siguientes ya está en caché.
       root.classList.add('defer-spin');
-      window.addEventListener('load', function () { root.classList.remove('defer-spin'); });
+      var showSpin = function () { root.classList.remove('defer-spin'); };
+      window.addEventListener('load', showSpin);
+      window.addEventListener('pageshow', function (event) { if (event.persisted) { showSpin(); } });
+      setTimeout(showSpin, 4000); // si el load se demora (red lenta), el logo no espera más
     }
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       || (navigator.connection && navigator.connection.saveData);
