@@ -57,6 +57,12 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
     var store = window.sessionStorage;
     var firstPage = !store.getItem('tt_visit');
     store.setItem('tt_visit', '1');
+    if (firstPage) {
+      // Primera visita: el logo girando (tira de 118 KB) espera al load para no competir con la
+      // imagen principal. En las páginas siguientes ya está en caché.
+      root.classList.add('defer-spin');
+      window.addEventListener('load', function () { root.classList.remove('defer-spin'); });
+    }
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       || (navigator.connection && navigator.connection.saveData);
     if (firstPage && !calm && root.getAttribute('data-page') === 'home') {

@@ -1,0 +1,1577 @@
+{
+ "images": {
+  "/assets/images/hero/accesorios.webp": {
+   "h": 740,
+   "variants": {
+    "480": "/assets/images/sizes/hero/accesorios-480.webp",
+    "800": "/assets/images/sizes/hero/accesorios-800.webp"
+   },
+   "w": 1296
+  },
+  "/assets/images/hero/airpods.webp": {
+   "h": 680,
+   "variants": {
+    "480": "/assets/images/sizes/hero/airpods-480.webp",
+    "800": "/assets/images/sizes/hero/airpods-800.webp"
+   },
+   "w": 1064
+  },
+  "/assets/images/hero/apple-watch.webp": {
+   "h": 1121,
+   "variants": {
+    "480": "/assets/images/sizes/hero/apple-watch-480.webp",
+    "800": "/assets/images/sizes/hero/apple-watch-800.webp"
+   },
+   "w": 1028
+  },
+  "/assets/images/hero/ipad.webp": {
+   "h": 872,
+   "variants": {
+    "480": "/assets/images/sizes/hero/ipad-480.webp",
+    "800": "/assets/images/sizes/hero/ipad-800.webp"
+   },
+   "w": 1151
+  },
+  "/assets/images/hero/iphone.webp": {
+   "h": 865,
+   "variants": {
+    "1200": "/assets/images/sizes/hero/iphone-1200.webp",
+    "480": "/assets/images/sizes/hero/iphone-480.webp",
+    "800": "/assets/images/sizes/hero/iphone-800.webp"
+   },
+   "w": 1433
+  },
+  "/assets/images/hero/mac-movil.webp": {
+   "h": 465,
+   "variants": {
+    "480": "/assets/images/sizes/hero/mac-movil-480.webp",
+    "800": "/assets/images/sizes/hero/mac-movil-800.webp"
+   },
+   "w": 984
+  },
+  "/assets/images/hero/mac.webp": {
+   "h": 465,
+   "variants": {
+    "1200": "/assets/images/sizes/hero/mac-1200.webp",
+    "480": "/assets/images/sizes/hero/mac-480.webp",
+    "800": "/assets/images/sizes/hero/mac-800.webp"
+   },
+   "w": 1444
+  },
+  "/assets/images/hero/por-que-apple-watch-series-12.webp": {
+   "h": 1200,
+   "variants": {
+    "480": "/assets/images/sizes/hero/por-que-apple-watch-series-12-480.webp"
+   },
+   "w": 747
+  },
+  "/assets/images/hero/samsung.webp": {
+   "h": 894,
+   "variants": {
+    "480": "/assets/images/sizes/hero/samsung-480.webp",
+    "800": "/assets/images/sizes/hero/samsung-800.webp"
+   },
+   "w": 1126
+  },
+  "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco-detalle.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-detalle-480.webp",
+    "800": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-detalle-800.webp"
+   },
+   "w": 1008
+  },
+  "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco-frontal.webp": {
+   "h": 1454,
+   "variants": {
+    "1200": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-frontal-1200.webp",
+    "480": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-frontal-480.webp",
+    "800": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-frontal-800.webp"
+   },
+   "w": 1558
+  },
+  "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco-lateral.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-lateral-480.webp",
+    "800": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-lateral-800.webp"
+   },
+   "w": 1159
+  },
+  "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-1200.webp",
+    "480": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-480.webp",
+    "800": "/assets/images/sizes/products/airpods-4-cancelacion-activa-de-ruido-blanco-800.webp"
+   },
+   "w": 1490
+  },
+  "/assets/images/products/airpods-pro-3-blanco-detalle.webp": {
+   "h": 1576,
+   "variants": {
+    "480": "/assets/images/sizes/products/airpods-pro-3-blanco-detalle-480.webp",
+    "800": "/assets/images/sizes/products/airpods-pro-3-blanco-detalle-800.webp"
+   },
+   "w": 1318
+  },
+  "/assets/images/products/airpods-pro-3-blanco-frontal.webp": {
+   "h": 1011,
+   "variants": {
+    "1200": "/assets/images/sizes/products/airpods-pro-3-blanco-frontal-1200.webp",
+    "480": "/assets/images/sizes/products/airpods-pro-3-blanco-frontal-480.webp",
+    "800": "/assets/images/sizes/products/airpods-pro-3-blanco-frontal-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/airpods-pro-3-blanco-lateral.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/airpods-pro-3-blanco-lateral-480.webp",
+    "800": "/assets/images/sizes/products/airpods-pro-3-blanco-lateral-800.webp"
+   },
+   "w": 1014
+  },
+  "/assets/images/products/airpods-pro-3-blanco.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/airpods-pro-3-blanco-1200.webp",
+    "480": "/assets/images/sizes/products/airpods-pro-3-blanco-480.webp",
+    "800": "/assets/images/sizes/products/airpods-pro-3-blanco-800.webp"
+   },
+   "w": 1461
+  },
+  "/assets/images/products/apple-watch-series-12-negro-negro-frontal.webp": {
+   "h": 1372,
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-watch-series-12-negro-negro-frontal-480.webp"
+   },
+   "w": 875
+  },
+  "/assets/images/products/apple-watch-series-12-negro-negro.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/apple-watch-series-12-negro-negro-1200.webp",
+    "480": "/assets/images/sizes/products/apple-watch-series-12-negro-negro-480.webp",
+    "800": "/assets/images/sizes/products/apple-watch-series-12-negro-negro-800.webp"
+   },
+   "w": 1391
+  },
+  "/assets/images/products/apple-watch-series-12-oro-claro-arena-frontal.webp": {
+   "h": 1570,
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-watch-series-12-oro-claro-arena-frontal-480.webp",
+    "800": "/assets/images/sizes/products/apple-watch-series-12-oro-claro-arena-frontal-800.webp"
+   },
+   "w": 1001
+  },
+  "/assets/images/products/apple-watch-series-12-oro-claro-arena.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/apple-watch-series-12-oro-claro-arena-1200.webp",
+    "480": "/assets/images/sizes/products/apple-watch-series-12-oro-claro-arena-480.webp",
+    "800": "/assets/images/sizes/products/apple-watch-series-12-oro-claro-arena-800.webp"
+   },
+   "w": 1389
+  },
+  "/assets/images/products/apple-watch-ultra-4-negro-negro-frontal.webp": {
+   "h": 1563,
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-watch-ultra-4-negro-negro-frontal-480.webp",
+    "800": "/assets/images/sizes/products/apple-watch-ultra-4-negro-negro-frontal-800.webp"
+   },
+   "w": 978
+  },
+  "/assets/images/products/apple-watch-ultra-4-negro-negro.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/apple-watch-ultra-4-negro-negro-1200.webp",
+    "480": "/assets/images/sizes/products/apple-watch-ultra-4-negro-negro-480.webp",
+    "800": "/assets/images/sizes/products/apple-watch-ultra-4-negro-negro-800.webp"
+   },
+   "w": 1403
+  },
+  "/assets/images/products/ipad-a16-amarillo-frontal.webp": {
+   "h": 1590,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-amarillo-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-amarillo-frontal-800.webp"
+   },
+   "w": 1163
+  },
+  "/assets/images/products/ipad-a16-amarillo-trasera.webp": {
+   "h": 1577,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-amarillo-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-amarillo-trasera-800.webp"
+   },
+   "w": 1158
+  },
+  "/assets/images/products/ipad-a16-amarillo.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-a16-amarillo-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-a16-amarillo-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-amarillo-800.webp"
+   },
+   "w": 1420
+  },
+  "/assets/images/products/ipad-a16-azul-frontal.webp": {
+   "h": 1590,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-azul-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-azul-frontal-800.webp"
+   },
+   "w": 1163
+  },
+  "/assets/images/products/ipad-a16-azul-trasera.webp": {
+   "h": 1577,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-azul-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-azul-trasera-800.webp"
+   },
+   "w": 1158
+  },
+  "/assets/images/products/ipad-a16-azul.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-a16-azul-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-a16-azul-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-azul-800.webp"
+   },
+   "w": 1419
+  },
+  "/assets/images/products/ipad-a16-rosa-frontal.webp": {
+   "h": 1590,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-rosa-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-rosa-frontal-800.webp"
+   },
+   "w": 1163
+  },
+  "/assets/images/products/ipad-a16-rosa-trasera.webp": {
+   "h": 1577,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-a16-rosa-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-rosa-trasera-800.webp"
+   },
+   "w": 1158
+  },
+  "/assets/images/products/ipad-a16-rosa.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-a16-rosa-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-a16-rosa-480.webp",
+    "800": "/assets/images/sizes/products/ipad-a16-rosa-800.webp"
+   },
+   "w": 1418
+  },
+  "/assets/images/products/ipad-air-11-m4-azul-frontal.webp": {
+   "h": 1568,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-azul-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-azul-frontal-800.webp"
+   },
+   "w": 1146
+  },
+  "/assets/images/products/ipad-air-11-m4-azul-trasera.webp": {
+   "h": 1559,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-azul-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-azul-trasera-800.webp"
+   },
+   "w": 1143
+  },
+  "/assets/images/products/ipad-air-11-m4-azul.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-air-11-m4-azul-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-azul-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-azul-800.webp"
+   },
+   "w": 1417
+  },
+  "/assets/images/products/ipad-air-11-m4-blanco-estelar-frontal.webp": {
+   "h": 1568,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-frontal-800.webp"
+   },
+   "w": 1146
+  },
+  "/assets/images/products/ipad-air-11-m4-blanco-estelar-trasera.webp": {
+   "h": 1559,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-trasera-800.webp"
+   },
+   "w": 1144
+  },
+  "/assets/images/products/ipad-air-11-m4-blanco-estelar.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-blanco-estelar-800.webp"
+   },
+   "w": 1416
+  },
+  "/assets/images/products/ipad-air-11-m4-gris-espacial-frontal.webp": {
+   "h": 1568,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-frontal-800.webp"
+   },
+   "w": 1148
+  },
+  "/assets/images/products/ipad-air-11-m4-gris-espacial-trasera.webp": {
+   "h": 1579,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-trasera-800.webp"
+   },
+   "w": 1158
+  },
+  "/assets/images/products/ipad-air-11-m4-gris-espacial.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-gris-espacial-800.webp"
+   },
+   "w": 1419
+  },
+  "/assets/images/products/ipad-air-11-m4-morado-frontal.webp": {
+   "h": 1568,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-morado-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-morado-frontal-800.webp"
+   },
+   "w": 1146
+  },
+  "/assets/images/products/ipad-air-11-m4-morado-trasera.webp": {
+   "h": 1559,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-morado-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-morado-trasera-800.webp"
+   },
+   "w": 1143
+  },
+  "/assets/images/products/ipad-air-11-m4-morado.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-air-11-m4-morado-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-air-11-m4-morado-480.webp",
+    "800": "/assets/images/sizes/products/ipad-air-11-m4-morado-800.webp"
+   },
+   "w": 1417
+  },
+  "/assets/images/products/ipad-pro-11-m5-negro-espacial-frontal.webp": {
+   "h": 1579,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-frontal-480.webp",
+    "800": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-frontal-800.webp"
+   },
+   "w": 1143
+  },
+  "/assets/images/products/ipad-pro-11-m5-negro-espacial-trasera.webp": {
+   "h": 1576,
+   "variants": {
+    "480": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-trasera-480.webp",
+    "800": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-trasera-800.webp"
+   },
+   "w": 1141
+  },
+  "/assets/images/products/ipad-pro-11-m5-negro-espacial.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-1200.webp",
+    "480": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-480.webp",
+    "800": "/assets/images/sizes/products/ipad-pro-11-m5-negro-espacial-800.webp"
+   },
+   "w": 1406
+  },
+  "/assets/images/products/iphone-16-rosa-camara.webp": {
+   "h": 1122,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-rosa-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-rosa-camara-800.webp"
+   },
+   "w": 1308
+  },
+  "/assets/images/products/iphone-16-rosa-frontal.webp": {
+   "h": 1062,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-rosa-frontal-480.webp"
+   },
+   "w": 555
+  },
+  "/assets/images/products/iphone-16-rosa.webp": {
+   "h": 1100,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-rosa-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-rosa-800.webp"
+   },
+   "w": 910
+  },
+  "/assets/images/products/iphone-16-ultramar-camara.webp": {
+   "h": 1156,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-16-ultramar-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-16-ultramar-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-ultramar-camara-800.webp"
+   },
+   "w": 1344
+  },
+  "/assets/images/products/iphone-16-ultramar-frontal.webp": {
+   "h": 1120,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-ultramar-frontal-480.webp"
+   },
+   "w": 584
+  },
+  "/assets/images/products/iphone-16-ultramar-trasera.webp": {
+   "h": 1155,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-ultramar-trasera-480.webp"
+   },
+   "w": 601
+  },
+  "/assets/images/products/iphone-16-ultramar.webp": {
+   "h": 1152,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-ultramar-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-ultramar-800.webp"
+   },
+   "w": 954
+  },
+  "/assets/images/products/iphone-16-verde-azulado-camara.webp": {
+   "h": 1053,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-verde-azulado-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-verde-azulado-camara-800.webp"
+   },
+   "w": 1222
+  },
+  "/assets/images/products/iphone-16-verde-azulado-frontal.webp": {
+   "h": 1081,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-verde-azulado-frontal-480.webp"
+   },
+   "w": 564
+  },
+  "/assets/images/products/iphone-16-verde-azulado-trasera.webp": {
+   "h": 1065,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-verde-azulado-trasera-480.webp"
+   },
+   "w": 541
+  },
+  "/assets/images/products/iphone-16-verde-azulado.webp": {
+   "h": 1255,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-verde-azulado-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-verde-azulado-800.webp"
+   },
+   "w": 1036
+  },
+  "/assets/images/products/iphone-17-azul-neblina-camara.webp": {
+   "h": 1345,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-azul-neblina-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-azul-neblina-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-azul-neblina-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-azul-neblina-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-azul-neblina-frontal-480.webp"
+   },
+   "w": 807
+  },
+  "/assets/images/products/iphone-17-azul-neblina-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-azul-neblina-trasera-480.webp"
+   },
+   "w": 830
+  },
+  "/assets/images/products/iphone-17-azul-neblina.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-azul-neblina-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-azul-neblina-800.webp"
+   },
+   "w": 937
+  },
+  "/assets/images/products/iphone-17-blanco-camara.webp": {
+   "h": 1390,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-blanco-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-blanco-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-blanco-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-blanco-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-blanco-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/iphone-17-blanco-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-blanco-trasera-480.webp"
+   },
+   "w": 838
+  },
+  "/assets/images/products/iphone-17-blanco.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-blanco-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-blanco-800.webp"
+   },
+   "w": 947
+  },
+  "/assets/images/products/iphone-17-lavanda-camara.webp": {
+   "h": 1337,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-lavanda-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-lavanda-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-lavanda-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-lavanda-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-lavanda-frontal-480.webp"
+   },
+   "w": 810
+  },
+  "/assets/images/products/iphone-17-lavanda-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-lavanda-trasera-480.webp"
+   },
+   "w": 807
+  },
+  "/assets/images/products/iphone-17-lavanda.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-lavanda-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-lavanda-800.webp"
+   },
+   "w": 1294
+  },
+  "/assets/images/products/iphone-17-negro-camara.webp": {
+   "h": 1321,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-negro-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-negro-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-negro-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-negro-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-negro-frontal-480.webp"
+   },
+   "w": 806
+  },
+  "/assets/images/products/iphone-17-negro-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-negro-trasera-480.webp"
+   },
+   "w": 807
+  },
+  "/assets/images/products/iphone-17-negro.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-negro-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-negro-800.webp"
+   },
+   "w": 943
+  },
+  "/assets/images/products/iphone-17-pro-max-azul-profundo-camara.webp": {
+   "h": 1230,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-pro-max-azul-profundo-frontal.webp": {
+   "h": 1595,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/iphone-17-pro-max-azul-profundo-trasera.webp": {
+   "h": 1596,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-trasera-480.webp"
+   },
+   "w": 845
+  },
+  "/assets/images/products/iphone-17-pro-max-azul-profundo.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-azul-profundo-800.webp"
+   },
+   "w": 1256
+  },
+  "/assets/images/products/iphone-17-pro-max-naranja-cosmico-camara.webp": {
+   "h": 1230,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-pro-max-naranja-cosmico-frontal.webp": {
+   "h": 1083,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-frontal-480.webp"
+   },
+   "w": 556
+  },
+  "/assets/images/products/iphone-17-pro-max-naranja-cosmico-trasera.webp": {
+   "h": 1593,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-trasera-480.webp"
+   },
+   "w": 846
+  },
+  "/assets/images/products/iphone-17-pro-max-naranja-cosmico.webp": {
+   "h": 1125,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-naranja-cosmico-800.webp"
+   },
+   "w": 890
+  },
+  "/assets/images/products/iphone-17-pro-max-plata-camara.webp": {
+   "h": 1115,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-pro-max-plata-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-plata-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-plata-camara-800.webp"
+   },
+   "w": 1367
+  },
+  "/assets/images/products/iphone-17-pro-max-plata-frontal.webp": {
+   "h": 1144,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-plata-frontal-480.webp"
+   },
+   "w": 589
+  },
+  "/assets/images/products/iphone-17-pro-max-plata-trasera.webp": {
+   "h": 1177,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-plata-trasera-480.webp"
+   },
+   "w": 603
+  },
+  "/assets/images/products/iphone-17-pro-max-plata.webp": {
+   "h": 1125,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-pro-max-plata-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-pro-max-plata-800.webp"
+   },
+   "w": 890
+  },
+  "/assets/images/products/iphone-17-salvia-camara.webp": {
+   "h": 1234,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-17-salvia-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-17-salvia-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-salvia-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-17-salvia-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-salvia-frontal-480.webp"
+   },
+   "w": 794
+  },
+  "/assets/images/products/iphone-17-salvia-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-salvia-trasera-480.webp"
+   },
+   "w": 825
+  },
+  "/assets/images/products/iphone-17-salvia.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-17-salvia-480.webp",
+    "800": "/assets/images/sizes/products/iphone-17-salvia-800.webp"
+   },
+   "w": 940
+  },
+  "/assets/images/products/iphone-18-pro-borgona-camara.webp": {
+   "h": 1067,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-borgona-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-borgona-camara-800.webp"
+   },
+   "w": 1226
+  },
+  "/assets/images/products/iphone-18-pro-borgona-frontal.webp": {
+   "h": 1598,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-borgona-frontal-480.webp"
+   },
+   "w": 686
+  },
+  "/assets/images/products/iphone-18-pro-borgona-trasera.webp": {
+   "h": 1495,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-borgona-trasera-480.webp"
+   },
+   "w": 791
+  },
+  "/assets/images/products/iphone-18-pro-borgona.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-borgona-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-borgona-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-borgona-800.webp"
+   },
+   "w": 1337
+  },
+  "/assets/images/products/iphone-18-pro-glaciar-camara.webp": {
+   "h": 1501,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-glaciar-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-glaciar-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-glaciar-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-18-pro-glaciar-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-glaciar-frontal-480.webp"
+   },
+   "w": 657
+  },
+  "/assets/images/products/iphone-18-pro-glaciar-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-glaciar-trasera-480.webp"
+   },
+   "w": 826
+  },
+  "/assets/images/products/iphone-18-pro-glaciar.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-glaciar-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-glaciar-800.webp"
+   },
+   "w": 1333
+  },
+  "/assets/images/products/iphone-18-pro-max-borgona-camara.webp": {
+   "h": 1154,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-max-borgona-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-borgona-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-borgona-camara-800.webp"
+   },
+   "w": 1431
+  },
+  "/assets/images/products/iphone-18-pro-max-borgona-trasera.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-borgona-trasera-480.webp"
+   },
+   "w": 805
+  },
+  "/assets/images/products/iphone-18-pro-max-borgona.webp": {
+   "h": 1012,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-borgona-480.webp"
+   },
+   "w": 840
+  },
+  "/assets/images/products/iphone-18-pro-max-glaciar-camara.webp": {
+   "h": 1139,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-camara-800.webp"
+   },
+   "w": 1390
+  },
+  "/assets/images/products/iphone-18-pro-max-glaciar-trasera.webp": {
+   "h": 1020,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-trasera-480.webp"
+   },
+   "w": 553
+  },
+  "/assets/images/products/iphone-18-pro-max-glaciar.webp": {
+   "h": 1126,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-glaciar-800.webp"
+   },
+   "w": 932
+  },
+  "/assets/images/products/iphone-18-pro-max-negro-camara.webp": {
+   "h": 1063,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-negro-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-negro-camara-800.webp"
+   },
+   "w": 1320
+  },
+  "/assets/images/products/iphone-18-pro-max-negro-trasera.webp": {
+   "h": 1019,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-negro-trasera-480.webp"
+   },
+   "w": 534
+  },
+  "/assets/images/products/iphone-18-pro-max-negro.webp": {
+   "h": 1128,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-negro-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-negro-800.webp"
+   },
+   "w": 937
+  },
+  "/assets/images/products/iphone-18-pro-max-plata-camara.webp": {
+   "h": 1064,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-plata-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-plata-camara-800.webp"
+   },
+   "w": 1319
+  },
+  "/assets/images/products/iphone-18-pro-max-plata-trasera.webp": {
+   "h": 1020,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-plata-trasera-480.webp"
+   },
+   "w": 553
+  },
+  "/assets/images/products/iphone-18-pro-max-plata.webp": {
+   "h": 1128,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-max-plata-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-max-plata-800.webp"
+   },
+   "w": 937
+  },
+  "/assets/images/products/iphone-18-pro-negro-camara.webp": {
+   "h": 1451,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-negro-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-negro-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-negro-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-18-pro-negro-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-negro-frontal-480.webp"
+   },
+   "w": 665
+  },
+  "/assets/images/products/iphone-18-pro-negro-trasera.webp": {
+   "h": 1485,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-negro-trasera-480.webp"
+   },
+   "w": 747
+  },
+  "/assets/images/products/iphone-18-pro-negro.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-negro-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-negro-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-negro-800.webp"
+   },
+   "w": 1335
+  },
+  "/assets/images/products/iphone-18-pro-plata-camara.webp": {
+   "h": 1298,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-plata-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-plata-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-plata-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-18-pro-plata-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-plata-frontal-480.webp"
+   },
+   "w": 645
+  },
+  "/assets/images/products/iphone-18-pro-plata-trasera.webp": {
+   "h": 1559,
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-18-pro-plata-trasera-480.webp"
+   },
+   "w": 783
+  },
+  "/assets/images/products/iphone-18-pro-plata.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-18-pro-plata-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-18-pro-plata-480.webp",
+    "800": "/assets/images/sizes/products/iphone-18-pro-plata-800.webp"
+   },
+   "w": 1337
+  },
+  "/assets/images/products/iphone-duo-blanco-estrella-camara.webp": {
+   "h": 1503,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-blanco-estrella-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-blanco-estrella-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-blanco-estrella-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-duo-blanco-estrella-frontal.webp": {
+   "h": 1064,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-blanco-estrella-frontal-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-blanco-estrella-frontal-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-blanco-estrella-frontal-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-duo-blanco-estrella.webp": {
+   "h": 1061,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-blanco-estrella-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-blanco-estrella-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-blanco-estrella-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-duo-cielo-nocturno-camara.webp": {
+   "h": 1285,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-duo-cielo-nocturno-frontal.webp": {
+   "h": 1193,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-frontal-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-frontal-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-frontal-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/iphone-duo-cielo-nocturno.webp": {
+   "h": 1059,
+   "variants": {
+    "1200": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-480.webp",
+    "800": "/assets/images/sizes/products/iphone-duo-cielo-nocturno-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/mac-mini-m4-plata-detalle.webp": {
+   "h": 1545,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-plata-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-plata-detalle-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-plata-detalle-800.webp"
+   },
+   "w": 1560
+  },
+  "/assets/images/products/mac-mini-m4-plata-trasera.webp": {
+   "h": 635,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-plata-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-plata-trasera-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-plata-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/mac-mini-m4-plata.webp": {
+   "h": 664,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-plata-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-plata-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-plata-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/mac-mini-m4-pro-plata-detalle.webp": {
+   "h": 1545,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-pro-plata-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-pro-plata-detalle-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-pro-plata-detalle-800.webp"
+   },
+   "w": 1560
+  },
+  "/assets/images/products/mac-mini-m4-pro-plata-trasera.webp": {
+   "h": 635,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-pro-plata-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-pro-plata-trasera-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-pro-plata-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/mac-mini-m4-pro-plata.webp": {
+   "h": 664,
+   "variants": {
+    "1200": "/assets/images/sizes/products/mac-mini-m4-pro-plata-1200.webp",
+    "480": "/assets/images/sizes/products/mac-mini-m4-pro-plata-480.webp",
+    "800": "/assets/images/sizes/products/mac-mini-m4-pro-plata-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-azul-cielo-detalle.webp": {
+   "h": 988,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-azul-cielo-lateral.webp": {
+   "h": 1045,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-lateral-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-lateral-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-azul-cielo-trasera.webp": {
+   "h": 1110,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-azul-cielo.webp": {
+   "h": 991,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-azul-cielo-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-blanco-estrella-detalle.webp": {
+   "h": 991,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-blanco-estrella-lateral.webp": {
+   "h": 1043,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-lateral-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-lateral-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-blanco-estrella-trasera.webp": {
+   "h": 1112,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-blanco-estrella.webp": {
+   "h": 966,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-blanco-estrella-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-medianoche-detalle.webp": {
+   "h": 993,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-medianoche-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-medianoche-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-medianoche-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-medianoche-lateral.webp": {
+   "h": 1045,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-medianoche-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-medianoche-lateral-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-medianoche-lateral-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-medianoche-trasera.webp": {
+   "h": 1111,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-medianoche-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-medianoche-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-medianoche-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-medianoche.webp": {
+   "h": 966,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-medianoche-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-medianoche-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-medianoche-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-plata-detalle.webp": {
+   "h": 999,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-plata-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-plata-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-plata-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-plata-lateral.webp": {
+   "h": 1050,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-plata-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-plata-lateral-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-plata-lateral-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-plata-trasera.webp": {
+   "h": 1114,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-plata-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-plata-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-plata-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-air-m5-plata.webp": {
+   "h": 964,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-air-m5-plata-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-air-m5-plata-480.webp",
+    "800": "/assets/images/sizes/products/macbook-air-m5-plata-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-amarillo-citrico-detalle.webp": {
+   "h": 996,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-amarillo-citrico-trasera.webp": {
+   "h": 1117,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-amarillo-citrico.webp": {
+   "h": 960,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-amarillo-citrico-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-indigo-detalle.webp": {
+   "h": 994,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-indigo-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-indigo-detalle-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-indigo-detalle-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-indigo-trasera.webp": {
+   "h": 1102,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-indigo-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-indigo-trasera-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-indigo-trasera-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/macbook-neo-indigo.webp": {
+   "h": 984,
+   "variants": {
+    "1200": "/assets/images/sizes/products/macbook-neo-indigo-1200.webp",
+    "480": "/assets/images/sizes/products/macbook-neo-indigo-480.webp",
+    "800": "/assets/images/sizes/products/macbook-neo-indigo-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-camara.webp": {
+   "h": 1337,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-frontal-480.webp"
+   },
+   "w": 803
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-s-pen.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-s-pen-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-s-pen-800.webp"
+   },
+   "w": 943
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-blanco-plata-titanio.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-blanco-plata-titanio-800.webp"
+   },
+   "w": 1054
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-camara.webp": {
+   "h": 1473,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-frontal-480.webp"
+   },
+   "w": 803
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-s-pen.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-s-pen-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-s-pen-800.webp"
+   },
+   "w": 940
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-azulado-titanio.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-azulado-titanio-800.webp"
+   },
+   "w": 1030
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio-camara.webp": {
+   "h": 1356,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-frontal-480.webp"
+   },
+   "w": 810
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio-s-pen.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-s-pen-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-s-pen-800.webp"
+   },
+   "w": 1002
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-gris-titanio.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-gris-titanio-800.webp"
+   },
+   "w": 1035
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio-camara.webp": {
+   "h": 1331,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio-s-pen.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-s-pen-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-s-pen-800.webp"
+   },
+   "w": 926
+  },
+  "/assets/images/products/samsung-galaxy-s25-ultra-negro-titanio.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s25-ultra-negro-titanio-800.webp"
+   },
+   "w": 1019
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo-camara.webp": {
+   "h": 1460,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-azul-cielo.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-azul-cielo-800.webp"
+   },
+   "w": 1047
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-negro-camara.webp": {
+   "h": 1437,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-negro-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-negro.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-negro-800.webp"
+   },
+   "w": 1054
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto-camara.webp": {
+   "h": 1463,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-camara-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-camara-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-camara-800.webp"
+   },
+   "w": 1600
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto-frontal.webp": {
+   "h": 1595,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-frontal-480.webp"
+   },
+   "w": 804
+  },
+  "/assets/images/products/samsung-galaxy-s26-ultra-violeta-cobalto.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-s26-ultra-violeta-cobalto-800.webp"
+   },
+   "w": 1045
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-crema-frontal.webp": {
+   "h": 1559,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-frontal-480.webp"
+   },
+   "w": 744
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-crema-lateral.webp": {
+   "h": 1572,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-lateral-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-lateral-800.webp"
+   },
+   "w": 1373
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-crema-trasera.webp": {
+   "h": 1545,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-trasera-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-trasera-800.webp"
+   },
+   "w": 1377
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-crema.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-crema-800.webp"
+   },
+   "w": 1295
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-grafito-frontal.webp": {
+   "h": 1590,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-frontal-480.webp"
+   },
+   "w": 763
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-grafito-lateral.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-lateral-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-lateral-800.webp"
+   },
+   "w": 1396
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-grafito-trasera.webp": {
+   "h": 1590,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-trasera-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-trasera-800.webp"
+   },
+   "w": 1411
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-grafito.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-grafito-800.webp"
+   },
+   "w": 1295
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-menta-lateral.webp": {
+   "h": 1501,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-lateral-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-lateral-800.webp"
+   },
+   "w": 1319
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-menta-trasera.webp": {
+   "h": 1548,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-trasera-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-trasera-800.webp"
+   },
+   "w": 1365
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-menta.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-menta-800.webp"
+   },
+   "w": 1287
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-rosa-frontal.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-frontal-480.webp"
+   },
+   "w": 751
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-rosa-lateral.webp": {
+   "h": 1600,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-lateral-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-lateral-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-lateral-800.webp"
+   },
+   "w": 1373
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-rosa-trasera.webp": {
+   "h": 1528,
+   "variants": {
+    "1200": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-trasera-1200.webp",
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-trasera-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-trasera-800.webp"
+   },
+   "w": 1347
+  },
+  "/assets/images/products/samsung-galaxy-z-flip8-rosa.webp": {
+   "h": 1600,
+   "variants": {
+    "480": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-480.webp",
+    "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-800.webp"
+   },
+   "w": 1295
+  }
+ },
+ "version": 1
+}

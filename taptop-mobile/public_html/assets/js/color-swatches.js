@@ -122,7 +122,14 @@
         }
         return;
       }
+      // Versión liviana de la foto (srcset) cuando existe: la misma que eligió el servidor.
+      var srcset = (data.srcsets && data.srcsets[src]) || '';
+      var sizes = (image && image.getAttribute('sizes')) || '(max-width: 960px) 92vw, 640px';
       var next = new Image();
+      if (srcset) {
+        next.sizes = sizes;
+        next.srcset = srcset;
+      }
       next.src = src;
       var ready = typeof next.decode === 'function' ? next.decode() : Promise.resolve();
       ready.then(function () {
@@ -139,6 +146,12 @@
         // Cambio de foto (color, configuración o miniatura): entra con un fundido corto y un leve
         // desenfoque, en vez de saltar. La primera foto de la página no se anima.
         var swap = !image.hidden && image.getAttribute('src') !== src && !reduceMotion.matches && typeof image.animate === 'function';
+        if (srcset) {
+          image.setAttribute('sizes', sizes);
+          image.srcset = srcset;
+        } else {
+          image.removeAttribute('srcset');
+        }
         image.src = src;
         image.alt = alt;
         image.hidden = false;
@@ -315,6 +328,10 @@
         button.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         button.setAttribute('aria-label', 'Ver foto: ' + item.alt);
         var image = doc.createElement('img');
+        if (data.srcsets && data.srcsets[item.src]) {
+          image.sizes = '76px';
+          image.srcset = data.srcsets[item.src];
+        }
         image.src = item.src;
         image.alt = '';
         image.width = 76;

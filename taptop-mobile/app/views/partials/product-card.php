@@ -7,7 +7,7 @@
 ?>
 <article class="card<?= $card['all_sold_out'] ? ' is-sold-out' : '' ?>">
   <a class="card__media plinth" href="<?= e($card['url']) ?>" tabindex="-1" aria-hidden="true"<?= track_attrs('select_item', $card['track']) ?>>
-    <?php partial('product-media', ['card' => $card, 'sizes' => '(max-width: 600px) 92vw, 320px']); ?>
+    <?php partial('product-media', ['card' => $card, 'sizes' => '(max-width: 600px) 92vw, 344px']); ?>
     <?php if ($card['all_sold_out']): ?><span class="badge badge--overlay">Agotado</span><?php endif; ?>
   </a>
   <div class="card__body">

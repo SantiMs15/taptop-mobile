@@ -14,7 +14,7 @@ $media = $card['media'];
       'class' => $media['image'] !== null ? 'is-covered' : '',
   ]) ?>
   <?php if ($media['image'] !== null): ?>
-  <img class="media__img" src="<?= e($media['image']) ?>" width="1200" height="1500" sizes="<?= e($sizes) ?>"
+  <img class="media__img" src="<?= e($media['image']) ?>"<?= image_srcset_attrs($media['image'], $sizes) ?> width="1200" height="1500"
        alt="<?= e($media['alt']) ?>"<?= !empty($eager) ? ' fetchpriority="high"' : ' loading="lazy"' ?> decoding="async" data-media-img>
   <?php endif; ?>
 <?php else: ?>

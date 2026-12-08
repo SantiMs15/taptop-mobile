@@ -30,7 +30,7 @@ $trackId = ui_id('features');
             'class' => $slide['image'] !== null ? 'is-covered' : '',
         ]) ?>
         <?php if ($slide['image'] !== null): ?>
-        <img class="media__img" src="<?= e($slide['image']) ?>" width="1600" height="1200" alt="<?= e($slide['alt']) ?>" loading="lazy" decoding="async" data-media-img>
+        <img class="media__img" src="<?= e($slide['image']) ?>"<?= image_srcset_attrs($slide['image'], '(max-width: 700px) 82vw, 520px') ?> width="1600" height="1200" alt="<?= e($slide['alt']) ?>" loading="lazy" decoding="async" data-media-img>
         <?php endif; ?>
       </div>
       <figcaption class="feature__title"><?php foreach (title_words($slide['title']) as $w => $word): ?><span class="w" style="--i: <?= $w ?>"><?= e($word) ?></span> <?php endforeach; ?></figcaption>

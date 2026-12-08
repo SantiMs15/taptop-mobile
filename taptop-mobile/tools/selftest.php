@@ -773,6 +773,33 @@ expect(legacy_category_redirect(['categoria' => 'relojes', 'marca' => 'apple', '
 expect(legacy_category_redirect(['categoria' => 'iphone', 'marca' => 'zzz', 'utm_campaign' => 'a b', 'fbclid' => 'q']) === '/iphone?utm_campaign=a%20b&fbclid=q', 'categorías: marca inválida se descarta y utm se conserva');
 expect(!str_contains((string) legacy_category_redirect(['categoria' => 'mac', 'utm_source' => 'x', 'z' => ['a']]), 'categoria') && legacy_category_redirect(['categoria' => 'mac', 'z' => ['a']]) === '/mac', 'categorías: categoria no va en el destino y los arrays se ignoran');
 expect(legacy_category_redirect(['categoria' => ['x']]) === null, 'categorías: sin 301 si ?categoria= es un array');
+// --- Imágenes livianas (srcset) ---
+expect(image_srcset('/assets/images/products/no-existe.webp') === '' && image_srcset(null) === '', 'imágenes: sin versiones, srcset vacío');
+$imgSet = image_srcset('/assets/images/products/iphone-17-negro.webp');
+expect(str_contains($imgSet, '/assets/images/sizes/products/iphone-17-negro-480.webp 480w') && str_ends_with($imgSet, '/assets/images/products/iphone-17-negro.webp 943w'), 'imágenes: srcset con 480w y el original con su ancho', $imgSet);
+$imgManifest = json_decode((string) file_get_contents(APP_PATH . '/data/image-sizes.json'), true)['images'] ?? [];
+$imgStale = [];
+foreach (['products', 'hero'] as $imgFolder) {
+    foreach (glob(PUBLIC_PATH . '/assets/images/' . $imgFolder . '/*.webp') ?: [] as $imgFile) {
+        $imgKey = '/assets/images/' . $imgFolder . '/' . basename($imgFile);
+        [$imgW] = getimagesize($imgFile) ?: [0];
+        $imgEntry = $imgManifest[$imgKey] ?? null;
+        if ($imgEntry === null) {
+            if ($imgW > 534) {
+                $imgStale[] = basename($imgFile) . ' sin versiones';
+            }
+            continue;
+        }
+        foreach ($imgEntry['variants'] as $imgVariant) {
+            if (!is_file(PUBLIC_PATH . $imgVariant) || filemtime(PUBLIC_PATH . $imgVariant) < filemtime($imgFile)) {
+                $imgStale[] = basename($imgVariant) . ' falta o es más vieja que el original';
+            }
+        }
+    }
+}
+expect($imgStale === [], 'imágenes: versiones livianas al día (correr python tools/build-image-variants.py)', implode(' | ', array_slice($imgStale, 0, 5)));
+expect(str_contains($catOut['home'], 'srcset="/assets/images/sizes/hero/iphone-480.webp 480w') && str_contains($catOut['home'], 'data-src="/assets/images/hero/samsung.webp"') && !str_contains($catOut['home'], ' src="/assets/images/hero/samsung.webp"'), 'imágenes: el hero carga solo el primer slide, con srcset');
+expect(str_contains($catOut['iphone'], 'srcset="/assets/images/sizes/products/') && str_contains($catOut['ficha'], '"srcsets":{'), 'imágenes: tarjetas con srcset y la ficha manda los srcset a color-swatches.js');
 
 // --- Categorías: guía y preguntas frecuentes ---
 require_once APP_PATH . '/content/categories.php';

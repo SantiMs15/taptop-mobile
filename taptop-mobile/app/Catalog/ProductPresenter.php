@@ -52,7 +52,27 @@ final class ProductPresenter
         $view['specs'] = $product['specs'];
         $view['specs_status'] = $product['specs_status'];
         $view['question_wa'] = whatsapp_link(wa_message_question($product));
+        $view['client']['srcsets'] = self::srcsets($view['client']);
         return $view;
+    }
+
+    /**
+     * srcset de cada foto que color-swatches.js puede mostrar (principal por color, slides,
+     * miniaturas), para que al cambiar de color también use la versión liviana.
+     * @return array<string, string> src => srcset
+     */
+    private static function srcsets(array $client): array
+    {
+        $map = [];
+        array_walk_recursive($client, static function (mixed $value) use (&$map): void {
+            if (is_string($value) && str_starts_with($value, '/assets/images/') && !isset($map[$value])) {
+                $srcset = image_srcset($value);
+                if ($srcset !== '') {
+                    $map[$value] = $srcset;
+                }
+            }
+        });
+        return $map;
     }
 
     public function showPlaceholders(): bool

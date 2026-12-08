@@ -113,11 +113,25 @@
   }
 
   // --- Carga segura de la imagen del slide --------------------------------------------
+  // Los slides que no son el primero llegan sin src (data-src / data-srcset) para no competir
+  // con la imagen principal al cargar; aquí se les pone la foto cuando hace falta.
+  function hydrate(slide) {
+    toArray(slide.querySelectorAll('[data-srcset]')).forEach(function (node) {
+      node.setAttribute('srcset', node.getAttribute('data-srcset'));
+      node.removeAttribute('data-srcset');
+    });
+    toArray(slide.querySelectorAll('img[data-src]')).forEach(function (node) {
+      node.setAttribute('src', node.getAttribute('data-src'));
+      node.removeAttribute('data-src');
+    });
+  }
+
   function ensureReady(slide) {
     var image = slide.querySelector('img[data-slide-img]');
     if (!image) {
       return Promise.resolve(true);
     }
+    hydrate(slide);
     if (image.loading === 'lazy') {
       image.loading = 'eager';
     }
@@ -147,7 +161,9 @@
   }
 
   function warm(index) {
-    ensureReady(slides[index]);
+    if (slides[index]) {
+      ensureReady(slides[index]);
+    }
   }
 
   // --- Transición -----------------------------------------------------------------------
@@ -321,5 +337,10 @@
   stage.classList.add('is-ready');
   syncPlayState();
   startProgress();
-  warm(1);
+  // El siguiente slide se pide cuando la página terminó de cargar (no antes: competiría con el LCP).
+  if (doc.readyState === 'complete') {
+    warm(1);
+  } else {
+    window.addEventListener('load', function () { warm(1); }, { once: true });
+  }
 })();

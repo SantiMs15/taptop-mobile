@@ -39,12 +39,20 @@ $count = count($slides);
         <?php if ($slide['type'] === 'model'): ?>
           <?php partial('logo-animation', ['mode' => 'hero']); ?>
         <?php elseif ($image !== null): ?>
+          <?php
+              // Solo el primer slide descarga su foto al cargar la página; los demás la piden
+              // después del load (carousel.js), así no compiten con la imagen principal (LCP).
+              $attr = $i === 0 ? '' : 'data-';
+              $heroSizes = $cutout ? '(max-width: 1023px) 92vw, 48vw' : '100vw';
+              $mainSrcset = image_srcset($image['src']);
+              $mobileSrcset = isset($image['mobile']) ? (image_srcset($image['mobile']['src']) ?: $image['mobile']['src']) : '';
+          ?>
           <picture class="slide__picture">
             <?php if (isset($image['mobile'])): ?>
-            <source media="(max-aspect-ratio: 3/4)" srcset="<?= e($image['mobile']['src']) ?>"
+            <source media="(max-aspect-ratio: 3/4)" <?= $attr ?>srcset="<?= e($mobileSrcset) ?>" sizes="<?= e($heroSizes) ?>"
                     width="<?= (int) ($image['mobile']['width'] ?? 1080) ?>" height="<?= (int) ($image['mobile']['height'] ?? 1920) ?>">
             <?php endif; ?>
-            <img class="slide__img<?= $cutout ? ' slide__img--cutout' : '' ?>" src="<?= e($image['src']) ?>"
+            <img class="slide__img<?= $cutout ? ' slide__img--cutout' : '' ?>" <?= $attr ?>src="<?= e($image['src']) ?>"<?php if ($mainSrcset !== ''): ?> <?= $attr ?>srcset="<?= e($mainSrcset) ?>" sizes="<?= e($heroSizes) ?>"<?php endif; ?>
                  width="<?= (int) ($image['width'] ?? 2400) ?>" height="<?= (int) ($image['height'] ?? 1350) ?>"
                  alt="<?= e($slide['alt'] ?? $slide['title']) ?>"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?> decoding="async" data-slide-img>
           </picture>

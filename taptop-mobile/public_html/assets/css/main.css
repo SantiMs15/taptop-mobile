@@ -778,6 +778,11 @@ mark.todo {
   .brand__spin { --spin-h: 40px; }
 }
 
+/* Primera visita: la tira se descarga después del load (head.php pone la clase y la quita en el load). */
+.defer-spin .brand__spin {
+  background-image: none !important;
+}
+
 @keyframes tt-logo-spin {
   to { background-position: calc(var(--spin-w) * -72) 0; }
 }

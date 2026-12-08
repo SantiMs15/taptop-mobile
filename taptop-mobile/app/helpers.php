@@ -417,6 +417,45 @@ function asset(string $path): string
     return '/assets/' . $path . '?v=' . $version;
 }
 
+/**
+ * srcset de una foto con sus versiones livianas (tools/build-image-variants.py escribe
+ * app/data/image-sizes.json). Cadena vacía si la foto no tiene versiones: el <img> queda solo con src.
+ */
+function image_srcset(?string $src): string
+{
+    static $images = null;
+    if ($images === null) {
+        $file = APP_PATH . '/data/image-sizes.json';
+        $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+        $images = is_array($data['images'] ?? null) ? $data['images'] : [];
+    }
+    $path = $src === null ? '' : strtok($src, '?');
+    $entry = $images[$path] ?? null;
+    if (!is_array($entry) || !is_array($entry['variants'] ?? null) || (int) ($entry['w'] ?? 0) <= 0) {
+        return '';
+    }
+    $variants = $entry['variants'];
+    ksort($variants, SORT_NUMERIC);
+    $parts = [];
+    foreach ($variants as $width => $variant) {
+        if (is_string($variant) && is_file(PUBLIC_PATH . $variant)) {
+            $parts[] = $variant . ' ' . (int) $width . 'w';
+        }
+    }
+    if ($parts === []) {
+        return '';
+    }
+    $parts[] = $src . ' ' . (int) $entry['w'] . 'w';
+    return implode(', ', $parts);
+}
+
+/** Atributos srcset y sizes listos para un <img> (vacío si la foto no tiene versiones). */
+function image_srcset_attrs(?string $src, string $sizes): string
+{
+    $srcset = image_srcset($src);
+    return $srcset === '' ? '' : ' srcset="' . e($srcset) . '" sizes="' . e($sizes) . '"';
+}
+
 /** URL relativa a la raíz con query opcional (los valores vacíos se omiten). */
 function url(string $path = '/', array $query = []): string
 {
