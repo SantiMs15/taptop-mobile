@@ -150,7 +150,7 @@ return [
     ],
 
     // --- Analítica (vacíos = no se carga nada, ni se muestra el banner de cookies) ---
-    'ga4_measurement_id' => '',
+    'ga4_measurement_id' => 'G-3K5FYDF6TC',
     'meta_pixel_id' => '',
     'consent_cookie' => 'tt_consent',
     'consent_days' => 180,

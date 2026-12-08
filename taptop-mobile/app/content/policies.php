@@ -13,6 +13,10 @@ declare(strict_types=1);
 function policy_pages(): array
 {
     $business = (string) config('business_name');
+    // Analítica: se nombran solo las herramientas activas en config.php.
+    $tools = analytics_tools_label(true) ?: 'Google Analytics';
+    $toolCompanies = analytics_tools_label() ?: 'Google';
+    $toolsPlural = count(analytics_tools()) > 1;
     $legalName = config_text('business_legal_name');
     $nit = config_text('business_nit');
     $email = config_text('business_email');
@@ -58,7 +62,7 @@ function policy_pages(): array
                         'Responder tus preguntas y confirmar la disponibilidad de los productos.',
                         'Gestionar tu compra: pago, envío y seguimiento del pedido.',
                         'Atender garantías, cambios y reclamos.',
-                        'Si lo aceptas, medir el uso del sitio para mejorarlo (Google Analytics y Meta Pixel).',
+                        'Si lo aceptas, medir el uso del sitio para mejorarlo (' . $tools . ').',
                     ]],
                 ]],
                 ['id' => 'autorizacion', 'heading' => 'Tu autorización', 'blocks' => [
@@ -66,7 +70,7 @@ function policy_pages(): array
                     ['p' => 'Si compras en línea, nos das tu autorización al marcar la casilla del formulario de envío.'],
                 ]],
                 ['id' => 'terceros', 'heading' => 'Con quién los compartimos', 'blocks' => [
-                    ['p' => 'Solo con quienes nos ayudan a completar tu compra: la empresa transportadora y la pasarela de pago, cuando apliquen. WhatsApp (de Meta) es nuestro canal de atención. Si aceptas las cookies de analítica, Google y Meta reciben datos de navegación. No vendemos tus datos.'],
+                    ['p' => 'Solo con quienes nos ayudan a completar tu compra: la empresa transportadora y la pasarela de pago, cuando apliquen. WhatsApp (de Meta) es nuestro canal de atención. Si aceptas las cookies de analítica, ' . $toolCompanies . ($toolsPlural ? ' reciben' : ' recibe') . ' datos de navegación. No vendemos tus datos.'],
                 ]],
                 ['id' => 'derechos', 'heading' => 'Tus derechos', 'blocks' => [
                     ['ul' => [
@@ -82,7 +86,7 @@ function policy_pages(): array
                     ['p' => "Escríbenos por WhatsApp al {$whatsapp} o al correo {$email} con tu nombre, un número de contacto y tu solicitud. Respondemos dentro de los plazos que fija la Ley 1581 de 2012."],
                 ]],
                 ['id' => 'cookies', 'heading' => 'Cookies', 'blocks' => [
-                    ['p' => 'Usamos una cookie propia para recordar tu decisión sobre las cookies de analítica. Google Analytics y Meta Pixel solo se activan si las aceptas, y puedes cambiar tu decisión cuando quieras desde el enlace «Cookies» al pie de la página.'],
+                    ['p' => 'Usamos una cookie propia para recordar tu decisión sobre las cookies de analítica. ' . $tools . ($toolsPlural ? ' solo se activan' : ' solo se activa') . ' si las aceptas, y puedes cambiar tu decisión cuando quieras desde el enlace «Cookies» al pie de la página.'],
                     ['p' => 'La presentación inicial del sitio usa el almacenamiento de sesión del navegador para no repetirse. No es una cookie y se borra al cerrar el navegador.'],
                 ]],
                 ['id' => 'conservacion', 'heading' => 'Conservación', 'blocks' => [

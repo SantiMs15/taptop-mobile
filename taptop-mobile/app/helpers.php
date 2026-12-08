@@ -459,6 +459,30 @@ function image_srcset_attrs(?string $src, string $sizes): string
     return $srcset === '' ? '' : ' srcset="' . e($srcset) . '" sizes="' . e($sizes) . '"';
 }
 
+/**
+ * Herramientas de analítica activas según config.php, para nombrarlas en el aviso de cookies y
+ * en la política de privacidad: solo las que de verdad se cargan.
+ * @return list<array{0: string, 1: string}> [empresa, herramienta]
+ */
+function analytics_tools(): array
+{
+    $tools = [];
+    if ((string) config('ga4_measurement_id', '') !== '') {
+        $tools[] = ['Google', 'Google Analytics'];
+    }
+    if ((string) config('meta_pixel_id', '') !== '') {
+        $tools[] = ['Meta', 'Meta Pixel'];
+    }
+    return $tools;
+}
+
+/** "Google", "Google y Meta" (empresas) o "Google Analytics y Meta Pixel" (herramientas). */
+function analytics_tools_label(bool $products = false): string
+{
+    $names = array_column(analytics_tools(), $products ? 1 : 0);
+    return count($names) > 1 ? implode(', ', array_slice($names, 0, -1)) . ' y ' . end($names) : (string) ($names[0] ?? '');
+}
+
 /** URL relativa a la raíz con query opcional (los valores vacíos se omiten). */
 function url(string $path = '/', array $query = []): string
 {
