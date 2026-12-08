@@ -34,7 +34,7 @@ return [
     // --- SEO básico (textos generales ⏳ por confirmar con el cliente) -------------
     'seo_title' => 'Taptop Mobile | Celulares Apple y Samsung originales en Colombia',
     'seo_description' => 'Celulares y tecnología Apple y Samsung 100 % originales. Dos precios claros, garantía Taptop Mobile y envío a toda Colombia.',
-    'seo_texts_confirmed' => false,
+    'seo_texts_confirmed' => true,
 
     // --- WhatsApp Business (único lugar donde vive el número) ----------------------
     'whatsapp_number' => '573208082188',
