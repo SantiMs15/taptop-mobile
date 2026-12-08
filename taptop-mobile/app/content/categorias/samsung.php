@@ -2,7 +2,7 @@
 /**
  * Guía de categoría: Samsung (/samsung). Va debajo de la cuadrícula.
  * Keywords del spec: celulares gama alta, celulares de gama alta, precios de celulares samsung,
- * celulares samsung gama alta, marcas de celulares buenos.
+ * celulares samsung gama alta (marcas de celulares buenos pasó al tip marcas-de-celulares).
  * Datos del tip iphone-vs-samsung, con sus fuentes: samsung.com/co/smartphones/galaxy-s26-ultra (S Pen, Pantalla de
  * Privacidad), samsung.com/latin/smartphones/galaxy-s26-ultra/faq (S Pen integrado); el Z Flip8 se dobla a lo alto.
  * specs.json (texto que coincide con la ficha): pantallas de 6,9" a 120 Hz, 200 MP, teleobjetivo 5x, cuatro cámaras
@@ -18,7 +18,6 @@ return [
         'celulares de gama alta',
         'precios de celulares samsung',
         'celulares samsung gama alta',
-        'marcas de celulares buenos',
     ],
     'blocks' => [
         ['h2' => 'Celulares gama alta de Samsung'],
