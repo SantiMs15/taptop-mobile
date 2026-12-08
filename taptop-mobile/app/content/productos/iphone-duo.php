@@ -18,7 +18,7 @@ return [
             'Resistencia IP68, hasta 6 metros durante 30 minutos.',
         ]],
         ['h2' => 'Solo eSIM'],
-        ['p' => 'El iPhone Duo es {spec:iphone-duo:SIM}. Antes de comprar, confirma con tu operador que te puede activar una eSIM.'],
+        ['p' => 'El iPhone Duo es solo eSIM, sin SIM física. Antes de comprar, confirma con tu operador que te puede activar una eSIM.'],
         ['h2' => 'Qué incluye tu compra'],
         ['p' => 'Es original y nuevo, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. Si dudas entre el Duo y un Pro Max, escríbenos por WhatsApp y te ayudamos a comparar.'],
     ],

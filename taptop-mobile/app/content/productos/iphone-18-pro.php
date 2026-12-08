@@ -18,7 +18,7 @@ return [
         ]],
         ['p' => 'Si pasas mucho tiempo lejos de un enchufe, el Pro Max te da más horas. Si prefieres un celular más liviano, el 18 Pro.'],
         ['h2' => 'SIM y qué incluye tu compra'],
-        ['p' => 'El modelo que vendemos es {spec:iphone-18-pro:SIM}. Es original y nuevo, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. No trae el adaptador de corriente en la caja.'],
+        ['p' => 'El modelo que vendemos para Colombia es doble SIM: nano SIM y eSIM. Es original y nuevo, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. No trae el adaptador de corriente en la caja.'],
     ],
     'faq' => [
         ['q' => '¿Cuánto vale el iPhone 18 Pro en Colombia?', 'a' => 'En Taptop Mobile está {precio:iphone-18-pro} de contado, por transferencia o consignación. Con tarjeta, PSE o Nequi sube un poco.'],

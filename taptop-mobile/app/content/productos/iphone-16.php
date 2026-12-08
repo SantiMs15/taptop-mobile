@@ -12,7 +12,7 @@ return [
         ['h2' => 'iPhone 16 o iPhone 17'],
         ['p' => 'El {producto:iphone-17} cuesta más, pero suma pantalla de 6,3 pulgadas a 120 Hz, ultra gran angular de 48 MP, cámara frontal de 18 MP y más batería: hasta 30 horas de video frente a 22 del iPhone 16. Si usas mucho la cámara o el celular te dura poco, vale la pena el 17. Si no, el 16 cumple.'],
         ['h2' => 'Solo eSIM'],
-        ['p' => 'El iPhone 16 que vendemos es {spec:iphone-16:SIM}. Antes de comprar, confirma con tu operador que te puede activar una eSIM.'],
+        ['p' => 'El iPhone 16 que vendemos es solo eSIM, sin SIM física. Antes de comprar, confirma con tu operador que te puede activar una eSIM.'],
         ['h2' => 'Qué incluye tu compra'],
         ['p' => 'Es original y nuevo, en 128 GB, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. No trae el adaptador de corriente en la caja.'],
     ],

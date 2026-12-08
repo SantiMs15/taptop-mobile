@@ -51,7 +51,7 @@ return [
             'Galaxy S25 Ultra' => 'Pantalla de 6,9 pulgadas a 120 Hz, Snapdragon 8 Elite y cámara principal de 200 MP. Está en nuestro catálogo; revisa la ficha para ver si hay unidades.',
         ]],
         ['h2' => 'Celulares Samsung gama alta: S26 Ultra y S25 Ultra'],
-        ['p' => 'Los Galaxy Ultra son la gama alta de Samsung. El S26 Ultra trae {spec:samsung-galaxy-s26-ultra:Cámaras traseras}. Además tiene carga cableada de 60 W y Privacy Display, una pantalla que oculta lo que ves a quien mira de lado. El S25 Ultra, la generación anterior, comparte la pantalla de 6,9 pulgadas y la cámara de 200 MP, con carga de 45 W.'],
+        ['p' => 'Los Galaxy Ultra son la gama alta de Samsung. El S26 Ultra trae cámara principal de 200 MP (ƒ/1,4), ultra gran angular de 50 MP, telefoto periscopio de 50 MP (5x óptico) y telefoto de 10 MP (3x). Además tiene carga cableada de 60 W y Privacy Display, una pantalla que oculta lo que ves a quien mira de lado. El S25 Ultra, la generación anterior, comparte la pantalla de 6,9 pulgadas y la cámara de 200 MP, con carga de 45 W.'],
         ['p' => 'Si quieres un Samsung de gama alta que se doble, el Galaxy Z Flip8 está en nuestro catálogo: abierto tiene una pantalla de 6,9 pulgadas y cerrado usas la FlexWindow de 4,1 pulgadas. Mira todos los {categoria:samsung:celulares Samsung}.'],
         ['h2' => 'Celulares con buena cámara: qué mirar'],
         ['p' => 'Todos estos celulares toman muy buenas fotos. La diferencia está en el zoom y en el control:'],

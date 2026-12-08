@@ -11,7 +11,7 @@ return [
         ['p' => 'Es la gama alta de Samsung. Te conviene si quieres Android, zoom de lejos para conciertos, partidos o viajes, y un lápiz guardado dentro del celular para tomar notas o firmar documentos.'],
         ['h2' => 'Lo que lo hace distinto'],
         ['ul' => [
-            'Cuatro cámaras traseras: {spec:samsung-galaxy-s26-ultra:Cámaras traseras}.',
+            'Cuatro cámaras traseras: principal de 200 MP (ƒ/1,4), ultra gran angular de 50 MP, telefoto periscopio de 50 MP (5x óptico) y telefoto de 10 MP (3x).',
             'S Pen integrado.',
             'Privacy Display: quien mira de lado no ve lo que tienes en pantalla.',
             'Batería de 5000 mAh con carga de 60 W por cable y 25 W inalámbrica (Qi2).',

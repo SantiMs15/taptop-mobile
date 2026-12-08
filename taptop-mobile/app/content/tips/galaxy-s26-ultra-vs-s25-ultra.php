@@ -51,7 +51,7 @@ return [
         ['h2' => 'Privacy Display: el S26 Ultra oculta tu pantalla'],
         ['p' => 'El S26 Ultra tiene Privacy Display, una función de la pantalla que hace que quien mira de lado no vea lo que tienes abierto. Sirve en el transporte público o en una oficina abierta. El S25 Ultra no la tiene.'],
         ['h2' => 'Cámaras: el mismo equipo'],
-        ['p' => 'Los dos tienen la misma combinación de cámaras: {spec:samsung-galaxy-s26-ultra:Cámaras traseras}. Si lo que más te importa es la cámara, el S25 Ultra no se queda atrás en número de cámaras ni en zoom. El S26 Ultra graba video en 8K a 30 fps.'],
+        ['p' => 'Los dos tienen la misma combinación de cámaras: principal de 200 MP (ƒ/1,4), ultra gran angular de 50 MP, telefoto periscopio de 50 MP (5x óptico) y telefoto de 10 MP (3x). Si lo que más te importa es la cámara, el S25 Ultra no se queda atrás en número de cámaras ni en zoom. El S26 Ultra graba video en 8K a 30 fps.'],
         ['h2' => 'Diseño: más delgado y liviano'],
         ['p' => 'El S26 Ultra mide 7,9 mm de grosor y pesa 214 g; el S25 Ultra, 8,2 mm y 218 g. Es poca diferencia en números, pero se nota en la mano y en el bolsillo, sobre todo en un celular de 6,9 pulgadas.'],
         ['h2' => 'SIM'],

@@ -17,7 +17,7 @@ return [
             'Carga al 50 % en unos 20 minutos con un adaptador de 40 W.',
         ]],
         ['h2' => 'Solo eSIM'],
-        ['p' => 'El iPhone 17 que vendemos es {spec:iphone-17:SIM}: no tiene bandeja para SIM física. Antes de comprar, confirma con tu operador que te puede activar una eSIM en tu línea.'],
+        ['p' => 'El iPhone 17 que vendemos es solo eSIM: no tiene bandeja para SIM física. Antes de comprar, confirma con tu operador que te puede activar una eSIM en tu línea.'],
         ['h2' => 'Qué incluye tu compra'],
         ['p' => 'Es original y nuevo, en 256 GB, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. No trae el adaptador de corriente en la caja.'],
     ],

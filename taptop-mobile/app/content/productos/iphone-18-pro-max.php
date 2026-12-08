@@ -17,7 +17,7 @@ return [
             'Resistencia IP68, hasta 6 metros durante 30 minutos.',
         ]],
         ['h2' => 'SIM: doble SIM en el modelo para Colombia'],
-        ['p' => 'El modelo que vendemos es {spec:iphone-18-pro-max:SIM}. Puedes seguir usando tu SIM física y agregar una eSIM, por ejemplo para una línea de trabajo.'],
+        ['p' => 'El modelo que vendemos para Colombia es doble SIM: nano SIM y eSIM. Puedes seguir usando tu SIM física y agregar una eSIM, por ejemplo para una línea de trabajo.'],
         ['h2' => 'Qué incluye tu compra'],
         ['p' => 'Es original y nuevo, con garantía de 12 meses con Taptop Mobile y envío a toda Colombia. Como todos los iPhone recientes, no trae el adaptador de corriente en la caja; si no tienes uno de 60 W o más, mira los {categoria:accesorios:cargadores y accesorios}.'],
     ],
