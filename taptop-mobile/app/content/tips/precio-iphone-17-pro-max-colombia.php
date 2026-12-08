@@ -16,10 +16,6 @@ return [
         'cuánto vale el iphone 17 pro max',
         'precio del iphone 17 pro max en colombia',
         'iphone 17 pro max 256gb',
-        'colores iphone 17 pro max',
-        'iphone 17 pro max azul',
-        'iphone 17 pro max blanco',
-        'iphone 17 pro max silver',
         'ram del iphone 17 pro max',
     ],
     'blocks' => [
@@ -65,5 +61,5 @@ return [
         ['q' => '¿El iPhone 17 Pro Max trae cargador?', 'a' => 'No. En la caja vienen el iPhone y un cable USB-C de 1 metro. El adaptador de corriente se compra aparte.'],
     ],
     'products' => ['iphone-17-pro-max', 'iphone-18-pro-max'],
-    'related' => ['precio-iphone-18-pro-max-colombia', 'cual-es-el-mejor-iphone', 'cargador-iphone-original', 'iphone-vs-samsung'],
+    'related' => ['colores-iphone-17', 'precio-iphone-18-pro-max-colombia', 'cual-es-el-mejor-iphone', 'cargador-iphone-original'],
 ];
