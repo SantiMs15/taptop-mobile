@@ -862,6 +862,36 @@ expect(category_content_errors() === [], 'guía: todos los archivos reales valid
 $catMissing = array_values(array_filter(nav_category_keys(), static fn (string $k): bool => category_content($k) === null));
 expect($catMissing === [], 'guía: las 7 categorías del menú tienen guía válida', $catMissing);
 
+// --- Productos: texto propio y preguntas frecuentes (opcional) ---
+require_once APP_PATH . '/content/product-guides.php';
+config_override('product_guides_dir', __DIR__ . '/fixtures/productos');
+$pgFixture = require __DIR__ . '/fixtures/productos/iphone-17.php';
+expect(product_guide_validate($pgFixture, 'iphone-17') === [], 'guía de producto: el fixture es válido', product_guide_validate($pgFixture, 'iphone-17'));
+expect(product_guide('iphone-17') !== null && product_guide('iphone-16') === null && product_guide('../router') === null, 'guía de producto: carga el fixture; sin archivo o slug inválido = null');
+$pgRejects = [
+    'slug distinto del archivo' => ['slug' => 'iphone-16'] + $pgFixture,
+    'precio escrito a mano' => ['blocks' => [['p' => 'Cuesta $3.000.000']]] + $pgFixture,
+    'token de producto inexistente' => ['blocks' => [['p' => 'Mira {precio:no-existe}']]] + $pgFixture,
+    'faq con 2 preguntas' => ['faq' => array_slice($pgFixture['faq'], 0, 2)] + $pgFixture,
+    'bloque products' => ['blocks' => [['products' => ['iphone-17']]]] + $pgFixture,
+    'clave related' => ['related' => ['iphone-vs-samsung']] + $pgFixture,
+];
+foreach ($pgRejects as $pgCase => $pgRaw) {
+    expect(product_guide_validate($pgRaw, 'iphone-17') !== [], 'guía de producto: rechaza ' . $pgCase);
+}
+expect(product_guide_validate(['slug' => 'no-existe'] + $pgFixture, 'no-existe') !== [], 'guía de producto: rechaza un producto inexistente');
+ob_start();
+@page_product('iphone-17');
+$pgOut = (string) ob_get_clean();
+expect(str_contains($pgOut, 'class="container section product-guide"') && str_contains($pgOut, 'Guía de prueba del iPhone 17') && str_contains($pgOut, 'FAQPage') && str_contains($pgOut, '<details') && !str_contains($pgOut, '{precio') && !str_contains($pgOut, '{spec'), 'guía de producto: la ficha muestra guía, preguntas y FAQPage con tokens resueltos');
+expect(strpos($pgOut, 'product-guide') > strpos($pgOut, 'specs-section'), 'guía de producto: va debajo de Características');
+ob_start();
+@page_product('iphone-16');
+$pgNone = (string) ob_get_clean();
+expect(!str_contains($pgNone, 'product-guide') && !str_contains($pgNone, 'FAQPage'), 'guía de producto: ficha sin archivo queda igual');
+config_override('product_guides_dir', APP_PATH . '/content/productos');
+expect(product_guide_errors() === [], 'guía de producto: todos los archivos reales validan', product_guide_errors());
+
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

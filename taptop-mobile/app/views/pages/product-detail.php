@@ -4,6 +4,7 @@
  * "Confirmar disponibilidad" y "Resolver una duda", bloque de confianza, slides y acordeón.
  * @var array $product vista de ProductPresenter::detail()
  * @var string $nav_category
+ * @var ?array $guide texto propio y preguntas frecuentes (app/content/product-guides.php) o null
  * @var bool $changed viene de "Comprar ahora" con precio o disponibilidad distintos (?cambio=1)
  */
 $uid = ui_id('pdp');
@@ -98,6 +99,12 @@ $ctaTrack = $product['track'] + [
     <?php partial('specs-accordion', ['specs' => $product['specs'], 'status' => $product['specs_status']]); ?>
   </div>
 </section>
+
+<?php if (!empty($guide)): ?>
+<section class="container section product-guide" aria-label="Guía de compra">
+  <?php partial('content-blocks', ['blocks' => $guide['blocks'], 'faq' => $guide['faq'], 'faq_id' => 'product-faq-title']); ?>
+</section>
+<?php endif; ?>
 
 <?php if (!empty($tips)): ?>
 <section class="container section tip-links" aria-labelledby="tip-links-title">

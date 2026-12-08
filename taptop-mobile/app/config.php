@@ -132,6 +132,8 @@ return [
     ],
     // Guía y preguntas frecuentes de cada categoría: un archivo <clave>.php por categoría (app/content/categories.php).
     'categories_dir' => APP_PATH . '/content/categorias',
+    // Texto propio y preguntas frecuentes por producto (opcional): un archivo <slug>.php (app/content/product-guides.php).
+    'product_guides_dir' => APP_PATH . '/content/productos',
     'brands' => [
         'apple' => 'Apple',
         'samsung' => 'Samsung',

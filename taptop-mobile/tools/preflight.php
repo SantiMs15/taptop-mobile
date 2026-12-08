@@ -95,6 +95,12 @@ foreach (category_content_errors() as $guideName => $guideList) {
     $guideErrors[] = $guideName . ': ' . implode(' | ', $guideList);
 }
 item($guideErrors === [], 'Guías de categoría válidas (sin precios a mano ni productos inexistentes)', $guideErrors === [] ? count(category_content_all()) . ' guías' : implode('; ', $guideErrors));
+require_once APP_PATH . '/content/product-guides.php';
+$pgErrors = [];
+foreach (product_guide_errors() as $pgName => $pgList) {
+    $pgErrors[] = $pgName . ': ' . implode(' | ', $pgList);
+}
+item($pgErrors === [], 'Guías de producto válidas (sin precios a mano ni productos inexistentes)', $pgErrors === [] ? count(product_guide_all()) . ' guías' : implode('; ', $pgErrors));
 $brand = PUBLIC_PATH . '/assets/images/brand/';
 item(is_file($brand . 'logo-mark-512.png') && !is_file($brand . 'favicon.svg'), 'Logo oficial (el 3D) en favicon, ícono de iPhone y datos estructurados', 'assets/images/brand/logo-mark-512.png');
 

@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 require_once APP_PATH . '/content/tips.php';
 require_once APP_PATH . '/content/categories.php';
+require_once APP_PATH . '/content/product-guides.php';
 
 const POLICY_PAGES = ['garantia', 'terminos', 'privacidad'];
 
@@ -255,6 +256,7 @@ function page_product(string $slug): void
     $navCategory = nav_category_for($product['category']);
     $description = product_seo_description($product);
     $prices = product_online_prices($product);
+    $guide = product_guide($slug);
     render_page('product-detail', [
         'meta' => page_meta('product', $product['name'], url('/productos/' . $slug), ['color-swatches.js', 'slider.js', 'cart.js'], array_filter([
             'og_image' => $ogImage,
@@ -270,6 +272,7 @@ function page_product(string $slug): void
                     [category_label($navCategory), category_url($navCategory)],
                     [(string) $product['name'], '/productos/' . $slug],
                 ]),
+                ...($guide !== null ? [faq_jsonld((array) $guide['faq'])] : []),
             ],
         ])),
         'product' => $detail,
@@ -277,6 +280,7 @@ function page_product(string $slug): void
         'nav_category' => $navCategory,
         'changed' => isset($_GET['cambio']),
         'tips' => tips_for_product($slug),
+        'guide' => $guide,
     ]);
 }
 
