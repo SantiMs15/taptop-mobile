@@ -4,7 +4,9 @@
  * Fuentes externas: apple.com/co/airpods/compare/ (modelos, chips, resistencia, estuches de cada generación),
  * apple.com/co/airpods-pro/ (Pro 3: almohadillas en cinco tallas, 2 veces la cancelación de los Pro 2, 8 h).
  * Datos de AirPods 4 con cancelación y AirPods Pro 3: specs.json (escritos a mano, iguales a la ficha).
- * AirPods 3, AirPods 5 y otros modelos: solo contexto, sin precio ni enlace. "AirPods Pro 4" no aparece en Apple CO.
+ * AirPods 3, AirPods 5 y otros modelos: solo contexto, sin precio ni enlace.
+ * AirPods Pro 4: apple.com/co/airpods/ (revisada 2026-12-07) muestra AirPods 5, AirPods 5 con estuche de carga inalámbrica,
+ * AirPods Pro 3 y AirPods Max 2; ningún AirPods Pro 4 ni anuncio en Apple Newsroom.
  */
 return [
     'slug' => 'cuales-airpods-comprar',
@@ -60,7 +62,9 @@ return [
             'AirPods Pro 2 y AirPods Pro 3: la línea Pro, con chip H2. Los Pro 3 son los más recientes.',
             'AirPods Max: audífonos de diadema, una línea aparte.',
         ]],
-        ['p' => 'Si buscas los "AirPods Pro 4", ese modelo no aparece en la página de Apple Colombia; los Pro más recientes son los Pro 3.'],
+        ['h2' => '¿Existen los AirPods Pro 4?'],
+        ['p' => 'No. Apple no ha anunciado unos AirPods Pro 4. En su página de AirPods para Colombia, los únicos AirPods Pro que vende hoy son los AirPods Pro 3, junto a los AirPods 5 y los AirPods Max 2.'],
+        ['p' => 'Si buscas los AirPods Pro más nuevos, son los {producto:airpods-pro-3}: chip H2, cancelación activa de ruido, IP57, sensor de ritmo cardíaco y hasta 8 h por carga con cancelación. Están en nuestro catálogo y, como todos nuestros AirPods, tienen 3 meses de garantía con Taptop Mobile.'],
         ['h2' => 'Antes de comprar'],
         ['p' => 'Desconfía de los AirPods "originales" muy baratos. Los nuestros son originales, tienen garantía con Taptop Mobile y llegan a toda Colombia. Si no sabes cuáles elegir, escríbenos por WhatsApp.'],
         ['products' => ['airpods-4-cancelacion-activa-de-ruido', 'airpods-pro-3']],
@@ -69,7 +73,7 @@ return [
         ['q' => '¿Cuánto valen los AirPods en Colombia?', 'a' => 'En Taptop Mobile, pagando por transferencia o consignación. AirPods 4 con cancelación activa de ruido: {precio:airpods-4-cancelacion-activa-de-ruido}. AirPods Pro 3: {precio:airpods-pro-3}.'],
         ['q' => '¿Qué AirPods tienen cancelación de ruido?', 'a' => 'De los que están en nuestro catálogo, los dos: los AirPods 4 con cancelación activa de ruido y los AirPods Pro 3. Los AirPods de 2.ª y 3.ª generación no la tienen.'],
         ['q' => '¿Qué diferencia hay entre los AirPods 4 y los AirPods Pro 3?', 'a' => 'Los Pro 3 duran más por carga (hasta 8 h con cancelación frente a hasta 4 h), tienen IP57 en vez de IP54, almohadillas en cinco tallas y sensor de ritmo cardíaco. Los AirPods 4 con cancelación cuestan menos y su estuche suma hasta 30 h.'],
-        ['q' => '¿Existen los AirPods Pro 4?', 'a' => 'No aparecen en la página de Apple Colombia. Los AirPods Pro más recientes son los AirPods Pro 3.'],
+        ['q' => '¿Existen los AirPods Pro 4?', 'a' => 'No. Apple no ha anunciado unos AirPods Pro 4. Los AirPods Pro que vende Apple hoy son los AirPods Pro 3; en la ficha de los {producto:airpods-pro-3} ves su precio y disponibilidad.'],
     ],
     'products' => ['airpods-4-cancelacion-activa-de-ruido', 'airpods-pro-3'],
     'related' => ['como-conectar-airpods', 'comparar-apple-watch'],

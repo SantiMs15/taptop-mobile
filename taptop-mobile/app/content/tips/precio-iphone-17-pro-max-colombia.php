@@ -51,7 +51,7 @@ return [
         ['p' => 'Apple no publica la memoria RAM de sus iPhone. En las especificaciones técnicas oficiales del iPhone 17 Pro Max aparecen el chip, el almacenamiento y la batería, pero no la RAM. Por eso no te damos una cifra: cualquier número que veas por ahí no viene de Apple.'],
         ['p' => 'Para saber cómo rinde, mira el chip. El 17 Pro Max usa el A19 Pro y es compatible con Apple Intelligence.'],
         ['h2' => '¿Vale la pena frente al iPhone 18 Pro Max?'],
-        ['p' => 'El {producto:iphone-18-pro-max} es de la generación más reciente y está {precio:iphone-18-pro-max}. Trae el chip A20 Pro y una cámara principal con apertura variable. Si quieres lo último y la diferencia de precio no te pesa, mira ese. Si lo que buscas es pantalla de 6,9 pulgadas y tres cámaras de 48 MP, el 17 Pro Max ya te lo da.'],
+        ['p' => 'El {producto:iphone-18-pro-max} es de la generación más reciente y está {precio:iphone-18-pro-max}. Trae el chip A20 Pro y una cámara principal con apertura variable. Si quieres lo último y la diferencia de precio no te pesa, mira ese; en el artículo del precio del iPhone 18 Pro Max te contamos sus colores, cuándo salió y qué trae. Si lo que buscas es pantalla de 6,9 pulgadas y tres cámaras de 48 MP, el 17 Pro Max ya te lo da.'],
         ['p' => 'Si todavía no tienes claro qué modelo te conviene, mira {categoria:iphone:todos los iPhone y sus precios}. En la guía de cuál es el mejor iPhone comparamos todos los que vendemos según el uso.'],
         ['h2' => 'Antes de comprar'],
         ['p' => 'Revisa en la ficha la versión de SIM, el color y el precio según cómo vas a pagar. Todos nuestros equipos son originales, tienen garantía con Taptop Mobile y los enviamos a toda Colombia. Si tienes una duda puntual, escríbenos por WhatsApp.'],
@@ -65,5 +65,5 @@ return [
         ['q' => '¿El iPhone 17 Pro Max trae cargador?', 'a' => 'No. En la caja vienen el iPhone y un cable USB-C de 1 metro. El adaptador de corriente se compra aparte.'],
     ],
     'products' => ['iphone-17-pro-max', 'iphone-18-pro-max'],
-    'related' => ['cual-es-el-mejor-iphone', 'cargador-iphone-original', 'iphone-vs-samsung'],
+    'related' => ['precio-iphone-18-pro-max-colombia', 'cual-es-el-mejor-iphone', 'cargador-iphone-original', 'iphone-vs-samsung'],
 ];
