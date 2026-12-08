@@ -6,6 +6,7 @@
  *   preventa el 12 y venta el 18 de septiembre con Colombia en el primer grupo, borgoña como color nuevo).
  * - apple.com/co/iphone-18-pro/specs/ (colores en español, capacidades, ultra gran angular y teleobjetivo de 48 MP,
  *   zoom de 8x de calidad óptica, cámara frontal Center Stage de 18 MP).
+ * - apple.com/co/iphone-18-pro/ ("hasta 43 horas de reproducción de video, es decir, 6 horas más que el iPhone 17 Pro Max").
  * Pantalla, chip, cámara principal, batería, carga, SIM, resistencia y peso: specs.json. Datos del 17 Pro Max: specs.json.
  */
 return [
@@ -34,16 +35,16 @@ return [
         ['p' => 'En Taptop Mobile el iPhone 18 Pro Max está {precio:iphone-18-pro-max}. Ese es el precio de contado, pagando por transferencia o consignación. Si pagas con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha antes de pagar. El precio de esta página se actualiza solo con el de la ficha, así que es el precio de hoy.'],
         ['p' => 'Abajo te contamos cuándo salió, qué colores lanzó Apple, qué trae y en qué cambia frente al iPhone 17 Pro Max.'],
         ['h2' => '¿Cuánto vale el iPhone 18 Pro Max en Colombia?'],
-        ['p' => 'Apple lo lanzó en 256 GB, 512 GB, 1 TB y 2 TB. Lo que mueve el precio en la tienda es esto:'],
+        ['p' => 'Lo que mueve el precio en la tienda es esto:'],
         ['ul' => [
             'Capacidad: a más almacenamiento, más alto el precio. En la ficha eliges la capacidad y ves el valor exacto.',
-            'Color: algunos tonos tienen un precio distinto.',
+            'Color: el precio puede variar según el tono.',
             'Forma de pago: el precio de arriba es de contado. Con tarjeta, PSE o Nequi sube un poco.',
         ]],
         ['p' => 'Qué colores y capacidades hay en este momento depende del inventario. La ficha del {producto:iphone-18-pro-max} muestra solo lo que tenemos para entrega.'],
-        ['h2' => '¿Cuándo salió el iPhone 18 Pro Max? Sí, ya salió'],
+        ['h2' => '¿Ya salió el iPhone 18 Pro Max? Sí, desde septiembre de 2026'],
         ['p' => 'Apple presentó el iPhone 18 Pro y el iPhone 18 Pro Max el 9 de septiembre de 2026. La preventa empezó el sábado 12 de septiembre y la venta, el viernes 18 de septiembre. Según el comunicado de Apple, Colombia estuvo en ese primer grupo de países.'],
-        ['p' => 'Así que si te preguntas cuándo sale el iPhone 18 Pro Max, la respuesta es que ya está a la venta y está en nuestro catálogo.'],
+        ['p' => 'Ya está a la venta y está en nuestro catálogo.'],
         ['h2' => 'Colores del iPhone 18 Pro Max'],
         ['p' => 'Apple lanzó el iPhone 18 Pro Max en cuatro colores: negro, plata, glaciar y borgoña. El borgoña es el color nuevo de esta generación.'],
         ['p' => 'Los colores que hay para entrega cambian con el inventario. En la ficha ves cuáles están disponibles y su precio.'],
@@ -66,8 +67,8 @@ return [
         ['ul' => [
             'Chip: el 18 Pro Max trae el A20 Pro, hecho en 2 nm. El 17 Pro Max usa el A19 Pro.',
             'Cámara principal: la del 18 Pro Max tiene apertura variable, de ƒ/1,48 a ƒ/4, para controlar mejor la luz y el desenfoque del fondo.',
-            'Batería: hasta 43 h de reproducción de video en el 18 Pro Max, frente a hasta 39 h en el 17 Pro Max.',
-            'SIM: el 18 Pro Max para Colombia es doble SIM, con nano SIM y eSIM. El 17 Pro Max de nuestro catálogo viene en dos versiones: solo eSIM o con SIM física.',
+            'Batería: hasta 43 h de reproducción de video en el 18 Pro Max, 6 horas más que el 17 Pro Max según Apple.',
+            'SIM: el 18 Pro Max para Colombia es doble SIM, con nano SIM y eSIM. El 17 Pro Max de nuestro catálogo tiene dos versiones, solo eSIM o con SIM física; en su ficha ves cuál hay para entrega.',
             'Colores: el 17 Pro Max salió en plata, naranja cósmico y azul profundo. El 18 Pro Max, en negro, plata, glaciar y borgoña.',
             'Peso: 249 g el 18 Pro Max y 233 g el 17 Pro Max.',
         ]],

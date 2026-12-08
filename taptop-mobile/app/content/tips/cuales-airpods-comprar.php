@@ -63,7 +63,7 @@ return [
             'AirPods Max: audífonos de diadema, una línea aparte.',
         ]],
         ['h2' => '¿Existen los AirPods Pro 4?'],
-        ['p' => 'No. Apple no ha anunciado unos AirPods Pro 4. En su página de AirPods para Colombia, los únicos AirPods Pro que vende hoy son los AirPods Pro 3, junto a los AirPods 5 y los AirPods Max 2.'],
+        ['p' => 'No. Apple no ha anunciado unos AirPods Pro 4. En su página de AirPods para Colombia, los únicos AirPods Pro que Apple vende hoy son los AirPods Pro 3. Apple también vende los AirPods 5 y los AirPods Max 2, que no están en nuestro catálogo.'],
         ['p' => 'Si buscas los AirPods Pro más nuevos, son los {producto:airpods-pro-3}: chip H2, cancelación activa de ruido, IP57, sensor de ritmo cardíaco y hasta 8 h por carga con cancelación. Están en nuestro catálogo y, como todos nuestros AirPods, tienen 3 meses de garantía con Taptop Mobile.'],
         ['h2' => 'Antes de comprar'],
         ['p' => 'Desconfía de los AirPods "originales" muy baratos. Los nuestros son originales, tienen garantía con Taptop Mobile y llegan a toda Colombia. Si no sabes cuáles elegir, escríbenos por WhatsApp.'],
