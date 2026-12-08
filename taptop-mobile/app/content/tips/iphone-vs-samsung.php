@@ -18,7 +18,6 @@ return [
     'keywords' => [
         'iphone vs samsung',
         'apple vs samsung',
-        'celulares gama alta',
         'celulares parecidos al iphone',
         'ecosistema apple',
     ],
@@ -74,5 +73,5 @@ return [
         ['q' => '¿El Apple Watch funciona con un Samsung?', 'a' => 'No. Apple pide un iPhone 11 o posterior para usar el Apple Watch. Los AirPods sí se conectan a un Android, como audífonos Bluetooth.'],
     ],
     'products' => ['iphone-17-pro-max', 'iphone-18-pro-max', 'samsung-galaxy-s26-ultra', 'iphone-duo', 'samsung-galaxy-z-flip8', 'samsung-galaxy-s25-ultra'],
-    'related' => ['cual-es-el-mejor-iphone', 'activar-nfc-iphone', 'como-conectar-airpods'],
+    'related' => ['celulares-gama-alta', 'cual-es-el-mejor-iphone', 'como-conectar-airpods'],
 ];
