@@ -464,38 +464,38 @@
    },
    "w": 910
   },
-  "/assets/images/products/iphone-16-ultramar-camara.webp": {
+  "/assets/images/products/iphone-16-ultramarino-camara.webp": {
    "h": 1156,
    "hash": "869708500a85",
    "variants": {
-    "1200": "/assets/images/sizes/products/iphone-16-ultramar-camara-1200.webp",
-    "480": "/assets/images/sizes/products/iphone-16-ultramar-camara-480.webp",
-    "800": "/assets/images/sizes/products/iphone-16-ultramar-camara-800.webp"
+    "1200": "/assets/images/sizes/products/iphone-16-ultramarino-camara-1200.webp",
+    "480": "/assets/images/sizes/products/iphone-16-ultramarino-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-ultramarino-camara-800.webp"
    },
    "w": 1344
   },
-  "/assets/images/products/iphone-16-ultramar-frontal.webp": {
+  "/assets/images/products/iphone-16-ultramarino-frontal.webp": {
    "h": 1120,
    "hash": "c77e0bb604ea",
    "variants": {
-    "480": "/assets/images/sizes/products/iphone-16-ultramar-frontal-480.webp"
+    "480": "/assets/images/sizes/products/iphone-16-ultramarino-frontal-480.webp"
    },
    "w": 584
   },
-  "/assets/images/products/iphone-16-ultramar-trasera.webp": {
+  "/assets/images/products/iphone-16-ultramarino-trasera.webp": {
    "h": 1155,
    "hash": "d94649a62529",
    "variants": {
-    "480": "/assets/images/sizes/products/iphone-16-ultramar-trasera-480.webp"
+    "480": "/assets/images/sizes/products/iphone-16-ultramarino-trasera-480.webp"
    },
    "w": 601
   },
-  "/assets/images/products/iphone-16-ultramar.webp": {
+  "/assets/images/products/iphone-16-ultramarino.webp": {
    "h": 1152,
    "hash": "e20ea8eef5b1",
    "variants": {
-    "480": "/assets/images/sizes/products/iphone-16-ultramar-480.webp",
-    "800": "/assets/images/sizes/products/iphone-16-ultramar-800.webp"
+    "480": "/assets/images/sizes/products/iphone-16-ultramarino-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-ultramarino-800.webp"
    },
    "w": 954
   },

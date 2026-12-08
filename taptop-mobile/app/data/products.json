@@ -117,7 +117,7 @@
         { "name": "Blanco", "hex": "#F2F1EC", "image": null, "available": false },
         { "name": "Rosa", "hex": "#F2B8CF", "image": "/assets/images/products/iphone-16-rosa.webp" },
         { "name": "Verde azulado", "hex": "#A6CFC8", "image": "/assets/images/products/iphone-16-verde-azulado.webp" },
-        { "name": "Ultramar", "hex": "#8C9BF2", "image": "/assets/images/products/iphone-16-ultramar.webp" }
+        { "name": "Ultramarino", "hex": "#8C9BF2", "image": "/assets/images/products/iphone-16-ultramarino.webp" }
       ],
       "variants": [
         { "sku": "IP16-128", "storage": "128 GB", "color": null, "price_cash": 2850000, "price_gateway": 2944000 }
