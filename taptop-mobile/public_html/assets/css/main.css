@@ -2555,6 +2555,21 @@ mark.todo {
   color: var(--c-muted);
 }
 
+/* En celular la tabla de datos (artículos y políticas) se apila: título arriba, dato abajo a lo
+   ancho. En dos columnas el dato quedaba en una franja angosta, partido en muchas líneas. */
+@media (max-width: 560px) {
+  .tip__data,
+  .policy__data {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .tip__data dd,
+  .policy__data dd {
+    margin-bottom: 12px;
+  }
+}
+
 .tip__body > .tip__products {
   max-width: none;
   margin-block: 32px;
@@ -3831,6 +3846,7 @@ ul.info-list {
 .policy__section dd {
   max-width: 68ch;
   color: var(--c-slate);
+  overflow-wrap: anywhere; /* el correo largo no empuja la página en celulares angostos */
 }
 
 .policy__section p + p,
@@ -4288,10 +4304,16 @@ textarea.field__input {
   color: var(--c-slate);
 }
 
+/* El enlace ocupa también el espacio entre filas: área táctil de ~34 px sin cambiar el diseño. */
+.footer-links li:has(> a) {
+  padding-block: 0;
+}
+
 .footer-links a {
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
+  padding-block: 6px;
   color: var(--c-slate);
   text-decoration: none;
 }
