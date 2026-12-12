@@ -61,6 +61,12 @@ function dispatch(string $method, string $uri): void
         return;
     }
 
+    $lower = lowercase_path_redirect($path);
+    if ($lower !== null) {
+        $query = parse_url($uri, PHP_URL_QUERY);
+        redirect($lower . (is_string($query) && $query !== '' ? '?' . $query : ''), 301);
+    }
+
     if ($path === '/') {
         page_home();
     } elseif ($path === '/productos') {
@@ -103,6 +109,18 @@ function dispatch(string $method, string $uri): void
     } else {
         page_not_found();
     }
+}
+
+/**
+ * Todas las rutas son en minúscula: /iPhone o /productos/iPhone-17 van con 301 a su versión en minúscula
+ * en vez de dar 404. Solo rutas ASCII simples; null si no hay nada que cambiar.
+ */
+function lowercase_path_redirect(string $path): ?string
+{
+    if (preg_match('#^[A-Za-z0-9/._-]+$#', $path) !== 1 || preg_match('/[A-Z]/', $path) !== 1) {
+        return null;
+    }
+    return strtolower($path);
 }
 
 /** Ruta decodificada y limpia, o null si trae algo sospechoso. */
@@ -228,6 +246,9 @@ function legacy_product_slug(string $slug): ?string
     return [
         'apple-watch-series-12-42mm' => 'apple-watch-series-12',
         'apple-watch-series-12-46mm' => 'apple-watch-series-12',
+        // 2026-12-12: los cargadores llevan "cargador" en la URL; el sin NFC es genérico, no de Apple.
+        'adaptador-apple-nfc' => 'cargador-apple-original-iphone',
+        'adaptador-apple-sin-nfc' => 'cargador-iphone-generico',
     ][$slug] ?? null;
 }
 

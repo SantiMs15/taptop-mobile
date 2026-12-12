@@ -15,7 +15,9 @@ $noindex = is_noindex() || !empty($meta['noindex']);
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
+<?php if (empty($meta['noindex'])): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php endif; ?>
 <meta property="og:site_name" content="<?= e(config('business_name')) ?>">
 <meta property="og:locale" content="es_CO">
 <meta property="og:type" content="<?= e($meta['og_type']) ?>">

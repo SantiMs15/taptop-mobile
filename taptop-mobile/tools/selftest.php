@@ -221,6 +221,9 @@ expect((new ProductPresenter('mark', true))->detail(product_repository()->findBy
 expect(!isset($bySlug['apple-watch-series-12-42mm']) && !isset($bySlug['apple-watch-series-12-46mm']), 'catálogo real: sin los Series 12 viejos por tamaño');
 expect(legacy_product_slug('apple-watch-series-12-46mm') === 'apple-watch-series-12' && legacy_product_slug('apple-watch-series-12-42mm') === 'apple-watch-series-12'
     && legacy_product_slug('iphone-18-pro') === null, 'rutas: enlaces viejos del Series 12 redirigen');
+expect(legacy_product_slug('adaptador-apple-nfc') === 'cargador-apple-original-iphone' && legacy_product_slug('adaptador-apple-sin-nfc') === 'cargador-iphone-generico', 'rutas: URLs viejas de los cargadores redirigen');
+expect(lowercase_path_redirect('/iPhone') === '/iphone' && lowercase_path_redirect('/productos/iPhone-17') === '/productos/iphone-17', 'rutas: mayúsculas van a minúscula');
+expect(lowercase_path_redirect('/iphone') === null && lowercase_path_redirect('/') === null && lowercase_path_redirect('/Señor') === null, 'rutas: sin 301 si ya es minúscula o no es ASCII');
 expect(!in_array('apple-watch-series-12-46mm', (array) config('home_featured'), true) && in_array('apple-watch-series-12', (array) config('home_featured'), true), 'inicio: destacado apunta al Series 12 nuevo');
 
 // --- Presentador ---------------------------------------------------------------
@@ -720,14 +723,14 @@ expect(substr_count($contactOut, 'href="' . e(config('google_review_url')) . '"'
 
 // --- Productos genéricos: sin sello de original ni marca en el schema -------------------
 ob_start();
-@page_product('adaptador-apple-sin-nfc');
+@page_product('cargador-iphone-generico');
 $genericOut = (string) ob_get_clean();
 ob_start();
-@page_product('adaptador-apple-nfc');
+@page_product('cargador-apple-original-iphone');
 $appleOut = (string) ob_get_clean();
 expect(str_contains($genericOut, 'Cargador genérico para iPhone') && !str_contains($genericOut, '100 % original') && str_contains($appleOut, 'Producto 100 % original.'), 'ficha: el sello de original no sale en un producto genérico');
 expect(!str_contains($genericOut, '"@type":"Brand"') && str_contains($appleOut, '"brand":{"@type":"Brand","name":"Apple"}'), 'ficha: schema sin marca para un producto genérico');
-expect((new ProductPresenter('mark', true))->detail(product_repository()->findBySlug('adaptador-apple-sin-nfc'))['brand_original'] === false, 'ficha: el presenter marca el genérico como no original');
+expect((new ProductPresenter('mark', true))->detail(product_repository()->findBySlug('cargador-iphone-generico'))['brand_original'] === false, 'ficha: el presenter marca el genérico como no original');
 $tipsEmpty = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
 mkdir($tipsEmpty);
 config_override('tips_dir', $tipsEmpty);

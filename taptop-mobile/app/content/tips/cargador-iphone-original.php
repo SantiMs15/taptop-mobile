@@ -4,7 +4,7 @@
  * Fuentes externas: support.apple.com/es-lamr/120548 (adaptadores, caja sin adaptador, normas de seguridad),
  * support.apple.com/es-lamr/102574 (carga rápida por modelo), support.apple.com/es-la/125091 (caja del 17 Pro Max).
  * Los adaptadores que vendemos no tienen potencia confirmada: no se escriben vatios para ellos.
- * Según Santi (2026-12-07): adaptador-apple-nfc es el original de Apple; adaptador-apple-sin-nfc es genérico (no es de Apple).
+ * Según Santi (2026-12-07): cargador-apple-original-iphone es el original de Apple; cargador-iphone-generico es genérico (no es de Apple).
  */
 return [
     'slug' => 'cargador-iphone-original',
@@ -25,7 +25,7 @@ return [
         'cargador apple',
     ],
     'blocks' => [
-        ['p' => 'Un cargador de iPhone original es el adaptador de corriente que fabrica Apple, y hoy se compra aparte porque el iPhone ya no lo trae en la caja. En Taptop Mobile, entre los {categoria:accesorios:accesorios y cargadores}, el original es el {producto:adaptador-apple-nfc}, que está {precio:adaptador-apple-nfc}. También tenemos un cargador genérico para iPhone, que está {precio:adaptador-apple-sin-nfc}. Esos son precios de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha.'],
+        ['p' => 'Un cargador de iPhone original es el adaptador de corriente que fabrica Apple, y hoy se compra aparte porque el iPhone ya no lo trae en la caja. En Taptop Mobile, entre los {categoria:accesorios:accesorios y cargadores}, el original es el {producto:cargador-apple-original-iphone}, que está {precio:cargador-apple-original-iphone}. También tenemos un cargador genérico para iPhone, que está {precio:cargador-iphone-generico}. Esos son precios de contado, por transferencia o consignación; con tarjeta, PSE o Nequi el valor sube un poco y lo ves en la ficha.'],
         ['p' => 'Solo el primero es original de Apple. El segundo es un cargador genérico para iPhone: no lo fabrica Apple. Si no sabes cuál elegir, escríbenos por WhatsApp y te ayudamos.'],
         ['h2' => '¿Por qué el iPhone no trae cargador?'],
         ['p' => 'Apple dejó de incluir el adaptador de corriente en la caja del iPhone. En el caso del iPhone 17 Pro Max, por ejemplo, la caja trae el teléfono, un cable de carga USB-C de 1 metro y la documentación. Ni adaptador ni audífonos.'],
@@ -50,15 +50,15 @@ return [
         ['p' => 'El cargador genérico de nuestro catálogo es de otro fabricante, no de Apple, y tiene garantía con Taptop Mobile. Si prefieres uno hecho por Apple, elige el original.'],
         ['h2' => 'Antes de comprar'],
         ['p' => 'Revisa qué adaptadores tienes en casa y qué cable trae tu iPhone. Si necesitas uno nuevo, puedes elegir el original de Apple o el genérico. Los dos tienen garantía con Taptop Mobile y llegan a toda Colombia.'],
-        ['products' => ['adaptador-apple-nfc', 'adaptador-apple-sin-nfc']],
+        ['products' => ['cargador-apple-original-iphone', 'cargador-iphone-generico']],
     ],
     'faq' => [
-        ['q' => '¿Cuánto vale un cargador de iPhone original?', 'a' => 'En Taptop Mobile el adaptador original de Apple está {precio:adaptador-apple-nfc}, pagando por transferencia o consignación. El cargador genérico, que no es de Apple, está {precio:adaptador-apple-sin-nfc}.'],
-        ['q' => '¿El cargador genérico para iPhone es original de Apple?', 'a' => 'No. Es un cargador genérico para iPhone y no lo fabrica Apple. Si quieres el original, elige el {producto:adaptador-apple-nfc}.'],
+        ['q' => '¿Cuánto vale un cargador de iPhone original?', 'a' => 'En Taptop Mobile el adaptador original de Apple está {precio:cargador-apple-original-iphone}, pagando por transferencia o consignación. El cargador genérico, que no es de Apple, está {precio:cargador-iphone-generico}.'],
+        ['q' => '¿El cargador genérico para iPhone es original de Apple?', 'a' => 'No. Es un cargador genérico para iPhone y no lo fabrica Apple. Si quieres el original, elige el {producto:cargador-apple-original-iphone}.'],
         ['q' => '¿El iPhone 17 Pro Max trae cargador?', 'a' => 'No. Trae un cable USB-C de 1 metro, pero el adaptador de corriente se compra aparte.'],
         ['q' => '¿Qué cargador necesita el iPhone 17 Pro Max para la carga rápida?', 'a' => 'Apple pide un adaptador de 40 W o más para llegar al 50 % en unos 20 minutos. Con uno de menor potencia carga igual, pero más despacio.'],
         ['q' => '¿Sirve un cargador que no sea de Apple?', 'a' => 'Sí, si cumple las normas de seguridad. Apple advierte que algunos adaptadores no las cumplen y que usarlos puede ser riesgoso, así que compra en una tienda que te dé garantía.'],
     ],
-    'products' => ['adaptador-apple-nfc', 'adaptador-apple-sin-nfc'],
+    'products' => ['cargador-apple-original-iphone', 'cargador-iphone-generico'],
     'related' => ['precio-iphone-17-pro-max-colombia', 'cual-es-el-mejor-iphone'],
 ];
