@@ -88,7 +88,7 @@ return [
     // 'csv_url': enlace de la pestaña "Web" publicada como CSV (Archivo > Compartir > Publicar en la web).
     // Sin enlace no se sincroniza nada. 'max_change': un precio que cambie más que esto no se aplica.
     'sheet_sync' => [
-        'csv_url' => '',
+        'csv_url' => 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNmlNqHjDM21jxVF3B_BpvMeNiywItgjCJ_AboxX05wmkOjnku0Ei27dBzIxH65k2nxvJxkhR_Rg97/pub?gid=797680235&single=true&output=csv',
         'max_change' => 0.15,
         'notify' => 'pedidos@taptopmobile.com',
     ],
