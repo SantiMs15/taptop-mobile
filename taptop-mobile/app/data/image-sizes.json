@@ -471,6 +471,39 @@
    },
    "w": 736
   },
+  "/assets/images/products/iphone-16-negro-camara.webp": {
+   "h": 1074,
+   "hash": "5da7924fd4d6",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-negro-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-negro-camara-800.webp"
+   },
+   "w": 1244
+  },
+  "/assets/images/products/iphone-16-negro-frontal.webp": {
+   "h": 1085,
+   "hash": "9ee261611a27",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-negro-frontal-480.webp"
+   },
+   "w": 568
+  },
+  "/assets/images/products/iphone-16-negro-trasera.webp": {
+   "h": 1086,
+   "hash": "3891f2d44aae",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-negro-trasera-480.webp"
+   },
+   "w": 560
+  },
+  "/assets/images/products/iphone-16-negro.webp": {
+   "h": 1044,
+   "hash": "ae16a318745a",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-negro-480.webp"
+   },
+   "w": 864
+  },
   "/assets/images/products/iphone-16-rosa-camara.webp": {
    "h": 1122,
    "hash": "f66919571f21",
