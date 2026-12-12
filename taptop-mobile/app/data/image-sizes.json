@@ -438,6 +438,39 @@
    },
    "w": 1406
   },
+  "/assets/images/products/iphone-16-blanco-camara.webp": {
+   "h": 1062,
+   "hash": "aaead8315e27",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-blanco-camara-480.webp",
+    "800": "/assets/images/sizes/products/iphone-16-blanco-camara-800.webp"
+   },
+   "w": 1240
+  },
+  "/assets/images/products/iphone-16-blanco-frontal.webp": {
+   "h": 1021,
+   "hash": "10516b236c7e",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-blanco-frontal-480.webp"
+   },
+   "w": 534
+  },
+  "/assets/images/products/iphone-16-blanco-trasera.webp": {
+   "h": 1059,
+   "hash": "4d3cb5814d24",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-blanco-trasera-480.webp"
+   },
+   "w": 562
+  },
+  "/assets/images/products/iphone-16-blanco.webp": {
+   "h": 887,
+   "hash": "1a9221ab2f3a",
+   "variants": {
+    "480": "/assets/images/sizes/products/iphone-16-blanco-480.webp"
+   },
+   "w": 736
+  },
   "/assets/images/products/iphone-16-rosa-camara.webp": {
    "h": 1122,
    "hash": "f66919571f21",

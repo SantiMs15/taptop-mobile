@@ -114,7 +114,7 @@
       "seo_intro": "El iPhone 16 tiene pantalla OLED de 6,1 pulgadas, chip A18, cámara Fusion de 48 MP y hasta 22 h de reproducción de video. Viene en 128 GB. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
         { "name": "Negro", "hex": "#3B3D40", "image": null },
-        { "name": "Blanco", "hex": "#F2F1EC", "image": null },
+        { "name": "Blanco", "hex": "#F2F1EC", "image": "/assets/images/products/iphone-16-blanco.webp" },
         { "name": "Rosa", "hex": "#F2B8CF", "image": "/assets/images/products/iphone-16-rosa.webp", "available": false },
         { "name": "Verde azulado", "hex": "#A6CFC8", "image": "/assets/images/products/iphone-16-verde-azulado.webp" },
         { "name": "Ultramarino", "hex": "#8C9BF2", "image": "/assets/images/products/iphone-16-ultramarino.webp" }
