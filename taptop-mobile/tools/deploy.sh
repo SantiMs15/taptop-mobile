@@ -45,7 +45,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 echo "1/4 Empaquetando..."
 tar --owner=0 --group=0 --numeric-owner --mode='u+rwX,go+rX,go-w' \
-    --exclude='app/logs/*' --exclude='app/backups/*' --exclude='app/config.local.php' \
+    --exclude='app/logs/*' --exclude='app/backups/*' --exclude='app/sync' --exclude='app/config.local.php' \
     --exclude='tools/dev-router.php' --exclude='tools/deploy.sh' \
     -czf "$WORK/release.tar.gz" app public_html tools
 
@@ -76,7 +76,7 @@ main() {
   echo "  Pruebas: $(echo "$out" | tail -n 1)"
 
   sync_dirs() {
-    rsync -rlptD --delete "$@" --exclude=/logs/ --exclude=/backups/ --exclude=/config.local.php .release/app/ app/
+    rsync -rlptD --delete "$@" --exclude=/logs/ --exclude=/backups/ --exclude=/sync/ --exclude=/config.local.php .release/app/ app/
     rsync -rlptD --delete "$@" --exclude=/.well-known/ .release/public_html/ public_html/
     rsync -rlptD --delete "$@" .release/tools/ tools/
   }

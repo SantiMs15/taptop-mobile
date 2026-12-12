@@ -18,6 +18,9 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/app/bootstrap.php';
 
+// Las pruebas usan products.json tal cual, sin los precios de la hoja (app/sync/).
+config_override('sheet_sync.overlay_file', '');
+
 use Taptop\Catalog\ProductPresenter;
 use Taptop\Catalog\ProductValidator;
 
@@ -214,7 +217,7 @@ $s12 = $bySlug['apple-watch-series-12'] ?? null;
 expect($s12 !== null && count($s12['variants']) === 2 && $s12['variants'][0]['sku'] === 'AW-S12-42-AL-OROCL-ARENA-SM-GPS' && $s12['variants'][1]['sku'] === 'AW-S12-42-AL-NEGRO-NEGRO-SM-GPS'
     && $s12['variants'][0]['price_cash'] === 1490000 && $s12['variants'][0]['price_gateway'] === 1540000, 'catálogo real: Series 12 con sus 2 configuraciones', $s12['variants'] ?? null);
 $u4 = $bySlug['apple-watch-ultra-4'] ?? null;
-expect($u4 !== null && ($u4['available'] ?? true) === false && count($u4['variants']) === 1 && $u4['variants'][0]['sku'] === 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL'
+expect($u4 !== null && count($u4['variants']) === 1 && $u4['variants'][0]['sku'] === 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL'
     && $u4['variants'][0]['price_cash'] === 3040000 && $u4['variants'][0]['price_gateway'] === 3140000
     && ($u4['variants'][0]['attrs']['Conectividad'] ?? null) === 'GPS + celular' && ($u4['variants'][0]['image'] ?? null) === '/assets/images/products/apple-watch-ultra-4-negro-negro.webp', 'catálogo real: Ultra 4 con su única configuración y su foto', $u4['variants'] ?? null);
 expect((new ProductPresenter('mark', true))->detail(product_repository()->findBySlug('apple-watch-ultra-4'))['slides'] === [], 'catálogo real: Ultra 4 sin sección En detalle');
@@ -894,6 +897,45 @@ $pgNone = (string) ob_get_clean();
 expect(!str_contains($pgNone, 'product-guide') && !str_contains($pgNone, 'FAQPage'), 'guía de producto: ficha sin archivo queda igual');
 config_override('product_guides_dir', APP_PATH . '/content/productos');
 expect(product_guide_errors() === [], 'guía de producto: todos los archivos reales validan', product_guide_errors());
+
+# Sincronización con la hoja de precios
+expect(sheet_parse_price('2850000') === 2850000 && sheet_parse_price('2.850.000') === 2850000 && sheet_parse_price('#N/A') === null
+    && sheet_parse_price('') === null && sheet_parse_price('0') === null && sheet_parse_price('12,5') === null, 'hoja: lee precios con y sin puntos y rechaza basura');
+$csv = "sku,fila_precios,precio_venta,precio_pasarela,disponible\nA1,x,100000,104000,Sí\nB2,y,#N/A,#N/A,#N/A\nA1,z,1,2,No\nC3,w,200000,207000,no\n";
+$parsed = parse_sheet_csv($csv);
+expect(array_keys($parsed['rows']) === ['A1', 'C3'] && $parsed['rows']['A1'] === ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => true]
+    && $parsed['rows']['C3']['available'] === false && count($parsed['errors']) === 2, 'hoja: CSV con fila #N/A y SKU repetido', $parsed);
+expect(parse_sheet_csv("sku,precio_venta\nA1,1")['rows'] === [] && parse_sheet_csv("sku,precio_venta\nA1,1")['errors'] !== [], 'hoja: sin columnas obligatorias no lee nada');
+
+$base = ['products' => [
+    ['slug' => 'p', 'name' => 'P', 'variants' => [
+        ['sku' => 'A1', 'price_cash' => 100000, 'price_gateway' => 104000],
+        ['sku' => 'B2', 'price_cash' => 200000, 'price_gateway' => 207000, 'available' => false],
+    ]],
+]];
+$applied = apply_sheet_overlay($base, ['A1' => ['price_cash' => 110000, 'price_gateway' => 114000, 'available' => false]]);
+expect($applied['products'][0]['variants'][0] === ['sku' => 'A1', 'price_cash' => 110000, 'price_gateway' => 114000, 'available' => false]
+    && $applied['products'][0]['variants'][1] === $base['products'][0]['variants'][1], 'hoja: aplica precio y disponibilidad solo al SKU de la hoja');
+
+$plan = sheet_sync_plan($base, [], [
+    'A1' => ['price_cash' => 105000, 'price_gateway' => 109000, 'available' => true],
+    'B2' => ['price_cash' => 200000, 'price_gateway' => 207000, 'available' => true],
+    'ZZ' => ['price_cash' => 1000, 'price_gateway' => 1100, 'available' => true],
+], 0.15);
+expect($plan['abort'] === null && isset($plan['overlay']['A1'], $plan['overlay']['B2']) && !isset($plan['overlay']['ZZ'])
+    && count($plan['changes']) === 2 && count($plan['warnings']) === 1, 'hoja: cambio chico y disponibilidad se aplican; SKU desconocido avisa', $plan);
+$plan = sheet_sync_plan($base, [], ['A1' => ['price_cash' => 10000, 'price_gateway' => 10400, 'available' => true]], 0.15);
+expect(!isset($plan['overlay']['A1']) && $plan['changes'] === [] && str_contains($plan['warnings'][0] ?? '', 'permitido'), 'hoja: un precio que salta más del 15 % no se aplica', $plan);
+$plan = sheet_sync_plan($base, [], ['A1' => ['price_cash' => 105000, 'price_gateway' => 100000, 'available' => true]], 0.15);
+expect(!isset($plan['overlay']['A1']) && str_contains($plan['warnings'][0] ?? '', 'pasarela'), 'hoja: pasarela menor que contado no se aplica', $plan);
+$current = ['A1' => ['price_cash' => 101000, 'price_gateway' => 105000, 'available' => true]];
+$plan = sheet_sync_plan($base, $current, ['B2' => ['price_cash' => 200000, 'price_gateway' => 207000, 'available' => true]], 0.15);
+expect(($plan['overlay']['A1'] ?? null) === $current['A1'] && str_contains(implode(' ', $plan['warnings']), 'ya no aparece'), 'hoja: SKU que sale de la hoja conserva su último valor', $plan);
+$plan = sheet_sync_plan($base, [], ['A1' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => false]], 0.15);
+expect($plan['abort'] !== null, 'hoja: todo agotado de golpe se toma como error y no se aplica');
+expect(sheet_sync_plan($base, [], [], 0.15)['abort'] !== null, 'hoja: hoja vacía no se aplica');
+expect(sheet_sync_email(['ok' => true, 'changes' => [], 'warnings' => [], 'error' => null, 'written' => false]) === null
+    && str_contains(sheet_sync_email(['ok' => false, 'changes' => [], 'warnings' => [], 'error' => 'x', 'written' => false])['subject'], 'FALLÓ'), 'hoja: correo solo si hay algo que contar');
 
 
 echo "\n{$passed} pasaron, {$failed} fallaron\n";

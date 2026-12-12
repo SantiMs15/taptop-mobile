@@ -20,6 +20,7 @@ final class JsonProductRepository implements ProductRepository
         private readonly string $catalogFile,
         private readonly string $specsFile,
         private readonly ProductValidator $validator,
+        private readonly ?string $overlayFile = null,
     ) {
     }
 
@@ -67,6 +68,8 @@ final class JsonProductRepository implements ProductRepository
         if ($catalog === null) {
             return $this->products;
         }
+        // Precios y disponibilidad de la hoja de Santi (tools/sync-sheet.php) encima de products.json.
+        $catalog = apply_sheet_overlay($catalog, load_sheet_overlay($this->overlayFile));
 
         $report = $this->validator->validateCatalog($catalog);
         $messages = ['errors' => $report['errors'], 'warnings' => $report['warnings']];
@@ -105,7 +108,8 @@ final class JsonProductRepository implements ProductRepository
         if ($messages['errors'] === [] && $messages['warnings'] === []) {
             return;
         }
-        $stamp = md5((string) @filemtime($this->catalogFile) . '|' . (string) @filemtime($this->specsFile));
+        $stamp = md5((string) @filemtime($this->catalogFile) . '|' . (string) @filemtime($this->specsFile)
+            . '|' . ($this->overlayFile !== null ? (string) @filemtime($this->overlayFile) : ''));
         $marker = APP_PATH . '/logs/.catalog-' . $stamp;
         if (is_file($marker)) {
             return;

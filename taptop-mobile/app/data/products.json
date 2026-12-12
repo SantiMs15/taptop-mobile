@@ -126,7 +126,6 @@
     {
       "slug": "samsung-galaxy-z-flip8",
       "brand": "samsung",
-      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy Z Flip8",
       "seo_description": "Compra el Samsung Galaxy Z Flip8 original {precio}: celular plegable de gama alta, 512 GB y pantalla de 6,9 pulgadas. Garantía y envío a toda Colombia.",
@@ -138,7 +137,7 @@
         { "name": "Menta", "hex": "#BFE2CF", "image": "/assets/images/products/samsung-galaxy-z-flip8-menta.webp" }
       ],
       "variants": [
-        { "sku": "SGZFLIP8-512", "storage": "512 GB", "color": null, "price_cash": 3800000, "price_gateway": 3925000 }
+        { "sku": "SGZFLIP8-512", "storage": "512 GB", "color": null, "price_cash": 3800000, "price_gateway": 3925000, "available": false }
       ]
     },
     {
@@ -180,7 +179,6 @@
     {
       "slug": "macbook-neo",
       "brand": "apple",
-      "available": false,
       "category": "mac",
       "name": "MacBook Neo",
       "seo_title": "MacBook Neo de 512 GB: precio en Colombia",
@@ -188,7 +186,7 @@
       "seo_intro": "El MacBook Neo viene con 512 GB de almacenamiento. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [ { "name": "Amarillo cítrico", "hex": "#DEDE82", "image": "/assets/images/products/macbook-neo-amarillo-citrico.webp" }, { "name": "Índigo", "hex": "#48546E", "image": "/assets/images/products/macbook-neo-indigo.webp" } ],
       "variants": [
-        { "sku": "MBNEO-512", "storage": "512 GB", "color": null, "price_cash": 3100000, "price_gateway": 3202000 }
+        { "sku": "MBNEO-512", "storage": "512 GB", "color": null, "price_cash": 3100000, "price_gateway": 3202000, "available": false }
       ]
     },
     {
@@ -218,14 +216,13 @@
     {
       "slug": "mac-mini-m4-pro",
       "brand": "apple",
-      "available": false,
       "category": "mac",
       "name": "Mac mini M4 Pro",
       "seo_description": "Compra el Mac mini con chip M4 Pro original {precio}: 24 GB de memoria, 512 GB y tres puertos Thunderbolt 5. Con garantía y envío a toda Colombia.",
       "seo_intro": "El Mac mini M4 Pro mide 12,7 × 12,7 cm y trae chip M4 Pro con CPU de 12 núcleos y GPU de 16 núcleos, 24 GB de memoria y 512 GB. Tiene tres puertos Thunderbolt 5, HDMI y Ethernet Gigabit. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [ { "name": "Plata", "hex": "#E3E4E6", "image": "/assets/images/products/mac-mini-m4-pro-plata.webp" } ],
       "variants": [
-        { "sku": "MACMINI-M4PRO-24-512", "storage": "24 GB / 512 GB", "color": null, "price_cash": 5750000, "price_gateway": 5939000 }
+        { "sku": "MACMINI-M4PRO-24-512", "storage": "24 GB / 512 GB", "color": null, "price_cash": 5750000, "price_gateway": 5939000, "available": false }
       ]
     },
     {
@@ -244,7 +241,6 @@
     {
       "slug": "ipad-pro-11-m5",
       "brand": "apple",
-      "available": false,
       "category": "ipad",
       "name": "iPad Pro 11\" (M5)",
       "seo_title": "Apple iPad Pro 11 pulgadas M5: precio en Colombia",
@@ -255,13 +251,12 @@
         { "name": "Plata", "hex": "#DFE0E2", "image": null, "available": false }
       ],
       "variants": [
-        { "sku": "IPADP11-M5-256", "storage": "256 GB", "color": null, "price_cash": 3900000, "price_gateway": 4028000 }
+        { "sku": "IPADP11-M5-256", "storage": "256 GB", "color": null, "price_cash": 3900000, "price_gateway": 4028000, "available": false }
       ]
     },
     {
       "slug": "ipad-air-11-m4",
       "brand": "apple",
-      "available": false,
       "category": "ipad",
       "name": "iPad Air 11\" (M4)",
       "seo_title": "iPad Air 11 pulgadas M4: precio en Colombia",
@@ -274,13 +269,12 @@
         { "name": "Blanco estelar", "hex": "#EDE7DC", "image": "/assets/images/products/ipad-air-11-m4-blanco-estelar.webp", "available": false }
       ],
       "variants": [
-        { "sku": "IPADA11-M4-128", "storage": "128 GB", "color": null, "price_cash": 2500000, "price_gateway": 2583000 }
+        { "sku": "IPADA11-M4-128", "storage": "128 GB", "color": null, "price_cash": 2500000, "price_gateway": 2583000, "available": false }
       ]
     },
     {
       "slug": "ipad-a16",
       "brand": "apple",
-      "available": false,
       "category": "ipad",
       "name": "iPad 11 Chip A16",
       "seo_title": "iPad 11 con chip A16: precio en Colombia",
@@ -293,13 +287,12 @@
         { "name": "Plata", "hex": "#E2E3E5", "image": null, "available": false }
       ],
       "variants": [
-        { "sku": "IPADA16-128", "storage": "128 GB", "color": null, "price_cash": 1890000, "price_gateway": 1953000 }
+        { "sku": "IPADA16-128", "storage": "128 GB", "color": null, "price_cash": 1890000, "price_gateway": 1953000, "available": false }
       ]
     },
     {
       "slug": "apple-watch-ultra-4",
       "brand": "apple",
-      "available": false,
       "category": "relojes",
       "name": "Apple Watch Ultra 4",
       "seo_title": "Apple Watch Ultra 4 de 49 mm: precio en Colombia",
@@ -317,13 +310,12 @@
         { "name": "Tamaño de la banda", "values": ["S/M", "M/L"] }
       ],
       "variants": [
-        { "sku": "AW-U4-49-TI-NEGRO-NEGRO-SM-CEL", "image": "/assets/images/products/apple-watch-ultra-4-negro-negro.webp", "attrs": { "Acabado de la caja": "Negro", "Color de la correa": "Negro", "Material de la caja": "Titanio", "Tamaño de la caja": "49 mm", "Conectividad": "GPS + celular", "Tamaño de la banda": "S/M" }, "price_cash": 3040000, "price_gateway": 3140000 }
+        { "sku": "AW-U4-49-TI-NEGRO-NEGRO-SM-CEL", "image": "/assets/images/products/apple-watch-ultra-4-negro-negro.webp", "attrs": { "Acabado de la caja": "Negro", "Color de la correa": "Negro", "Material de la caja": "Titanio", "Tamaño de la caja": "49 mm", "Conectividad": "GPS + celular", "Tamaño de la banda": "S/M" }, "price_cash": 3040000, "price_gateway": 3140000, "available": false }
       ]
     },
     {
       "slug": "apple-watch-series-12",
       "brand": "apple",
-      "available": false,
       "category": "relojes",
       "name": "Apple Watch Series 12",
       "seo_description": "Apple Watch Series 12 original {precio}: caja de 42 o 46 mm, hasta 24 h de batería y resistente al agua hasta 50 m. Garantía y envío a toda Colombia.",
@@ -339,8 +331,8 @@
         { "name": "Tamaño de la banda", "values": ["S/M", "M/L"] }
       ],
       "variants": [
-        { "sku": "AW-S12-42-AL-OROCL-ARENA-SM-GPS", "image": "/assets/images/products/apple-watch-series-12-oro-claro-arena.webp", "attrs": { "Acabado de la caja": "Oro claro", "Color de la correa": "Arena", "Material de la caja": "Aluminio", "Tamaño de la caja": "42 mm", "Conectividad": "GPS", "Tamaño de la banda": "S/M" }, "price_cash": 1490000, "price_gateway": 1540000 },
-        { "sku": "AW-S12-42-AL-NEGRO-NEGRO-SM-GPS", "image": "/assets/images/products/apple-watch-series-12-negro-negro.webp", "attrs": { "Acabado de la caja": "Negro", "Color de la correa": "Negro", "Material de la caja": "Aluminio", "Tamaño de la caja": "42 mm", "Conectividad": "GPS", "Tamaño de la banda": "S/M" }, "price_cash": 1490000, "price_gateway": 1540000 }
+        { "sku": "AW-S12-42-AL-OROCL-ARENA-SM-GPS", "image": "/assets/images/products/apple-watch-series-12-oro-claro-arena.webp", "attrs": { "Acabado de la caja": "Oro claro", "Color de la correa": "Arena", "Material de la caja": "Aluminio", "Tamaño de la caja": "42 mm", "Conectividad": "GPS", "Tamaño de la banda": "S/M" }, "price_cash": 1490000, "price_gateway": 1540000, "available": false },
+        { "sku": "AW-S12-42-AL-NEGRO-NEGRO-SM-GPS", "image": "/assets/images/products/apple-watch-series-12-negro-negro.webp", "attrs": { "Acabado de la caja": "Negro", "Color de la correa": "Negro", "Material de la caja": "Aluminio", "Tamaño de la caja": "42 mm", "Conectividad": "GPS", "Tamaño de la banda": "S/M" }, "price_cash": 1490000, "price_gateway": 1540000, "available": false }
       ]
     },
     {
@@ -352,18 +344,16 @@
       "seo_description": "Compra los AirPods Pro 3 originales {precio}: cancelación activa de ruido, chip H2 y hasta 8 h por carga. Con garantía y envío a toda Colombia.",
       "seo_intro": "Los AirPods Pro 3 tienen chip H2, cancelación activa de ruido, modo Transparencia y sensor de ritmo cardíaco. Duran hasta 8 h por carga con cancelación de ruido y hasta 24 h con el estuche, que carga por USB-C, MagSafe o Qi. Son originales, con garantía directa y envío a toda Colombia.",
       "article": "los",
-      "available": false,
       "colors": [
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-pro-3-blanco.webp" }
       ],
       "variants": [
-        { "sku": "APP3", "storage": null, "color": null, "price_cash": 750000, "price_gateway": 776000 }
+        { "sku": "APP3", "storage": null, "color": null, "price_cash": 750000, "price_gateway": 776000, "available": false }
       ]
     },
     {
       "slug": "airpods-4-cancelacion-activa-de-ruido",
       "brand": "apple",
-      "available": false,
       "category": "airpods",
       "name": "AirPods 4 con cancelación activa de ruido",
       "seo_title": "AirPods 4 con cancelación de ruido: precio en Colombia",
@@ -374,13 +364,12 @@
         { "name": "Blanco", "hex": "#F5F5F7", "image": "/assets/images/products/airpods-4-cancelacion-activa-de-ruido-blanco.webp" }
       ],
       "variants": [
-        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 560000, "price_gateway": 580000 }
+        { "sku": "AP4-ANC", "storage": null, "color": null, "price_cash": 560000, "price_gateway": 580000, "available": false }
       ]
     },
     {
       "slug": "apple-pencil-pro",
       "brand": "apple",
-      "available": false,
       "category": "accesorios",
       "name": "Apple Pencil Pro",
       "seo_title": "Apple Pencil Pro original: precio en Colombia",
@@ -388,7 +377,7 @@
       "seo_intro": "El Apple Pencil Pro se aprieta para abrir la paleta de herramientas, gira el trazo con su giroscopio y tiene respuesta háptica. Funciona con iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro y A20 Pro). Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
-        { "sku": "APL-PENCIL-PRO", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000 }
+        { "sku": "APL-PENCIL-PRO", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000, "available": false }
       ]
     },
     {

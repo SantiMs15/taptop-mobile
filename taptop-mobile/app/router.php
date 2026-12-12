@@ -441,7 +441,11 @@ function page_robots(): void
 function page_sitemap(): void
 {
     $catalogFile = APP_PATH . '/data/products.json';
-    $lastmod = date('Y-m-d', is_file($catalogFile) ? (int) filemtime($catalogFile) : time());
+    $overlayFile = sheet_overlay_file();
+    $lastmod = date('Y-m-d', max(
+        is_file($catalogFile) ? (int) filemtime($catalogFile) : time(),
+        $overlayFile !== null && is_file($overlayFile) ? (int) filemtime($overlayFile) : 0
+    ));
     $paths = ['/', '/productos'];
     foreach (nav_category_keys() as $key) {
         $paths[] = category_url($key);

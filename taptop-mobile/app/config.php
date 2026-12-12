@@ -84,6 +84,14 @@ return [
     // Aviso interno cuando un pago queda aprobado. 'username' y 'password' van SOLO en
     // config.local.php (no va a Git). 'transport' => 'file' guarda los .eml en app/logs/mail/.
     'orders_email' => 'pedidos@taptopmobile.com',
+    // --- Hoja de precios (tools/sync-sheet.php, cron 11:30 p. m.) ----------------------
+    // 'csv_url': enlace de la pestaña "Web" publicada como CSV (Archivo > Compartir > Publicar en la web).
+    // Sin enlace no se sincroniza nada. 'max_change': un precio que cambie más que esto no se aplica.
+    'sheet_sync' => [
+        'csv_url' => '',
+        'max_change' => 0.15,
+        'notify' => 'pedidos@taptopmobile.com',
+    ],
     'mail' => [
         'transport' => 'smtp',
         'host' => 'smtp.hostinger.com',

@@ -625,7 +625,8 @@ function product_repository(?ProductRepository $replace = null): ProductReposito
             'json' => new JsonProductRepository(
                 dev_catalog_file() ?? APP_PATH . '/data/products.json',
                 APP_PATH . '/data/specs.json',
-                $validator
+                $validator,
+                dev_catalog_file() === null ? sheet_overlay_file() : null
             ),
             default => throw new RuntimeException('Fuente de catálogo no soportada: ' . (string) config('catalog_source')),
         };

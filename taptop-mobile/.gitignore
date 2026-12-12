@@ -3,6 +3,9 @@ app/config.local.php
 app/backups/*
 !app/backups/.gitkeep
 
+# Precios de la hoja (los escribe tools/sync-sheet.php en el servidor)
+app/sync/
+
 # Registros
 app/logs/*
 !app/logs/.gitkeep
