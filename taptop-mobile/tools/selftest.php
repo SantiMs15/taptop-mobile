@@ -967,6 +967,21 @@ $plan = sheet_sync_plan($colorBase, ['Q1-NEGRO' => ['sku' => 'Q1', 'color' => 'N
 expect(($plan['overlay']['Q1-NEGRO']['available'] ?? null) === false && str_contains(implode(' ', $plan['warnings']), 'Q 128 GB Negro'),
     'hoja: fila por color que sale de la hoja conserva su último valor', $plan);
 
+// Sin fila general: el precio sale de las filas por color y la variante queda disponible si algún color lo está.
+$plan = sheet_sync_plan($colorBase, [], [
+    'Q1-NEGRO' => ['price_cash' => 105000, 'price_gateway' => 109000, 'available' => false],
+    'Q1-ROSA' => ['price_cash' => 105000, 'price_gateway' => 109000, 'available' => true],
+], 0.15);
+expect($plan['abort'] === null && ($plan['overlay']['Q1'] ?? null) === ['price_cash' => 105000, 'price_gateway' => 109000, 'available' => true]
+    && ($plan['overlay']['Q1-NEGRO']['available'] ?? null) === false && !str_contains(implode(' ', $plan['warnings']), 'ya no aparece'),
+    'hoja: solo filas por color, el precio de la variante sale de ellas', $plan);
+$plan = sheet_sync_plan($colorBase, [], [
+    'Q1-NEGRO' => ['price_cash' => 105000, 'price_gateway' => 109000, 'available' => false],
+    'Q1-ROSA' => ['price_cash' => 106000, 'price_gateway' => 110000, 'available' => true],
+], 0.15);
+expect(($plan['overlay']['Q1']['price_cash'] ?? null) === 100000 && ($plan['overlay']['Q1']['available'] ?? null) === true
+    && str_contains(implode(' ', $plan['warnings']), 'precios distintos'), 'hoja: colores con precios distintos dejan el precio actual y avisan', $plan);
+
 $realCatalog = load_json_file(APP_PATH . '/data/products.json');
 $ip16 = null;
 foreach ($realCatalog['products'] as $pi => $p) {

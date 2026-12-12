@@ -250,6 +250,28 @@ function sheet_sync_plan(array $base, array $current, array $sheetRows, float $m
         return ['overlay' => $current, 'changes' => [], 'warnings' => [], 'abort' => 'La hoja marca TODO como no disponible. Parece un error de la hoja; no se aplicó nada.'];
     }
 
+    // Variantes que en la hoja solo tienen filas por color: su precio sale de esas filas (deben
+    // coincidir) y quedan disponibles si al menos un color lo está.
+    $byBase = [];
+    foreach ($sheetRows as $sku => $row) {
+        if (isset($colorKeys[$sku]) && !isset($catalogSkus[$sku])) {
+            $byBase[$colorKeys[$sku]['sku']][] = $row;
+        }
+    }
+    foreach ($byBase as $baseSku => $rows) {
+        if (isset($sheetRows[$baseSku])) {
+            continue;
+        }
+        $prices = array_unique(array_map(static fn (array $r): string => $r['price_cash'] . '|' . $r['price_gateway'], $rows));
+        $anyColor = in_array(true, array_column($rows, 'available'), true);
+        if (count($prices) > 1) {
+            $warnings[] = ($effective[$baseSku]['name'] ?? $baseSku) . ': los colores tienen precios distintos en la hoja. En la web todos los colores de esta capacidad comparten precio, así que se deja el precio actual (pide separar el color).';
+            $sheetRows[$baseSku] = ['price_cash' => $effective[$baseSku]['price_cash'], 'price_gateway' => $effective[$baseSku]['price_gateway'], 'available' => $anyColor];
+            continue;
+        }
+        $sheetRows[$baseSku] = ['price_cash' => $rows[0]['price_cash'], 'price_gateway' => $rows[0]['price_gateway'], 'available' => $anyColor];
+    }
+
     foreach ($sheetRows as $sku => $row) {
         if (isset($colorKeys[$sku]) && !isset($catalogSkus[$sku])) {
             // Fila por color: solo cuenta "disponible".

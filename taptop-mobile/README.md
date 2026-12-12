@@ -118,14 +118,21 @@ correo cuando hay cambios, avisos o errores.
 | `php tools/sync-sheet.php --dry-run` | Muestra qué cambiaría, sin guardar ni enviar correo |
 | `php tools/sync-sheet.php --csv=archivo.csv` | Prueba con un CSV local |
 
-**Disponibilidad por color.** Bajo el título "DISPONIBILIDAD POR COLOR" de la pestaña Web hay una
-fila por color con SKU `{sku}-{COLOR}` (por ejemplo `IP16-128-ROSA`), el mismo id que usa el feed de
-Merchant. De esas filas solo cuenta `disponible`, que se escribe a mano (celdas amarillas, lista Sí/No).
-Un color se vende solo si su fila dice Sí **y** la fila de su producto también. Estas filas mandan
-sobre el `available` del color en `products.json`. Las del 17 Pro Max eSIM naranja y azul traen
-fórmula, porque Precios tiene filas propias para esos colores. Solo existen para variantes sin
-color propio que cubren 2 o más colores (`sheet_color_index()` en `app/helpers/sheet-sync.php`).
-Si se agrega un color o una variante, hay que agregar también su fila.
+**Una fila por producto individual (desde el 2026-12-12).** En las pestañas por categoría (iPhone, iPad,
+Mac, Samsung) cada color es su propia fila, con su costo y su casilla "Disponible" (por ejemplo
+"iPhone 16 128 Negro"). Precios copia esas filas, y la pestaña Web tiene una fila por SKU individual
+que lee precio y disponibilidad de Precios con fórmulas. No hay nada que escribir en Web.
+
+- Los colores de una variante sin color propio usan el SKU `{sku}-{COLOR}` (por ejemplo `IP16-128-ROSA`),
+  el mismo id del feed de Merchant (`sheet_color_index()` en `app/helpers/sheet-sync.php`).
+- Esa variante (`IP16-128`) ya no tiene fila propia: toma el precio de sus colores y queda disponible
+  si alguno lo está. Cada color se vende solo si su fila dice Sí (manda sobre el `available` del color
+  en `products.json`).
+- En la web todos los colores de una misma capacidad comparten precio. Si en la hoja un color queda con
+  otro precio, la sincronización deja el precio actual y avisa: hay que separar ese color como variante
+  propia en `products.json`, como el Borgoña (`IP18P-256-BUR`).
+- Color o variante nuevos: fila en la pestaña de su categoría, en Precios y en Web.
+- Respaldo de la hoja antes de este cambio: "Respaldo lista de precios Taptop 2026-12-12" en Drive.
 
 **Producto nuevo:** se crea a mano en `products.json` (fotos, fichas, variantes con su SKU) y se
 agrega una fila con ese SKU en la pestaña Web de la hoja. Sin esa fila, el producto queda con lo
