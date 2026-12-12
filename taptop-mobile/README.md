@@ -88,15 +88,53 @@ Mientras `site_url` sea `*.hostingersite.com`, todo sale con `noindex` (meta, ca
 Si `environment` es `'production'` y faltan razón social, NIT, correo u horario, el sitio responde
 "Sitio en configuración" a propósito.
 
-## Editar el catálogo en la Etapa 0
+## Precios y disponibilidad: los manda la hoja de Santi
 
-Los precios viven en `app/data/products.json`, un producto por bloque y los precios en cada variante:
+Desde el 2026-12-12, los precios y el "Disponible" de la web salen de la hoja de precios de Google.
+Para cambiar un precio o agotar un producto **se edita la hoja, no `products.json`**.
+
+**El ciclo diario (hora Colombia):**
+
+1. Durante el día, Santi cambia la pestaña **Precios** de la hoja.
+2. La pestaña **Web** la traduce a una fila por SKU con fórmulas: `sku | fila_precios | precio_venta |
+   precio_pasarela | disponible`. Está publicada como CSV (Archivo → Compartir → Publicar en la web,
+   solo esa pestaña). El enlace está en `sheet_sync.csv_url` de `app/config.php`.
+3. **11:30 p. m.**: un cron de hPanel (04:30 UTC, tipo Personalizado) corre
+   `tools/sync-sheet.php`. Este descarga el CSV y guarda `app/sync/sheet-prices.json`, que se aplica
+   encima de `products.json`. El registro queda en `app/logs/sync-sheet.log`.
+4. **12:00 a. m.**: Google Merchant Center descarga `/feeds/google-merchant.xml` con los datos ya
+   actualizados.
+
+**Protecciones.** Un cambio no se aplica, y llega un aviso a pedidos@, si el precio salta más del 15 %
+(`sheet_sync.max_change`), si el precio de pasarela es menor que el de contado o si el SKU no existe
+en `products.json`. Tampoco se aplica nada si la hoja llega vacía o con todo en "No". Solo se envía
+correo cuando hay cambios, avisos o errores.
+
+**Comandos** (en el servidor, con `/opt/alt/php83/usr/bin/php`):
+
+| Comando | Para qué |
+|---|---|
+| `php tools/sync-sheet.php` | Sincroniza ya, sin esperar a la noche |
+| `php tools/sync-sheet.php --dry-run` | Muestra qué cambiaría, sin guardar ni enviar correo |
+| `php tools/sync-sheet.php --csv=archivo.csv` | Prueba con un CSV local |
+
+**Producto nuevo:** se crea a mano en `products.json` (fotos, fichas, variantes con su SKU) y se
+agrega una fila con ese SKU en la pestaña Web de la hoja. Sin esa fila, el producto queda con lo
+que diga `products.json`.
+
+`app/sync/` no está en Git y `deploy.sh` no lo toca, así que un deploy no borra lo sincronizado.
+
+## Editar el catálogo
+
+Los productos viven en `app/data/products.json`, un producto por bloque y los precios en cada variante.
+Para los SKU que están en la pestaña Web de la hoja, el precio y la disponibilidad de este archivo
+son solo el respaldo: la hoja los sobrescribe cada noche.
 
 - `price_cash` (consignación o transferencia) y `price_gateway` (tarjeta o pasarela): enteros en COP,
   **sin puntos ni signos** (`4650000`, no `"4.650.000"`).
 - Un color con precio propio (como Borgoña) es una variante con `"color": "Borgoña"`.
-- Agotado: `"available": false` en el producto, en un color o en una variante. Cómo se muestra lo
-  decide `sold_out_display` en `config.php` (`mark`, `hide` o `show`).
+- Agotado: `"available": false` en un color o en una variante. Cómo se muestra lo decide
+  `sold_out_display` en `config.php` (`mark`, `hide` o `show`).
 - Fotos propias: la principal de cada color va en `colors[].image` y las de los slides en
   `specs.json` (`"images": {"Color": ruta}`). Nombre SEO: `{slug}-{color en español}[-{toma}].webp`,
   en minúsculas, con guiones y sin tildes ni ñ. Tomas: `trasera`, `frontal`, `camara`, `lateral`,
@@ -122,6 +160,7 @@ Las fichas técnicas (borrador para revisión del cliente) están en `app/data/s
 | `php tools/preflight.php` | Lista de la Etapa 1: qué falta para el lanzamiento público |
 | `php tools/build-assets.php` | Minifica CSS y JS (se sirven solos si son más nuevos que el original) |
 | `bash tools/deploy.sh` | Sube a Hostinger por SSH con pruebas y respaldo (ver "Subir a Hostinger") |
+| `php tools/sync-sheet.php` | Trae precios y disponibilidad de la hoja (ver "Precios y disponibilidad") |
 
 ## Lo que viene (no construido)
 
