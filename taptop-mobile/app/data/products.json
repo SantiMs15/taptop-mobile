@@ -23,9 +23,9 @@
         { "sku": "IP18PM-256-BLK", "storage": "256 GB", "color": "Negro", "price_cash": 5050000, "price_gateway": 5216000 },
         { "sku": "IP18PM-256-PLA", "storage": "256 GB", "color": "Plata", "price_cash": 5050000, "price_gateway": 5216000 },
         { "sku": "IP18PM-256-GLA", "storage": "256 GB", "color": "Glaciar", "price_cash": 5100000, "price_gateway": 5267000 },
-        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5100000, "price_gateway": 5267000, "available": false },
-        { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5850000, "price_gateway": 6042000 },
-        { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5850000, "price_gateway": 6042000 },
+        { "sku": "IP18PM-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 5150000, "price_gateway": 5319000 },
+        { "sku": "IP18PM-512", "storage": "512 GB", "color": null, "price_cash": 5850000, "price_gateway": 6042000, "available": false },
+        { "sku": "IP18PM-512-BUR", "storage": "512 GB", "color": "Borgoña", "price_cash": 5850000, "price_gateway": 6042000, "available": false },
         { "sku": "IP18PM-1TB", "storage": "1 TB", "color": null, "price_cash": 7000000, "price_gateway": 7229000 }
       ]
     },
@@ -45,7 +45,7 @@
       ],
       "variants": [
         { "sku": "IP18P-256", "storage": "256 GB", "color": null, "price_cash": 4850000, "price_gateway": 5009000 },
-        { "sku": "IP18P-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 4500000, "price_gateway": 4648000, "available": false }
+        { "sku": "IP18P-256-BUR", "storage": "256 GB", "color": "Borgoña", "price_cash": 4850000, "price_gateway": 5009000 }
       ]
     },
     {
@@ -61,7 +61,7 @@
         { "name": "Cielo nocturno", "hex": "#26303D", "image": "/assets/images/products/iphone-duo-cielo-nocturno.webp" }
       ],
       "variants": [
-        { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 7950000, "price_gateway": 8210000, "available": false },
+        { "sku": "IPDUO-256", "storage": "256 GB", "color": null, "price_cash": 8100000, "price_gateway": 8365000 },
         { "sku": "IPDUO-512", "storage": "512 GB", "color": null, "price_cash": 8950000, "price_gateway": 9243000 }
       ]
     },
@@ -80,7 +80,7 @@
       ],
       "variants": [
         { "sku": "IP17PM-256-ESIM", "storage": "256 GB", "note": "eSIM", "color": null, "price_cash": 4500000, "price_gateway": 4648000, "available": false },
-        { "sku": "IP17PM-256-ESIM-PLA", "storage": "256 GB", "note": "eSIM", "color": "Plata", "price_cash": 4670000, "price_gateway": 4823000 },
+        { "sku": "IP17PM-256-ESIM-PLA", "storage": "256 GB", "note": "eSIM", "color": "Plata", "price_cash": 4670000, "price_gateway": 4823000, "available": false },
         { "sku": "IP17PM-256-SIM", "storage": "256 GB", "note": "SIM física", "color": null, "price_cash": 4400000, "price_gateway": 4545000, "available": false },
         { "sku": "IP17PM-256-SIM-PLA", "storage": "256 GB", "note": "SIM física", "color": "Plata", "price_cash": 4400000, "price_gateway": 4545000, "available": false }
       ]
@@ -113,9 +113,9 @@
       "seo_description": "Compra el iPhone 16 original de 128 GB {precio}: pantalla de 6,1 pulgadas, chip A18 y cámara Fusion de 48 MP. Con garantía y envío a toda Colombia.",
       "seo_intro": "El iPhone 16 tiene pantalla OLED de 6,1 pulgadas, chip A18, cámara Fusion de 48 MP y hasta 22 h de reproducción de video. Viene en 128 GB. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
-        { "name": "Negro", "hex": "#3B3D40", "image": null, "available": false },
-        { "name": "Blanco", "hex": "#F2F1EC", "image": null, "available": false },
-        { "name": "Rosa", "hex": "#F2B8CF", "image": "/assets/images/products/iphone-16-rosa.webp" },
+        { "name": "Negro", "hex": "#3B3D40", "image": null },
+        { "name": "Blanco", "hex": "#F2F1EC", "image": null },
+        { "name": "Rosa", "hex": "#F2B8CF", "image": "/assets/images/products/iphone-16-rosa.webp", "available": false },
         { "name": "Verde azulado", "hex": "#A6CFC8", "image": "/assets/images/products/iphone-16-verde-azulado.webp" },
         { "name": "Ultramarino", "hex": "#8C9BF2", "image": "/assets/images/products/iphone-16-ultramarino.webp" }
       ],
@@ -162,7 +162,6 @@
     {
       "slug": "samsung-galaxy-s25-ultra",
       "brand": "samsung",
-      "available": false,
       "category": "samsung",
       "name": "Samsung Galaxy S25 Ultra",
       "seo_description": "Compra el Samsung Galaxy S25 Ultra original {precio}: celular de gama alta con S Pen y cámara de 200 MP. Con garantía y envío a toda Colombia.",
@@ -175,7 +174,7 @@
       ],
       "variants": [
         { "sku": "SGS25U-256", "storage": "256 GB", "color": null, "price_cash": 2900000, "price_gateway": 2996000, "available": false },
-        { "sku": "SGS25U-512", "storage": "512 GB", "color": null, "price_cash": 3300000, "price_gateway": 3409000 }
+        { "sku": "SGS25U-512", "storage": "512 GB", "color": null, "price_cash": 3350000, "price_gateway": 3460000 }
       ]
     },
     {
@@ -364,6 +363,7 @@
     {
       "slug": "airpods-4-cancelacion-activa-de-ruido",
       "brand": "apple",
+      "available": false,
       "category": "airpods",
       "name": "AirPods 4 con cancelación activa de ruido",
       "seo_title": "AirPods 4 con cancelación de ruido: precio en Colombia",
