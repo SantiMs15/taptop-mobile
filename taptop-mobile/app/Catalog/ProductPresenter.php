@@ -105,7 +105,9 @@ final class ProductPresenter
                     continue;
                 }
                 $available = $mode === 'show'
-                    || ($product['available'] && ($color['available'] ?? true) && $variant['available']);
+                    || ($product['available'] && $variant['available']
+                        // La fila SKU-COLOR de la hoja manda sobre el "available" del color en products.json.
+                        && ($color === null || ($variant['color_available'][$color['name']] ?? ($color['available'] ?? true))));
                 if ($mode === 'hide' && !$available) {
                     continue;
                 }

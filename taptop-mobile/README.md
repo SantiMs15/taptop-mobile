@@ -118,6 +118,15 @@ correo cuando hay cambios, avisos o errores.
 | `php tools/sync-sheet.php --dry-run` | Muestra qué cambiaría, sin guardar ni enviar correo |
 | `php tools/sync-sheet.php --csv=archivo.csv` | Prueba con un CSV local |
 
+**Disponibilidad por color.** Bajo el título "DISPONIBILIDAD POR COLOR" de la pestaña Web hay una
+fila por color con SKU `{sku}-{COLOR}` (por ejemplo `IP16-128-ROSA`), el mismo id que usa el feed de
+Merchant. De esas filas solo cuenta `disponible`, que se escribe a mano (celdas amarillas, lista Sí/No).
+Un color se vende solo si su fila dice Sí **y** la fila de su producto también. Estas filas mandan
+sobre el `available` del color en `products.json`. Las del 17 Pro Max eSIM naranja y azul traen
+fórmula, porque Precios tiene filas propias para esos colores. Solo existen para variantes sin
+color propio que cubren 2 o más colores (`sheet_color_index()` en `app/helpers/sheet-sync.php`).
+Si se agrega un color o una variante, hay que agregar también su fila.
+
 **Producto nuevo:** se crea a mano en `products.json` (fotos, fichas, variantes con su SKU) y se
 agrega una fila con ese SKU en la pestaña Web de la hoja. Sin esa fila, el producto queda con lo
 que diga `products.json`.

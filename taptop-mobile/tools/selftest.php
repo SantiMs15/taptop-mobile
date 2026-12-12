@@ -934,6 +934,62 @@ expect(($plan['overlay']['A1'] ?? null) === $current['A1'] && str_contains(implo
 $plan = sheet_sync_plan($base, [], ['A1' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => false]], 0.15);
 expect($plan['abort'] !== null, 'hoja: todo agotado de golpe se toma como error y no se aplica');
 expect(sheet_sync_plan($base, [], [], 0.15)['abort'] !== null, 'hoja: hoja vacía no se aplica');
+
+// Filas por color (SKU-COLOR): solo "disponible", y mandan sobre el "available" del color.
+$colorBase = ['products' => [
+    ['slug' => 'q', 'name' => 'Q', 'colors' => [['name' => 'Negro'], ['name' => 'Rosa', 'available' => false], ['name' => 'Borgoña']],
+        'variants' => [
+            ['sku' => 'Q1', 'storage' => '128 GB', 'price_cash' => 100000, 'price_gateway' => 104000],
+            ['sku' => 'Q1-BUR', 'storage' => '128 GB', 'color' => 'Borgoña', 'price_cash' => 110000, 'price_gateway' => 114000],
+        ]],
+]];
+$colorIndex = sheet_color_index($colorBase);
+expect(array_keys($colorIndex) === ['Q1-NEGRO', 'Q1-ROSA'] && $colorIndex['Q1-ROSA']['available'] === false,
+    'hoja: filas por color solo para colores sin variante propia, con el id del feed', $colorIndex);
+$plan = sheet_sync_plan($colorBase, [], [
+    'Q1' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => true],
+    'Q1-NEGRO' => ['price_cash' => 1, 'price_gateway' => 1, 'available' => false],
+    'Q1-ROSA' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => true],
+], 0.15);
+expect($plan['abort'] === null && ($plan['overlay']['Q1-NEGRO'] ?? null) === ['sku' => 'Q1', 'color' => 'Negro', 'available' => false]
+    && ($plan['overlay']['Q1-ROSA']['available'] ?? null) === true && count($plan['changes']) === 2 && $plan['warnings'] === [],
+    'hoja: fila por color cambia solo la disponibilidad (ignora su precio)', $plan);
+$applied = apply_sheet_overlay($colorBase, $plan['overlay']);
+expect($applied['products'][0]['variants'][0]['color_available'] === ['Negro' => false, 'Rosa' => true]
+    && $applied['products'][0]['variants'][0]['price_cash'] === 100000 && !isset($applied['products'][0]['variants'][1]['color_available']),
+    'hoja: la fila por color llega a la variante como color_available', $applied);
+$overlayFile = tempnam(sys_get_temp_dir(), 'tt');
+file_put_contents($overlayFile, json_encode(['skus' => $plan['overlay']]));
+expect(load_sheet_overlay($overlayFile) === $plan['overlay'], 'hoja: el archivo guardado conserva las filas por color');
+@unlink($overlayFile);
+$plan = sheet_sync_plan($colorBase, ['Q1-NEGRO' => ['sku' => 'Q1', 'color' => 'Negro', 'available' => false]],
+    ['Q1' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => true]], 0.15);
+expect(($plan['overlay']['Q1-NEGRO']['available'] ?? null) === false && str_contains(implode(' ', $plan['warnings']), 'Q 128 GB Negro'),
+    'hoja: fila por color que sale de la hoja conserva su último valor', $plan);
+
+$realCatalog = load_json_file(APP_PATH . '/data/products.json');
+$ip16 = null;
+foreach ($realCatalog['products'] as $pi => $p) {
+    if ($p['slug'] === 'iphone-16') {
+        $ip16 = $pi;
+    }
+}
+$withColors = apply_sheet_overlay($realCatalog, [
+    'IP16-128-NEGRO' => ['sku' => 'IP16-128', 'color' => 'Negro', 'available' => false],
+    'IP16-128-ROSA' => ['sku' => 'IP16-128', 'color' => 'Rosa', 'available' => true],
+]);
+$report = (new ProductValidator((array) config('categories', []), (array) config('brands', [])))->validateCatalog($withColors);
+$p16 = null;
+foreach ($report['products'] as $entry) {
+    if (($entry['product']['slug'] ?? null) === 'iphone-16') {
+        $p16 = $entry['product'];
+    }
+}
+$m16 = $p16 !== null ? product_presenter()->detail($p16)['client']['m'] : [];
+$byColor16 = array_column($m16, 'available', 'color');
+expect($ip16 !== null && ($byColor16['Negro'] ?? null) === false && ($byColor16['Rosa'] ?? null) === true && ($byColor16['Blanco'] ?? null) === true,
+    'hoja: en la ficha real, Negro agotado y Rosa disponible por sus filas de color', $byColor16);
+
 expect(sheet_sync_email(['ok' => true, 'changes' => [], 'warnings' => [], 'error' => null, 'written' => false]) === null
     && str_contains(sheet_sync_email(['ok' => false, 'changes' => [], 'warnings' => [], 'error' => 'x', 'written' => false])['subject'], 'FALLÓ'), 'hoja: correo solo si hay algo que contar');
 

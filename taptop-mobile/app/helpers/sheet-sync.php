@@ -7,6 +7,11 @@
  * encima de products.json al cargar el catálogo. Fotos, colores, textos y productos nuevos siguen
  * en products.json. Lo corre el cron con tools/sync-sheet.php.
  *
+ * Filas por color: una variante sin color propio que se vende en varios colores (IP16-128 en Negro,
+ * Blanco…) puede tener además una fila por color con SKU "{sku}-{COLOR}" (IP16-128-NEGRO, el mismo
+ * id del feed de Merchant). De esas filas solo se usa "disponible": el color se vende si su variante
+ * está disponible Y su fila dice Sí. Se guardan como {sku, color, available}.
+ *
  * Protecciones: un precio que cambia más de sheet_sync.max_change (15 %) no se aplica; pasarela
  * menor que contado, filas ilegibles o SKU desconocidos tampoco; si la hoja no responde, llega
  * vacía, todo queda agotado o el catálogo resultante tiene más errores que el actual, no se
@@ -41,7 +46,10 @@ function load_sheet_overlay(?string $file): array
     }
     $skus = [];
     foreach ($data['skus'] as $sku => $row) {
-        if (is_string($sku) && is_array($row) && is_int($row['price_cash'] ?? null)
+        if (is_string($sku) && is_array($row) && is_string($row['sku'] ?? null) && is_string($row['color'] ?? null)
+            && is_bool($row['available'] ?? null)) {
+            $skus[$sku] = ['sku' => $row['sku'], 'color' => $row['color'], 'available' => $row['available']];
+        } elseif (is_string($sku) && is_array($row) && is_int($row['price_cash'] ?? null)
             && is_int($row['price_gateway'] ?? null) && is_bool($row['available'] ?? null)) {
             $skus[$sku] = ['price_cash' => $row['price_cash'], 'price_gateway' => $row['price_gateway'], 'available' => $row['available']];
         }
@@ -55,13 +63,22 @@ function apply_sheet_overlay(array $catalog, array $skus): array
     if ($skus === [] || !is_array($catalog['products'] ?? null)) {
         return $catalog;
     }
+    $byColor = [];
+    foreach ($skus as $row) {
+        if (isset($row['color'])) {
+            $byColor[$row['sku']][$row['color']] = $row['available'];
+        }
+    }
     foreach ($catalog['products'] as $pi => $product) {
         if (!is_array($product) || !is_array($product['variants'] ?? null)) {
             continue;
         }
         foreach ($product['variants'] as $vi => $variant) {
             $sku = is_array($variant) ? ($variant['sku'] ?? null) : null;
-            if (!is_string($sku) || !isset($skus[$sku])) {
+            if (is_string($sku) && isset($byColor[$sku])) {
+                $catalog['products'][$pi]['variants'][$vi]['color_available'] = $byColor[$sku];
+            }
+            if (!is_string($sku) || !isset($skus[$sku]) || isset($skus[$sku]['color'])) {
                 continue;
             }
             $catalog['products'][$pi]['variants'][$vi]['price_cash'] = $skus[$sku]['price_cash'];
@@ -153,6 +170,47 @@ function sheet_catalog_index(array $catalog): array
     return $index;
 }
 
+/**
+ * Filas por color posibles: "{SKU}-{COLOR}" => [sku, color, available, name] para cada variante sin
+ * color propio que cubre 2 o más colores del producto (mismo id que el feed de Merchant).
+ */
+function sheet_color_index(array $catalog): array
+{
+    $index = [];
+    foreach ((array) ($catalog['products'] ?? []) as $product) {
+        $variants = (array) ($product['variants'] ?? []);
+        foreach ($variants as $variant) {
+            if (!is_string($variant['sku'] ?? null) || ($variant['color'] ?? null) !== null || isset($variant['attrs'])) {
+                continue;
+            }
+            $covered = [];
+            foreach ((array) ($product['colors'] ?? []) as $color) {
+                $name = (string) ($color['name'] ?? '');
+                foreach ($variants as $other) {
+                    if (($other['color'] ?? null) === $name && ($other['storage'] ?? null) === ($variant['storage'] ?? null)
+                        && ($other['note'] ?? null) === ($variant['note'] ?? null)) {
+                        continue 2;
+                    }
+                }
+                $covered[] = $color;
+            }
+            if (count($covered) < 2) {
+                continue;
+            }
+            foreach ($covered as $color) {
+                $name = (string) $color['name'];
+                $index[$variant['sku'] . '-' . strtoupper(color_slug($name))] = [
+                    'sku' => $variant['sku'],
+                    'color' => $name,
+                    'available' => $variant['color_available'][$name] ?? (($color['available'] ?? true) !== false),
+                    'name' => (string) ($product['name'] ?? $product['slug'] ?? '') . sheet_variant_suffix($variant) . ' ' . $name,
+                ];
+            }
+        }
+    }
+    return $index;
+}
+
 function sheet_variant_suffix(array $variant): string
 {
     $parts = array_filter([
@@ -177,6 +235,8 @@ function sheet_sync_plan(array $base, array $current, array $sheetRows, float $m
 {
     $catalogSkus = sheet_catalog_index($base);
     $effective = sheet_catalog_index(apply_sheet_overlay($base, $current));
+    $colorKeys = sheet_color_index($base);
+    $colorNow = sheet_color_index(apply_sheet_overlay($base, $current));
     $overlay = [];
     $changes = [];
     $warnings = [];
@@ -191,6 +251,15 @@ function sheet_sync_plan(array $base, array $current, array $sheetRows, float $m
     }
 
     foreach ($sheetRows as $sku => $row) {
+        if (isset($colorKeys[$sku]) && !isset($catalogSkus[$sku])) {
+            // Fila por color: solo cuenta "disponible".
+            $now = $colorNow[$sku];
+            $overlay[$sku] = ['sku' => $now['sku'], 'color' => $now['color'], 'available' => $row['available']];
+            if ($row['available'] !== $now['available']) {
+                $changes[] = $now['name'] . ': ' . ($row['available'] ? 'color DISPONIBLE' : 'color AGOTADO');
+            }
+            continue;
+        }
         if (!isset($catalogSkus[$sku])) {
             $warnings[] = $sku . ': está en la hoja pero no existe en la web (producto nuevo o SKU mal escrito). No se creó.';
             continue;
@@ -226,9 +295,9 @@ function sheet_sync_plan(array $base, array $current, array $sheetRows, float $m
         }
     }
     foreach ($current as $sku => $row) {
-        if (!isset($overlay[$sku]) && !isset($sheetRows[$sku]) && isset($catalogSkus[$sku])) {
+        if (!isset($overlay[$sku]) && !isset($sheetRows[$sku]) && (isset($catalogSkus[$sku]) || isset($colorKeys[$sku]))) {
             $overlay[$sku] = $row;
-            $warnings[] = ($effective[$sku]['name'] ?? $sku) . ': ya no aparece en la pestaña Web. Se deja como estaba.';
+            $warnings[] = ($effective[$sku]['name'] ?? $colorNow[$sku]['name'] ?? $sku) . ': ya no aparece en la pestaña Web. Se deja como estaba.';
         }
     }
     ksort($overlay);

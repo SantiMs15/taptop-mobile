@@ -506,7 +506,24 @@ final class ProductValidator
                 continue;
             }
             $combinations[$combination] = true;
+            // Disponibilidad por color de una variante sin color propio (la pone la hoja: filas SKU-COLOR).
+            $colorAvailable = [];
+            if (array_key_exists('color_available', $variant)) {
+                $raw = $variant['color_available'];
+                if (!is_array($raw) || ($raw !== [] && array_is_list($raw)) || $color !== null || $attrs !== null) {
+                    $errors[] = "{$variantLabel}: color_available debe ser {\"Color\": true/false} y solo en variantes sin color.";
+                    continue;
+                }
+                foreach ($raw as $name => $flag) {
+                    if (!is_string($name) || !is_bool($flag)) {
+                        $errors[] = "{$variantLabel}: color_available debe ser {\"Color\": true/false}.";
+                        continue 2;
+                    }
+                    $colorAvailable[$name] = $flag;
+                }
+            }
             $variants[] = [
+                'color_available' => $colorAvailable,
                 'sku' => $sku,
                 'storage' => $storage,
                 'note' => $note,
