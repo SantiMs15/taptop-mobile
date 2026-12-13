@@ -1137,5 +1137,134 @@ expect(sheet_sync_email(['ok' => true, 'changes' => [], 'warnings' => [], 'error
     && str_contains(sheet_sync_email(['ok' => false, 'changes' => [], 'warnings' => [], 'error' => 'x', 'written' => false])['subject'], 'FALLÓ'), 'hoja: correo solo si hay algo que contar');
 
 
+// --- Feed de Google Merchant ---------------------------------------------------------
+product_repository(new \Taptop\Repositories\JsonProductRepository($inStockPath, APP_PATH . '/data/specs.json', $validator));
+$feedItems = static function (): array {
+    ob_start();
+    @page_merchant_feed();
+    $xml = simplexml_load_string((string) ob_get_clean());
+    $items = [];
+    foreach ($xml !== false ? $xml->channel->item : [] as $item) {
+        $g = $item->children('http://base.google.com/ns/1.0');
+        $items[(string) $g->id] = ['title' => (string) $item->title, 'description' => (string) $item->description, 'link' => (string) $item->link, 'g' => $g];
+    }
+    return $items;
+};
+$feed = $feedItems();
+$lav = $feed['IP17-256-LAVANDA'] ?? null;
+expect($lav !== null && $lav['title'] === 'Apple iPhone 17 256 GB Lavanda', 'feed: título con marca, modelo, capacidad y color', $lav['title'] ?? array_keys($feed));
+expect(($feed['SGS26U-512-NEGRO']['title'] ?? null) === 'Samsung Galaxy S26 Ultra 512 GB Negro', 'feed: sin marca repetida si el nombre ya la trae', $feed['SGS26U-512-NEGRO']['title'] ?? null);
+$genericTitle = feed_title(product(['name' => 'Cargador para iPhone', 'brand' => 'generico', 'category' => 'adaptadores']), null, ['storage' => null]);
+expect($genericTitle === 'Cargador para iPhone', 'feed: el genérico no lleva marca en el título', $genericTitle);
+// Google no admite en descripción, destacados ni detalles: envío, garantía/políticas, precio ni el nombre de la tienda.
+$storeText = '/env[ií]o|garant[ií]a|gratis|\$|taptop|compra /iu';
+expect($lav !== null && str_starts_with($lav['description'], 'El iPhone 17 tiene pantalla de 6,3 pulgadas a 120 Hz') && preg_match($storeText, $lav['description']) !== 1,
+    'feed: descripción del producto (intro de la ficha sin envío, garantía ni tienda)', $lav['description'] ?? null);
+$storeDescriptions = array_keys(array_filter($feed, static fn (array $i): bool => $i['description'] === '' || preg_match($storeText, $i['description']) === 1));
+expect($feed !== [] && $storeDescriptions === [], 'feed: ninguna descripción vacía ni con envío, garantía, precio o la tienda', $storeDescriptions);
+$watchDescription = feed_description(product_repository()->findBySlug('apple-watch-series-12'));
+expect($watchDescription === 'Apple Watch Series 12 original: caja de 42 o 46 mm, hasta 24 h de batería y resistente al agua hasta 50 m.', 'feed: sin intro, la descripción sale de la meta sin el precio', $watchDescription);
+$gList = static fn (?array $item, string $field): array => $item !== null ? array_map('strval', iterator_to_array($item['g']->{$field}, false)) : [];
+$highlights = $gList($lav, 'product_highlight');
+expect($highlights === ['Pantalla de 6,3 pulgadas a 120 Hz', 'Chip A19', 'Cámara Fusion de 48 MP', 'Hasta 30 h de video'], 'feed: destacados = puntos de la ficha, sin garantía ni la tienda', $highlights);
+$badHighlights = [];
+foreach ($feed as $id => $item) {
+    $list = $gList($item, 'product_highlight');
+    $wrong = array_filter($list, static fn (string $h): bool => mb_strlen($h) > 150 || preg_match($storeText, $h) === 1);
+    if (count($list) === 1 || count($list) > 6 || $wrong !== []) {
+        $badHighlights[] = $id;
+    }
+}
+expect($badHighlights === [], 'feed: destacados ausentes o entre 2 y 6 (Google rechaza menos de 2), cortos y sin la tienda', $badHighlights);
+expect(feed_highlights(['slides' => [['title' => 'Chip A19']]]) === [], 'feed: con un solo punto no se envían destacados');
+$wordy = feed_highlights(['slides' => [['title' => 'Cámara'], ['title' => 'Chip A19'], ['title' => 'Diseño ultradelgado']]]);
+expect($wordy === ['Chip A19', 'Diseño ultradelgado'], 'feed: un título de una sola palabra ("Cámara") no es un destacado', $wordy);
+$detailsOf = static function (?array $item): array {
+    $out = [];
+    foreach ($item !== null ? $item['g']->product_detail : [] as $d) {
+        $out[(string) $d->attribute_name] = (string) $d->attribute_value;
+    }
+    return $out;
+};
+$lavDetails = $detailsOf($lav);
+expect(($lavDetails['Chip'] ?? null) === 'A19, CPU de 6 núcleos, GPU de 5 núcleos, Neural Engine de 16 núcleos' && ($lavDetails['Peso'] ?? null) === '177 g' && !isset($lavDetails['Almacenamiento']),
+    'feed: detalles = ficha técnica de la página, sin repetir la capacidad (va en talla)', $lavDetails);
+$mbaDetails = $detailsOf($feed['MBA-M5-16-512-PLATA'] ?? null);
+expect(isset($mbaDetails['Chip']) && !isset($mbaDetails['Almacenamiento']) && !isset($mbaDetails['Memoria unificada']), 'feed: en Mac la memoria y el almacenamiento van en la talla, no en detalles', array_keys($mbaDetails));
+$pmDetails = $detailsOf($feed['IP17PM-256-ESIM-PLA'] ?? null);
+expect(($pmDetails['Versión'] ?? null) === 'eSIM' && !isset($pmDetails['SIM']), 'feed: la versión (eSIM) reemplaza el texto de "dos versiones" de la ficha', $pmDetails);
+$badDetails = [];
+foreach ($feed as $id => $item) {
+    foreach ($detailsOf($item) as $name => $value) {
+        if ($value === '' || mb_strlen($value) > 150 || preg_match($storeText, $value) === 1) {
+            $badDetails[] = "{$id}: {$name}";
+        }
+    }
+}
+expect($badDetails === [], 'feed: detalles de 150 caracteres o menos y sin texto de la tienda', $badDetails);
+$watchItems = array_values(array_filter($feed, static fn (array $i): bool => str_starts_with((string) $i['g']->id, 'AW-S12-')));
+$watchColors = array_map(static fn (array $i): string => (string) $i['g']->color, $watchItems);
+expect(count($watchItems) === 2 && in_array('Oro claro/Arena', $watchColors, true) && count(array_unique($watchColors)) === 2
+    && (string) $watchItems[0]['g']->size === '42 mm' && (string) $watchItems[0]['g']->material === 'Aluminio',
+    'feed: las configuraciones del reloj se distinguen por color (caja/correa), talla y material', $watchColors);
+expect(shipping_cost_for(149999) === (int) config('shipping_cost') && shipping_cost_for(150000) === 0, 'envío: una sola regla de costo por precio (la usan carrito, feed y schema)');
+$cfgMinFeed = config('free_shipping_min');
+config_override('free_shipping_min', 3500000); // entre contado (3.450.000) y en línea (3.564.000) del iPhone 17
+$feedEdge = $feedItems();
+config_override('free_shipping_min', 3600000); // por encima del precio en línea
+$feedAbove = $feedItems();
+config_override('free_shipping_min', $cfgMinFeed);
+$shipOf = static fn (array $f): string => (string) ($f['IP17-256-LAVANDA']['g']->shipping->price ?? '');
+expect($shipOf($feed) === '0 COP' && $shipOf($feedEdge) === '0 COP' && $shipOf($feedAbove) === config('shipping_cost') . ' COP',
+    'feed: envío según el precio en línea, que es el precio del feed (regla del carrito)', [$shipOf($feedEdge), $shipOf($feedAbove)]);
+
+// --- Schema de la ficha: grupo de variantes (resultados de comerciante en Google) ---------
+$pageLd = static function (string $slug, array $get = []): array {
+    $saved = $_GET;
+    $_GET = $get;
+    ob_start();
+    @page_product($slug);
+    $html = (string) ob_get_clean();
+    $_GET = $saved;
+    preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+    foreach ($m[1] as $json) {
+        $data = json_decode($json, true);
+        if (in_array($data['@type'] ?? null, ['Product', 'ProductGroup'], true)) {
+            return $data;
+        }
+    }
+    return [];
+};
+$group = $pageLd('iphone-17');
+$variantIds = array_column($group['hasVariant'] ?? [], 'sku');
+sort($variantIds);
+$feed17 = array_values(array_filter(array_keys($feed), static fn (string $id): bool => str_starts_with($id, 'IP17-256-')));
+sort($feed17);
+expect(($group['@type'] ?? null) === 'ProductGroup' && ($group['productGroupID'] ?? null) === 'iphone-17' && $variantIds === $feed17 && ($group['variesBy'] ?? null) === ['https://schema.org/color'],
+    'schema: la ficha publica un ProductGroup con las mismas variantes (sku) que el feed', [$group['@type'] ?? null, $variantIds, $group['variesBy'] ?? null]);
+expect(($group['description'] ?? null) === feed_description(product_repository()->findBySlug('iphone-17')) && !str_contains((string) json_encode($group), 'AggregateOffer'),
+    'schema: descripción del producto (igual al feed) y sin AggregateOffer para variantes');
+$lavLd = array_values(array_filter($group['hasVariant'] ?? [], static fn (array $v): bool => ($v['sku'] ?? '') === 'IP17-256-LAVANDA'))[0] ?? [];
+expect(($lavLd['offers']['@type'] ?? null) === 'Offer' && ($lavLd['offers']['price'] ?? 0) . ' COP' === (string) ($lav['g']->price ?? '') && ($lavLd['color'] ?? null) === 'Lavanda' && ($lavLd['size'] ?? null) === '256 GB'
+    && ($lavLd['offers']['url'] ?? null) === ($lav['link'] ?? '-') && !empty($lavLd['image']) && !empty($lavLd['name'])
+    && ($lavLd['offers']['shippingDetails']['shippingRate']['value'] ?? null) === 0 && isset($lavLd['offers']['hasMerchantReturnPolicy']),
+    'schema: cada variante con su Offer (mismo precio y enlace que el feed, envío y devoluciones)', $lavLd);
+$pm18 = $pageLd('iphone-18-pro-max');
+$feed18 = array_filter(array_keys($feed), static fn (string $id): bool => str_starts_with($id, 'IP18PM-'));
+expect(($pm18['variesBy'] ?? null) === ['https://schema.org/color', 'https://schema.org/size'] && count($pm18['hasVariant'] ?? []) === count($feed18), 'schema: varía por color y capacidad cuando hay varias', [$pm18['variesBy'] ?? null, count($pm18['hasVariant'] ?? [])]);
+$s26 = $pageLd('samsung-galaxy-s26-ultra');
+$feedS26 = array_filter(array_keys($feed), static fn (string $id): bool => str_starts_with($id, 'SGS26U-'));
+$noImage = array_filter($s26['hasVariant'] ?? [], static fn (array $v): bool => empty($v['image']));
+expect(count($s26['hasVariant'] ?? []) === count($feedS26) && $noImage === [], 'schema: como el feed, sin las variantes que no tienen foto (Google exige imagen)', [count($s26['hasVariant'] ?? []), count($feedS26)]);
+$single = $pageLd('apple-watch-ultra-4');
+expect(($single['@type'] ?? null) === 'Product' && ($single['offers']['@type'] ?? null) === 'Offer' && ($single['sku'] ?? null) === 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL', 'schema: con una sola variante, Product con su Offer', $single['@type'] ?? null);
+$picked = $pageLd('iphone-17', ['config' => 'IP17-256', 'color' => 'lavanda']);
+expect(($picked['@type'] ?? null) === 'Product' && ($picked['sku'] ?? null) === 'IP17-256-LAVANDA' && ($picked['inProductGroupWithID'] ?? null) === 'iphone-17' && ($picked['color'] ?? null) === 'Lavanda'
+    && ($picked['offers']['@type'] ?? null) === 'Offer' && ($picked['offers']['price'] ?? 0) . ' COP' === (string) ($lav['g']->price ?? ''),
+    'schema: la URL del feed (?config=&color=) describe esa variante y su grupo', $picked);
+$policy = merchant_return_policy_jsonld();
+expect(($policy['returnFees'] ?? null) === 'https://schema.org/ReturnFeesCustomerResponsibility' && str_ends_with((string) ($policy['merchantReturnLink'] ?? ''), '/garantia#retracto') && !isset($policy['returnShippingFeesAmount']),
+    'schema: devolución por cuenta del cliente y enlace a la página de garantía y devoluciones', $policy);
+
 echo "\n{$passed} pasaron, {$failed} fallaron\n";
 exit($failed === 0 ? 0 : 1);

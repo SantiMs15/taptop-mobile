@@ -292,7 +292,7 @@ function page_product(string $slug): void
             'og_type' => 'product',
             'og_price' => $prices !== [] ? min($prices) : null,
             'jsonld' => [
-                product_jsonld($product, $detail, $description),
+                product_jsonld($product, $detail, feed_description($product)),
                 breadcrumb_jsonld([
                     ['Inicio', '/'],
                     ['Productos', '/productos'],
@@ -492,47 +492,181 @@ function feed_image(string $path): string
 }
 
 /**
+ * Título del feed: marca + modelo + capacidad + color, como se busca ("Apple iPhone 17 256 GB Lavanda").
+ * Sin marca si el nombre ya la trae o si es genérico; las configuraciones (relojes) conservan su etiqueta.
+ */
+function feed_title(array $product, ?string $color, ?array $variant): string
+{
+    $brand = brand_is_original((string) $product['brand']) ? brand_label((string) $product['brand']) : '';
+    $prefix = $brand !== '' && stripos((string) $product['name'], $brand) !== 0 ? $brand . ' ' : '';
+    if (($variant['attrs'] ?? null) !== null) {
+        return $prefix . product_variant_label($product, $color, $variant);
+    }
+    $parts = [$prefix . $product['name']];
+    if ($variant !== null && !empty($variant['storage'])) {
+        $parts[] = $variant['storage'];
+    }
+    if ($color !== null && $color !== '') {
+        $parts[] = $color;
+    }
+    $title = implode(' ', $parts);
+    return $variant !== null && !empty($variant['note']) ? $title . ', ' . $variant['note'] : $title;
+}
+
+/**
+ * Descripción para Google (feed y schema): solo el producto. Google no admite ahí envío, garantía ni otras
+ * políticas de la tienda, precio ni el nombre del negocio, así que se quitan las frases de la tienda de la intro
+ * de la ficha ("Es original, con garantía directa y envío…"). Sin intro: la meta del producto sin el precio.
+ */
+function feed_description(array $product): string
+{
+    $text = trim((string) ($product['seo_intro'] ?? ''));
+    if ($text === '') {
+        $text = trim((string) preg_replace(['/\s*\{precio\}/u', '/^Compra (?:el|la|los|las) /u'], '', (string) ($product['seo_description'] ?? '')));
+    }
+    $names = array_map(static fn (string $name): string => preg_quote($name, '/'), [(string) config('business_name'), ...(array) config('site_alternate_names', [])]);
+    $store = '/env[ií]o|garant[ií]a|gratis|\$|' . implode('|', $names) . '/iu';
+    $kept = array_filter(preg_split('/(?<=[.!?])\s+/u', $text) ?: [], static fn (string $sentence): bool => $sentence !== '' && preg_match($store, $sentence) !== 1);
+    return $kept !== [] ? implode(' ', $kept) : (string) $product['name'];
+}
+
+/**
+ * Destacados (g:product_highlight): los puntos de la ficha, que son datos del producto. Google pide de 2 a 100
+ * (recomienda de 4 a 6), de 150 caracteres o menos, y rechaza el producto si hay menos de 2: entonces no se envían.
+ * Un título de una sola palabra ("Cámara", "Diseño") no dice nada del producto y no cuenta.
+ * @return list<string>
+ */
+function feed_highlights(array $product): array
+{
+    $list = [];
+    foreach ((array) ($product['slides'] ?? []) as $slide) {
+        $title = trim((string) ($slide['title'] ?? ''));
+        if (str_contains($title, ' ') && mb_strlen($title) <= 150 && !in_array($title, $list, true)) {
+            $list[] = $title;
+        }
+    }
+    $list = array_slice($list, 0, 6);
+    return count($list) >= 2 ? $list : [];
+}
+
+/**
+ * Detalles (g:product_detail): la ficha técnica que muestra la página, en pares [nombre, valor]. Google pide no
+ * repetir lo que ya va en otro atributo: la capacidad va en talla (en Mac, también la memoria) y, si la variante es
+ * una versión (eSIM / SIM física), va esa versión en vez del texto general de la ficha. Máximo 150 caracteres.
+ * @return list<array{0: string, 1: string}>
+ */
+function feed_details(array $product, array $variant): array
+{
+    $note = trim((string) ($variant['note'] ?? ''));
+    $skip = ['Almacenamiento'];
+    if (str_contains((string) ($variant['storage'] ?? ''), '/')) {
+        array_push($skip, 'Memoria', 'Memoria unificada');
+    }
+    if ($note !== '') {
+        $skip[] = 'SIM';
+    }
+    $details = [];
+    foreach ((array) ($product['specs'] ?? []) as $spec) {
+        $name = trim((string) ($spec['title'] ?? ''));
+        $value = trim((string) ($spec['detail'] ?? ''));
+        if ($name !== '' && $value !== '' && mb_strlen($value) <= 150 && !in_array($name, $skip, true)) {
+            $details[] = [$name, $value];
+        }
+    }
+    if ($note !== '') {
+        $details[] = ['Versión', $note];
+    }
+    return $details;
+}
+
+/**
+ * Atributos de variante para Google (feed y schema): color y capacidad (talla) del catálogo; en configuraciones
+ * (relojes), el acabado de la caja con la correa como color, el tamaño de la caja como talla y su material.
+ * @return array{color?: string, size?: string, material?: string}
+ */
+function variant_google_attrs(?string $color, array $variant): array
+{
+    $attrs = (array) ($variant['attrs'] ?? []);
+    $values = $attrs !== []
+        ? [
+            'color' => implode('/', array_unique(array_filter([(string) ($attrs['Acabado de la caja'] ?? ''), (string) ($attrs['Color de la correa'] ?? '')]))),
+            'size' => (string) ($attrs['Tamaño de la caja'] ?? ''),
+            'material' => (string) ($attrs['Material de la caja'] ?? ''),
+        ]
+        : ['color' => (string) ($color ?? ''), 'size' => (string) ($variant['storage'] ?? '')];
+    return array_filter($values, static fn (string $value): bool => $value !== '');
+}
+
+/**
+ * Las variantes a la venta (SKU + color) como las publican el feed de Merchant y el schema de la ficha: id del
+ * feed, variante del catálogo, precio en línea, disponibilidad, foto (null si falta) y el enlace que la preselecciona.
+ * Una sola fuente para que el feed y la ficha digan lo mismo.
+ * @return list<array{id: string, sku: string, color: ?string, variant: array, gw: int, available: bool, image: ?string, url: string}>
+ */
+function product_offer_entries(array $product, array $detail): array
+{
+    $entries = $detail['client']['m'];
+    $skuCount = array_count_values(array_column($entries, 'sku'));
+    $images = [];
+    foreach ($product['colors'] ?? [] as $color) {
+        $images[(string) $color['name']] = $color['image'] ?? null;
+    }
+    $list = [];
+    foreach ($entries as $entry) {
+        $found = find_product_by_sku($entry['sku']);
+        if ($found === null) {
+            continue;
+        }
+        $color = $entry['color'];
+        $list[] = [
+            'id' => $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : ''),
+            'sku' => (string) $entry['sku'],
+            'color' => $color,
+            'variant' => $found['variant'],
+            'gw' => (int) $entry['gw'],
+            'available' => (bool) $entry['available'],
+            'image' => $entry['img'] ?? ($color !== null ? ($images[$color] ?? null) : $detail['media']['image']),
+            'url' => product_share_url($product, $color, $entry['sku']),
+        ];
+    }
+    return $list;
+}
+
+/**
  * /feeds/google-merchant.xml: feed RSS 2.0 de Google Merchant Center, un ítem por variante × color
  * (lo mismo que se puede comprar). Precio = precio en línea, igual al schema de la ficha; el enlace
  * abre la ficha en esa variante (?color= y ?config=). Ítems sin foto se omiten (Merchant los rechaza).
  */
 function page_merchant_feed(): void
 {
-    $min = (int) config('free_shipping_min');
     [$daysMin, $daysMax] = array_map('intval', (array) config('delivery_days', [2, 5]));
     $items = [];
     foreach (product_repository()->all() as $product) {
         $detail = product_presenter()->detail($product);
-        $entries = $detail['client']['m'];
-        $skuCount = array_count_values(array_column($entries, 'sku'));
-        $images = [];
-        foreach ($product['colors'] ?? [] as $color) {
-            $images[(string) $color['name']] = $color['image'] ?? null;
-        }
-        $description = product_seo_description($product);
+        $description = feed_description($product);
+        $highlights = feed_highlights($product);
         $type = category_label(nav_category_for((string) $product['category']));
         $googleCategory = google_product_category($product);
         $colorIndex = array_flip(array_column($detail['client']['colors'], 'name'));
-        foreach ($entries as $entry) {
-            $found = find_product_by_sku($entry['sku']);
-            $color = $entry['color'];
-            $image = $entry['img'] ?? ($color !== null ? ($images[$color] ?? null) : $detail['media']['image']);
-            if ($found === null || $image === null) {
+        foreach (product_offer_entries($product, $detail) as $offer) {
+            if ($offer['image'] === null) {
                 continue;
             }
-            $id = $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : '');
+            $color = $offer['color'];
+            $variant = $offer['variant'];
             $item = [
-                'g:id' => $id,
+                'g:id' => $offer['id'],
                 'g:item_group_id' => $product['slug'],
-                'title' => product_variant_label($product, $color, $found['variant']),
+                'title' => feed_title($product, $color, $variant),
                 'description' => $description,
-                'link' => product_share_url($product, $color, $entry['sku']),
-                'g:image_link' => absolute_url(feed_image($image)),
-                'g:availability' => $entry['available'] ? 'in_stock' : 'out_of_stock',
-                'g:price' => $entry['gw'] . ' COP',
+                'link' => $offer['url'],
+                'g:image_link' => absolute_url(feed_image($offer['image'])),
+                'g:availability' => $offer['available'] ? 'in_stock' : 'out_of_stock',
+                'g:price' => $offer['gw'] . ' COP',
                 'g:condition' => 'new',
                 'g:brand' => brand_label((string) $product['brand']),
-                // Sin GTIN ni MPN por ahora: se declara para que Merchant no lo marque como faltante.
+                // Sin GTIN por ahora. Google avisa (no rechaza) si la marca tiene GTIN y llega "no":
+                // con los códigos de barras de las cajas, enviar g:gtin y quitar esta línea.
                 'g:identifier_exists' => 'no',
                 'g:google_product_category' => $googleCategory,
                 'g:product_type' => $type,
@@ -541,37 +675,32 @@ function page_merchant_feed(): void
             if (!brand_is_original((string) $product['brand'])) {
                 unset($item['g:brand']);
             }
-            if ($color !== null) {
-                $item['g:color'] = $color;
-            }
-            // La capacidad va en talla: es lo que distingue las variantes de un mismo color en el grupo.
-            if (!empty($found['variant']['storage'])) {
-                $item['g:size'] = (string) $found['variant']['storage'];
+            // Color, talla (la capacidad) y material: lo que distingue las variantes de un mismo grupo.
+            foreach (variant_google_attrs($color, $variant) as $attr => $value) {
+                $item['g:' . $attr] = $value;
             }
             // Fotos extra: las de la galería de ese color (sin la principal ni el primer plano de la cámara).
             $gallery = $detail['client']['gallery'][$color !== null ? ($colorIndex[$color] ?? -1) : 0] ?? [];
             $extra = [];
             foreach ($gallery as $photo) {
-                if ($photo['src'] !== $image && count($extra) < 10) {
+                if ($photo['src'] !== $offer['image'] && count($extra) < 10) {
                     $extra[] = absolute_url(feed_image($photo['src']));
                 }
             }
             if ($extra !== []) {
                 $item['g:additional_image_link'] = $extra;
             }
-            $details = [];
-            if (!empty($found['variant']['storage'])) {
-                $details[] = ['g:section_name' => 'General', 'g:attribute_name' => 'Almacenamiento', 'g:attribute_value' => (string) $found['variant']['storage']];
-            }
-            if (!empty($found['variant']['note'])) {
-                $details[] = ['g:section_name' => 'General', 'g:attribute_name' => 'Versión', 'g:attribute_value' => (string) $found['variant']['note']];
-            }
+            $details = feed_details($product, $variant);
             if ($details !== []) {
-                $item['g:product_detail'] = $details;
+                $item['g:product_detail'] = array_map(static fn (array $d): array => ['g:section_name' => 'Especificaciones', 'g:attribute_name' => $d[0], 'g:attribute_value' => $d[1]], $details);
+            }
+            if ($highlights !== []) {
+                $item['g:product_highlight'] = $highlights;
             }
             $item['g:shipping'] = [
                 'g:country' => 'CO',
-                'g:price' => ($entry['gw'] >= $min ? 0 : (int) config('shipping_cost')) . ' COP',
+                // El precio del feed es el de pagar en línea: el envío es el que cobra el carrito a ese precio.
+                'g:price' => shipping_cost_for($offer['gw']) . ' COP',
                 'g:min_handling_time' => '0',
                 'g:max_handling_time' => '0',
                 'g:min_transit_time' => (string) $daysMin,
@@ -964,9 +1093,11 @@ function faq_jsonld(array $faq): ?array
 }
 
 /**
- * Product + AggregateOffer (precio en línea, COP: el que cualquiera paga; igual al feed de Google Merchant).
- * Con ?config= y ?color= (los enlaces del feed) publica un Offer de esa variante exacta: Merchant lee
- * la página con sus actualizaciones automáticas y, si el schema dice otro precio o stock, pisa el feed.
+ * Schema de la ficha. En la URL base (la canónica), un ProductGroup con cada variante (Product + Offer con el mismo
+ * id, precio en línea y enlace que el feed): Google no admite AggregateOffer para variantes y sus resultados de
+ * comerciante piden un Offer. Con ?config= y ?color= (los enlaces del feed) publica el Product de esa variante:
+ * Merchant lee la página con sus actualizaciones automáticas y, si el schema dice otro precio o stock, pisa el feed.
+ * Con una sola variante, Product + Offer.
  */
 function product_jsonld(array $product, array $detail, string $description): array
 {
@@ -979,10 +1110,7 @@ function product_jsonld(array $product, array $detail, string $description): arr
     if ($images === [] && !empty($detail['media']['image'])) {
         $images[] = absolute_url((string) $detail['media']['image']);
     }
-    $prices = product_online_prices($product);
-    $data = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Product',
+    $base = [
         'name' => (string) $product['name'],
         'description' => $description,
         'brand' => ['@type' => 'Brand', 'name' => brand_label((string) $product['brand'])],
@@ -991,68 +1119,89 @@ function product_jsonld(array $product, array $detail, string $description): arr
     ];
     // Genéricos: sin marca en el schema (no tienen una que declarar).
     if (!brand_is_original((string) $product['brand'])) {
-        unset($data['brand']);
+        unset($base['brand']);
     }
     if ($images !== []) {
-        $data['image'] = array_values(array_unique($images));
+        $base['image'] = array_values(array_unique($images));
     }
-    $entry = selected_feed_entry($product, $detail);
-    if ($entry !== null) {
-        $prices = [(int) $entry['gw']];
-        $data['sku'] = $entry['id'];
-        $data['offers'] = [
-            '@type' => 'Offer',
-            'sku' => $entry['id'],
-            'priceCurrency' => 'COP',
-            'price' => (int) $entry['gw'],
-            'availability' => $entry['available'] ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            'itemCondition' => 'https://schema.org/NewCondition',
-            'url' => product_share_url($product, $entry['color'], $entry['sku']),
-            'seller' => ['@type' => 'Organization', 'name' => (string) config('business_name')],
-            'hasMerchantReturnPolicy' => merchant_return_policy_jsonld(),
-        ];
-    } elseif ($prices !== []) {
-        $data['offers'] = [
-            '@type' => 'AggregateOffer',
-            'priceCurrency' => 'COP',
-            'lowPrice' => min($prices),
-            'highPrice' => max($prices),
-            'offerCount' => count($prices),
-            'availability' => $detail['all_sold_out'] ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-            'itemCondition' => 'https://schema.org/NewCondition',
-            'url' => absolute_url('/productos/' . $product['slug']),
-            'seller' => ['@type' => 'Organization', 'name' => (string) config('business_name')],
-            'hasMerchantReturnPolicy' => merchant_return_policy_jsonld(),
-        ];
+    $offers = product_offer_entries($product, $detail);
+    // Como el feed: sin las variantes que no tienen foto (Google exige imagen), salvo que ninguna la tenga.
+    $withImage = array_values(array_filter($offers, static fn (array $offer): bool => $offer['image'] !== null));
+    if ($withImage !== []) {
+        $offers = $withImage;
     }
-    if (isset($data['offers'])) {
-        // Gratis si todo el rango supera el mínimo; shipping_cost si todo está por debajo;
-        // un rango que cruza el umbral no publica tarifa (sería falsa para parte de las variantes).
-        $min = (int) config('free_shipping_min');
-        $rate = min($prices) >= $min ? 0 : (max($prices) < $min ? (int) config('shipping_cost') : null);
-        if ($rate !== null) {
-            [$daysMin, $daysMax] = array_map('intval', (array) config('delivery_days', [2, 5]));
-            $data['offers']['shippingDetails'] = [
-                '@type' => 'OfferShippingDetails',
-                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => $rate, 'currency' => 'COP'],
-                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'CO'],
-                'deliveryTime' => [
-                    '@type' => 'ShippingDeliveryTime',
-                    'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY'],
-                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $daysMin, 'maxValue' => $daysMax, 'unitCode' => 'DAY'],
-                    'businessDays' => [
-                        '@type' => 'OpeningHoursSpecification',
-                        'dayOfWeek' => array_map(static fn (string $d): string => 'https://schema.org/' . $d, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']),
-                    ],
-                ],
-            ];
+    $selected = selected_feed_entry($product, $detail) ?? (count($offers) === 1 ? $offers[0] : null);
+    if ($selected !== null) {
+        $data = ['@context' => 'https://schema.org', '@type' => 'Product'] + $base + ['sku' => $selected['id']]
+            + variant_google_attrs($selected['color'], $selected['variant']);
+        if (count($offers) > 1) {
+            $data['inProductGroupWithID'] = (string) $product['slug'];
         }
+        return $data + ['offers' => offer_jsonld($selected)];
     }
-    return $data;
+    if ($offers === []) {
+        return ['@context' => 'https://schema.org', '@type' => 'Product'] + $base;
+    }
+    $variants = [];
+    $axes = ['color' => [], 'size' => [], 'material' => []];
+    foreach ($offers as $offer) {
+        $attrs = variant_google_attrs($offer['color'], $offer['variant']);
+        foreach ($attrs as $axis => $value) {
+            $axes[$axis][$value] = true;
+        }
+        $variant = ['@type' => 'Product', 'name' => product_variant_label($product, $offer['color'], $offer['variant']), 'sku' => $offer['id']];
+        if ($offer['image'] !== null) {
+            $variant['image'] = absolute_url((string) $offer['image']);
+        }
+        $variants[] = $variant + $attrs + ['offers' => offer_jsonld($offer)];
+    }
+    $group = ['@context' => 'https://schema.org', '@type' => 'ProductGroup'] + $base + ['productGroupID' => (string) $product['slug']];
+    $varies = array_keys(array_filter($axes, static fn (array $values): bool => count($values) > 1));
+    if ($varies !== []) {
+        $group['variesBy'] = array_map(static fn (string $axis): string => 'https://schema.org/' . $axis, $varies);
+    }
+    return $group + ['hasVariant' => $variants];
+}
+
+/** Offer de una variante (de product_offer_entries): precio en línea, el envío a ese precio y las devoluciones. */
+function offer_jsonld(array $offer): array
+{
+    return [
+        '@type' => 'Offer',
+        'sku' => $offer['id'],
+        'url' => $offer['url'],
+        'priceCurrency' => 'COP',
+        'price' => $offer['gw'],
+        'availability' => $offer['available'] ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        'itemCondition' => 'https://schema.org/NewCondition',
+        'seller' => ['@type' => 'Organization', 'name' => (string) config('business_name')],
+        'shippingDetails' => offer_shipping_jsonld(shipping_cost_for($offer['gw'])),
+        'hasMerchantReturnPolicy' => merchant_return_policy_jsonld(),
+    ];
+}
+
+/** Envío a Colombia (OfferShippingDetails): la tarifa dada y los días hábiles de delivery_days, igual que el feed. */
+function offer_shipping_jsonld(int $rate): array
+{
+    [$daysMin, $daysMax] = array_map('intval', (array) config('delivery_days', [2, 5]));
+    return [
+        '@type' => 'OfferShippingDetails',
+        'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => $rate, 'currency' => 'COP'],
+        'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'CO'],
+        'deliveryTime' => [
+            '@type' => 'ShippingDeliveryTime',
+            'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY'],
+            'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $daysMin, 'maxValue' => $daysMax, 'unitCode' => 'DAY'],
+            'businessDays' => [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => array_map(static fn (string $d): string => 'https://schema.org/' . $d, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']),
+            ],
+        ],
+    ];
 }
 
 /**
- * La entrada del feed que piden ?config= (SKU) y ?color= en la URL, con el mismo id que en el feed;
+ * La variante que piden ?config= (SKU) y ?color= en la URL, con el mismo id que en el feed;
  * null si la URL no trae una variante completa y válida.
  */
 function selected_feed_entry(array $product, array $detail): ?array
@@ -1062,20 +1211,19 @@ function selected_feed_entry(array $product, array $detail): ?array
         return null;
     }
     $colorParam = is_string($_GET['color'] ?? null) ? $_GET['color'] : '';
-    $entries = $detail['client']['m'];
-    $skuCount = array_count_values(array_column($entries, 'sku'));
-    foreach ($entries as $entry) {
+    foreach (product_offer_entries($product, $detail) as $entry) {
         $color = $entry['color'];
-        if ($entry['sku'] !== $sku || ($color === null ? $colorParam !== '' : color_slug($color) !== $colorParam)) {
-            continue;
+        if ($entry['sku'] === $sku && ($color === null ? $colorParam === '' : color_slug($color) === $colorParam)) {
+            return $entry;
         }
-        $entry['id'] = $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : '');
-        return $entry;
     }
     return null;
 }
 
-/** Retracto del art. 47 Ley 1480: días desde la entrega, devolución por envío (la paga el cliente). */
+/**
+ * Retracto del art. 47 Ley 1480: días desde la entrega; devolución por envío que paga el cliente
+ * (ReturnFeesCustomerResponsibility, sin monto). Enlaza la página de garantía, cambios y reembolsos.
+ */
 function merchant_return_policy_jsonld(): array
 {
     return [
@@ -1085,7 +1233,8 @@ function merchant_return_policy_jsonld(): array
         'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
         'merchantReturnDays' => (int) config('retracto_days', 5),
         'returnMethod' => 'https://schema.org/ReturnByMail',
-        'merchantReturnLink' => absolute_url('/terminos#retracto'),
+        'returnFees' => 'https://schema.org/ReturnFeesCustomerResponsibility',
+        'merchantReturnLink' => absolute_url('/garantia#retracto'),
     ];
 }
 

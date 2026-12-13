@@ -364,6 +364,15 @@ function wa_message_question(array $product): string
 // ---------------------------------------------------------------------------
 
 /**
+ * Costo del envío para un precio: 0 desde free_shipping_min; si no, shipping_cost.
+ * Regla única del carrito, el feed de Merchant y el schema de la ficha (estos dos usan el precio en línea).
+ */
+function shipping_cost_for(int $price): int
+{
+    return $price >= (int) config('free_shipping_min', 150000) ? 0 : (int) config('shipping_cost', 0);
+}
+
+/**
  * El umbral se compara con el precio que realmente se paga en cada método (6.1 del brief).
  * Por debajo del umbral el envío cuesta shipping_cost; cost_* es lo que se suma en cada método.
  * @return array{free: bool, partial: bool, label: string, cost_cash: int, cost_gateway: int}
@@ -371,11 +380,10 @@ function wa_message_question(array $product): string
 function shipping_info(int $cash, int $gateway): array
 {
     $min = (int) config('free_shipping_min', 150000);
-    $cost = (int) config('shipping_cost', 0);
-    $fee = format_price($cost);
+    $fee = format_price((int) config('shipping_cost', 0));
     $freeCash = $cash >= $min;
     $freeGateway = $gateway >= $min;
-    $costs = ['cost_cash' => $freeCash ? 0 : $cost, 'cost_gateway' => $freeGateway ? 0 : $cost];
+    $costs = ['cost_cash' => shipping_cost_for($cash), 'cost_gateway' => shipping_cost_for($gateway)];
     if ($freeCash && $freeGateway) {
         return ['free' => true, 'partial' => false, 'label' => 'Envío gratis'] + $costs;
     }
