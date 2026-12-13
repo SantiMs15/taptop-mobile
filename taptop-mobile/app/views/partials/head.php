@@ -14,6 +14,8 @@ $noindex = is_noindex() || !empty($meta['noindex']);
 <meta name="description" content="<?= e($meta['description']) ?>">
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex, nofollow">
+<?php else: ?>
+<meta name="robots" content="max-image-preview:large">
 <?php endif; ?>
 <?php if (empty($meta['noindex'])): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">

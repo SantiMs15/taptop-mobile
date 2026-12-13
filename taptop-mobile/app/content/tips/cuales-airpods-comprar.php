@@ -11,7 +11,7 @@
 return [
     'slug' => 'cuales-airpods-comprar',
     'title' => 'Cuáles AirPods comprar: generaciones, diferencias y precio',
-    'seo_title' => 'Cuáles AirPods comprar: comparación y precio en Colombia',
+    'seo_title' => '¿Cuáles son los mejores AirPods? Comparación y precio',
     'description' => 'Compara los AirPods 4 con cancelación de ruido y los AirPods Pro 3: batería, resistencia, funciones y precio en Colombia. Y un repaso a las generaciones.',
     'excerpt' => 'AirPods 4 con cancelación de ruido o AirPods Pro 3: en qué se diferencian, cuál te sirve según cómo los uses y cómo ubicar cada generación.',
     'published' => '2026-12-07',

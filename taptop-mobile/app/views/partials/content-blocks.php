@@ -2,7 +2,8 @@
 /**
  * Cuerpo de un artículo de /tips o de la guía de una categoría: bloques y preguntas frecuentes.
  * Los textos pasan por tip_inline(), que escapa y resuelve los tokens en vivo.
- * @var list<array> $blocks h2, p, ul, ol, dl; los 'products' (solo tips) ya traen tarjetas de ProductPresenter::card()
+ * @var list<array> $blocks h2, p, ul, ol, dl; los 'products' (solo tips) ya traen tarjetas de ProductPresenter::card();
+ *      'colores' trae el slug del producto y se pinta como galería con la foto de cada color (product_color_gallery)
  * @var list<array> $faq preguntas [['q' => …, 'a' => …], …]; vacía = sin sección
  * @var string $faq_id id del título de la sección de preguntas (único en la página)
  */
@@ -26,6 +27,21 @@ $faq_id = (string) ($faq_id ?? 'faq-title');
           <?php partial('product-card', ['card' => $card]); ?>
         <?php endforeach; ?>
       </div>
+      <?php elseif ($type === 'colores'): ?>
+      <?php $galleryProduct = product_repository()->findBySlug((string) $value); $gallery = $galleryProduct !== null ? product_color_gallery($galleryProduct) : []; ?>
+      <?php if ($gallery !== []): ?>
+      <ul class="tip__colors">
+        <?php foreach ($gallery as $item): ?>
+        <li class="tip__color">
+          <a class="tip__color-link" href="<?= e($item['href']) ?>">
+            <span class="plinth tip__color-plinth"><img class="tip__color-img" src="<?= e($item['image']) ?>"<?= image_srcset_attrs($item['image'], '(max-width: 600px) 31vw, 120px') ?> width="1200" height="1500"
+                 alt="<?= e($item['alt']) ?>" loading="lazy" decoding="async"></span>
+            <span class="tip__color-name"><span class="tip__color-dot" style="--dot: <?= e($item['hex']) ?>" aria-hidden="true"></span><?= e($item['name']) ?></span>
+          </a>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+      <?php endif; ?>
       <?php endif; ?>
     <?php endforeach; ?>
   </div>

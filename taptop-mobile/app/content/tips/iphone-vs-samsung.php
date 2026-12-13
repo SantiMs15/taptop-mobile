@@ -10,8 +10,8 @@
 return [
     'slug' => 'iphone-vs-samsung',
     'title' => 'iPhone vs Samsung: cuál elegir según cómo usas el celular',
-    'seo_title' => 'iPhone vs Samsung: cuál elegir según tu uso',
-    'description' => 'Apple vs Samsung en gama alta: comparamos iPhone y Galaxy por cámaras, pantalla, plegables y ecosistema para que elijas según cómo usas el celular.',
+    'seo_title' => '¿iPhone o Samsung? Cuál es mejor según tu uso',
+    'description' => '¿Qué es mejor, iPhone o Samsung? Comparamos cámara, pantalla, plegables, ecosistema y precio en Colombia para que elijas según cómo usas el celular.',
     'excerpt' => 'iPhone o Samsung no se decide por la marca sino por tu uso. Comparamos cámaras, pantalla, plegables y ecosistema de los modelos de gama alta.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',

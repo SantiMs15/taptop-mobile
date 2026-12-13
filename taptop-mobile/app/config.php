@@ -33,8 +33,12 @@ return [
 
     // --- SEO básico (textos generales ⏳ por confirmar con el cliente) -------------
     'seo_title' => 'Taptop Mobile | Celulares Apple y Samsung originales en Colombia',
-    'seo_description' => 'Celulares y tecnología Apple y Samsung 100 % originales. Dos precios claros, garantía Taptop Mobile y envío a toda Colombia.',
-    'seo_texts_confirmed' => true,
+    // {envio_gratis_desde} = free_shipping_min con formato ("$150.000"): la promesa sigue al umbral real.
+    'seo_description' => 'iPhone, Samsung Galaxy, MacBook, iPad, Apple Watch y AirPods 100 % originales. Garantía directa, envío gratis en compras desde {envio_gratis_desde} y asesoría por WhatsApp.',
+    // 2026-12-13: descripción general nueva (auditoría de CTR); vuelve a true cuando el cliente la apruebe.
+    'seo_texts_confirmed' => false,
+    // Otros nombres con que buscan la tienda (WebSite.alternateName): "taptop" a secas compite con otra marca.
+    'site_alternate_names' => ['Taptop'],
 
     // --- WhatsApp Business (único lugar donde vive el número) ----------------------
     'whatsapp_number' => '573208082188',
@@ -129,11 +133,11 @@ return [
     // El orden es el orden en la web. 'includes': categorías de datos que agrupa el menú.
     // 'lede': texto bajo el título del catálogo; la frase de garantía y envío se agrega sola.
     'categories' => [
-        'iphone' => ['path' => 'iphone', 'label' => 'iPhone', 'lede' => 'Precios en Colombia de los iPhone que tenemos, en sus distintas capacidades y colores.'],
-        'samsung' => ['path' => 'samsung', 'label' => 'Samsung', 'lede' => 'Celulares Samsung de gama alta: el plegable Galaxy Z Flip y la línea Galaxy S.'],
-        'mac' => ['path' => 'mac', 'label' => 'Mac', 'lede' => 'MacBook para llevar a todas partes y Mac mini para el escritorio, con su precio en Colombia.'],
+        'iphone' => ['path' => 'iphone', 'label' => 'iPhone', 'lede' => 'iPhone nuevos con el precio de hoy en Colombia: compara modelos, capacidad y colores.'],
+        'samsung' => ['path' => 'samsung', 'label' => 'Samsung', 'lede' => 'Celulares Samsung Galaxy de gama alta con Android: el plegable Z Flip y la línea S.'],
+        'mac' => ['path' => 'mac', 'label' => 'Mac', 'lede' => 'Computadores Apple: portátiles MacBook y Mac mini de escritorio, con su precio de hoy.'],
         'ipad' => ['path' => 'ipad', 'label' => 'iPad', 'lede' => 'Precio en Colombia de iPad Pro, iPad Air e iPad, para estudiar, trabajar o crear.'],
-        'relojes' => ['path' => 'apple-watch', 'label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra con su precio en Colombia, según la caja, la correa y el tamaño.'],
+        'relojes' => ['path' => 'apple-watch', 'label' => 'Apple Watch', 'lede' => 'Apple Watch Series y Ultra con su precio en Colombia según caja, correa y tamaño.'],
         'airpods' => ['path' => 'airpods', 'label' => 'AirPods', 'lede' => 'Precios de AirPods con cancelación activa de ruido, para música, llamadas y deporte.'],
         'accesorios' => ['path' => 'accesorios', 'label' => 'Accesorios', 'lede' => 'Apple Pencil y cargadores (adaptadores de corriente) para tus equipos.', 'includes' => ['accesorios', 'adaptadores']],
         'adaptadores' => ['label' => 'Adaptadores', 'nav' => false],

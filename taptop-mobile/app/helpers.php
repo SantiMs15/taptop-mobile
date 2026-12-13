@@ -126,8 +126,10 @@ function catalog_lede(?string $category, ?string $brand, ?array $products = null
         $text = (string) config('catalog_lede', '');
     }
     $term = $category !== null ? warranty_label(warranty_months_for($category)) . ' de ' : '';
-    // Si entre los productos listados hay alguno genérico, el texto no promete "Originales".
-    $tail = (products_all_original($products) ? 'Originales, con ' : 'Con ') . $term . 'garantía directa y envío a toda Colombia.';
+    // Si entre los productos listados hay alguno genérico, el texto no promete "Originales";
+    // y "envío gratis" solo si todos llegan al umbral (products_ship_free).
+    $tail = (products_all_original($products) ? 'Originales, con ' : 'Con ') . $term . 'garantía directa y envío '
+        . (products_ship_free($products) ? 'gratis ' : '') . 'a toda Colombia.';
     return trim($text . ' ' . $tail);
 }
 
@@ -532,13 +534,19 @@ function is_noindex(): bool
 /** WebSite: le dice a Google el nombre del sitio que muestra en los resultados. */
 function website_jsonld(): array
 {
-    return [
+    $data = [
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',
         'name' => (string) config('business_name'),
         'url' => absolute_url('/'),
         'inLanguage' => 'es-CO',
     ];
+    // Otros nombres con que buscan la tienda ("Taptop"): ayudan a Google a reconocer la marca.
+    $alternate = array_values(array_filter((array) config('site_alternate_names', []), static fn ($n): bool => is_string($n) && $n !== ''));
+    if ($alternate !== []) {
+        $data['alternateName'] = $alternate;
+    }
+    return $data;
 }
 
 function organization_jsonld(): array

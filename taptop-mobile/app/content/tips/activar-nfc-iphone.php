@@ -9,8 +9,8 @@
 return [
     'slug' => 'activar-nfc-iphone',
     'title' => 'Cómo activar el NFC en el iPhone y qué celulares tienen NFC',
-    'seo_title' => 'Cómo activar NFC en iPhone y qué celulares tienen NFC',
-    'description' => 'Cómo usar el NFC en el iPhone para pagar con Apple Pay o leer etiquetas, qué iPhone tienen NFC y cómo se activa en un Samsung Galaxy.',
+    'seo_title' => 'Cómo activar NFC en iPhone: no hay botón, así se usa',
+    'description' => 'En el iPhone el NFC no se enciende: se activa solo al pagar con Apple Pay o al leer una etiqueta. Cómo usarlo, qué iPhone lo tienen y cómo activarlo en Samsung.',
     'excerpt' => 'En el iPhone no tienes que activar el NFC. Te explicamos cómo pagar con Apple Pay, leer etiquetas y qué celulares tienen NFC.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',

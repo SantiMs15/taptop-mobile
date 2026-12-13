@@ -2659,6 +2659,70 @@ mark.todo {
   margin-block: 32px;
 }
 
+/* Galería de colores (bloque 'colores'): foto de cada color, enlazada a la ficha con ese color.
+   3 columnas en celular, 5 en el ancho del artículo. */
+.tip__body .tip__colors {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 16px 12px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.tip__color-link {
+  display: grid;
+  gap: 8px;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+/* Mismo fondo que las tarjetas (.plinth); la foto (fondo blanco) se funde con multiply. */
+.tip__color-plinth {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-field);
+}
+
+.tip__color-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.tip__color-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+
+/* Centrado con la primera línea: "Naranja cósmico" ocupa dos en celular. */
+.tip__color-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: calc((1.3em - 12px) / 2);
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: inset 0 0 0 1px rgb(13 38 85 / 0.18);
+}
+
+@media (hover: hover) {
+  .tip__color-link:hover .tip__color-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.tip__color-link:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 4px;
+  border-radius: var(--radius-field);
+}
+
 .tip__faq,
 .tip__related {
   margin-top: 56px;

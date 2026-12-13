@@ -11,8 +11,8 @@
 return [
     'slug' => 'galaxy-s26-ultra-vs-s25-ultra',
     'title' => 'Galaxy S26 Ultra vs S25 Ultra: diferencias y cuál comprar',
-    'seo_title' => 'Galaxy S26 Ultra vs S25 Ultra: diferencias reales',
-    'description' => 'Comparamos el Galaxy S26 Ultra y el S25 Ultra: procesador, pantalla, cámaras, carga, peso y SIM, para que sepas si vale la pena el modelo nuevo.',
+    'seo_title' => 'Samsung S26 Ultra vs S25 Ultra: diferencias y cuál comprar',
+    'description' => 'El S26 Ultra trae Snapdragon 8 Elite Gen 5, carga de 60 W, Privacy Display y es más delgado. Pantalla, batería y cámaras, iguales. ¿Vale la pena cambiar?',
     'excerpt' => 'El S26 Ultra y el S25 Ultra se parecen mucho por fuera. Te mostramos qué cambia de verdad: procesador, carga, Privacy Display, peso y grosor.',
     'published' => '2026-12-08',
     'updated' => '2026-12-08',

@@ -18,6 +18,13 @@ if (PHP_SAPI !== 'cli') {
 
 require dirname(__DIR__) . '/app/bootstrap.php';
 
+// Un error fatal (función que no existe, excepción) corta las pruebas: sale con 1 para que deploy.sh no publique.
+// Sin esto, el manejador del sitio imprime la página de error y el proceso termina con 0.
+set_exception_handler(static function (Throwable $e): void {
+    echo "\nERROR " . get_class($e) . ': ' . $e->getMessage() . ' (' . $e->getFile() . ':' . $e->getLine() . ")\n";
+    exit(1);
+});
+
 // Las pruebas usan products.json tal cual, sin los precios de la hoja (app/sync/).
 config_override('sheet_sync.overlay_file', '');
 
@@ -378,14 +385,14 @@ $siteHost = strtolower((string) parse_url((string) config('site_url'), PHP_URL_H
 expect(!str_ends_with($siteHost, '.hostingersite.com') || is_noindex(), 'noindex activo mientras site_url sea el dominio temporal');
 
 // --- Texto bajo el título del catálogo --------------------------------------------
-expect(str_contains(catalog_lede('iphone', null), 'iPhone') && str_ends_with(catalog_lede('iphone', null), 'Originales, con 1 año de garantía directa y envío a toda Colombia.'), 'catálogo: texto de iPhone con garantía de 1 año', catalog_lede('iphone', null));
+expect(str_contains(catalog_lede('iphone', null), 'iPhone') && str_ends_with(catalog_lede('iphone', null), 'Originales, con 1 año de garantía directa y envío gratis a toda Colombia.'), 'catálogo: texto de iPhone con garantía de 1 año', catalog_lede('iphone', null));
 expect(str_contains(catalog_lede('airpods', null), '3 meses de garantía'), 'catálogo: AirPods con garantía de accesorios', catalog_lede('airpods', null));
 expect(catalog_lede('iphone', 'apple') === catalog_lede('iphone', null) && str_contains(catalog_lede(null, 'samsung'), 'Galaxy') && catalog_lede(null, null) !== '', 'catálogo: categoría, marca y general');
-expect(str_ends_with(catalog_lede(null, null, [product()]), 'Originales, con garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede(null, 'apple'), '1 año'), 'catálogo: sin categoría no promete un plazo de garantía');
+expect(str_ends_with(catalog_lede(null, null, [product()]), 'Originales, con garantía directa y envío gratis a toda Colombia.') && !str_contains(catalog_lede(null, 'apple'), '1 año'), 'catálogo: sin categoría no promete un plazo de garantía');
 $generic = product(['slug' => 'cargador-prueba', 'brand' => 'generico', 'category' => 'adaptadores']);
 expect(brand_label('generico') === 'Genérico' && brand_label('apple') === 'Apple' && !brand_is_original('generico') && brand_is_original('apple') && brand_is_original('nicols'), 'marcas: genérico con etiqueta y sin original');
-expect(catalog_lede(null, null, [product(), $generic]) === config('catalog_lede') . ' Con garantía directa y envío a toda Colombia.', 'catálogo: sin categoría y con un genérico no dice Originales', catalog_lede(null, null, [product(), $generic]));
-expect(str_ends_with(catalog_lede('accesorios', null, [$generic]), 'Con 3 meses de garantía directa y envío a toda Colombia.') && !str_contains(catalog_lede('accesorios', null, [$generic]), 'Originales'), 'catálogo: Accesorios con un genérico no dice Originales', catalog_lede('accesorios', null, [$generic]));
+expect(catalog_lede(null, null, [product(), $generic]) === config('catalog_lede') . ' Con garantía directa y envío gratis a toda Colombia.', 'catálogo: sin categoría y con un genérico no dice Originales', catalog_lede(null, null, [product(), $generic]));
+expect(str_ends_with(catalog_lede('accesorios', null, [$generic]), 'Con 3 meses de garantía directa y envío gratis a toda Colombia.') && !str_contains(catalog_lede('accesorios', null, [$generic]), 'Originales'), 'catálogo: Accesorios con un genérico no dice Originales', catalog_lede('accesorios', null, [$generic]));
 expect(!str_contains(catalog_lede(null, null), 'Originales') && !str_contains(catalog_lede('accesorios', null), 'Originales') && str_contains(catalog_lede('iphone', null), 'Originales'), 'catálogo real: el cargador genérico quita Originales de /productos y Accesorios, no de iPhone');
 $ledes = array_map(static fn (string $c): string => catalog_lede($c, null), nav_category_keys());
 expect(count(array_unique($ledes)) === count($ledes) && !str_contains(implode(' ', $ledes), 'IVA'), 'catálogo: un texto propio por categoría', $ledes);
@@ -621,7 +628,7 @@ expect($rv['amount_matches'] === false, 'resultado: centavos distintos no coinci
 expect(expected_amount_for('TT-ABCDEF123456', $resOrder) === 81700000 && expected_amount_for('TT-APP3-0123456789', null) === 77600000 && expected_amount_for('TT-ABCDEF123456', null) === null, 'monto esperado: pedido, SKU viejo y desconocido');
 
 // --- SEO de ficha ---
-$seo = $validator->validateCatalog(['products' => [product(['seo_title' => 'Teléfono Prueba precio en Colombia', 'seo_description' => 'Compra el Teléfono Prueba {precio}. Garantía.', 'seo_intro' => 'Intro corta.'])]])['products'][0]['product'];
+$seo = $validator->validateCatalog(['products' => [product(['seo_title' => 'Teléfono Prueba precio en Colombia', 'seo_description' => 'Compra el Teléfono Prueba {precio}.', 'seo_intro' => 'Intro corta.'])]])['products'][0]['product'];
 expect($seo['seo_title'] === 'Teléfono Prueba precio en Colombia' && $seo['seo_intro'] === 'Intro corta.', 'seo: campos opcionales se conservan');
 $plainSeo = $validator->validateCatalog(['products' => [product()]])['products'][0]['product'];
 expect($plainSeo['seo_title'] === null && $plainSeo['seo_description'] === null && $plainSeo['seo_intro'] === null, 'seo: sin campos quedan null');
@@ -631,8 +638,28 @@ expect(product_seo_title($seo) === 'Teléfono Prueba precio en Colombia | ' . co
 expect(product_seo_title($plainSeo) === 'Teléfono Prueba precio en Colombia | ' . config('business_name'), 'seo: sin campo = plantilla de hoy');
 expect(str_contains(product_seo_description($seo), 'por ' . format_price(1033000)) && !str_contains(product_seo_description($seo), '{precio}'), 'seo: {precio} = desde precio en línea');
 $noPrice = $seo; foreach ($noPrice['variants'] as &$v0) { $v0['price_gateway'] = 0; } unset($v0);
-expect(product_seo_description($noPrice) === 'Compra el Teléfono Prueba. Garantía.', 'seo: {precio} sin precio desaparece limpio');
+expect(product_seo_description($noPrice) === 'Compra el Teléfono Prueba. Garantía de 1 año y envío a toda Colombia.', 'seo: {precio} sin precio desaparece limpio y el cierre no promete envío gratis', product_seo_description($noPrice));
 expect(product_price_phrase($seo) === 'por ' . format_price(1033000) && product_price_phrase($noPrice) === '', 'seo: product_price_phrase');
+
+// --- SEO: envío gratis automático en metas (umbral free_shipping_min) ---
+$cheapAcc = $validator->validateCatalog(['products' => [product(['slug' => 'cargador-prueba', 'category' => 'adaptadores', 'name' => 'Cargador Prueba', 'seo_description' => 'Cargador Prueba {precio}.', 'colors' => [],
+    'variants' => [['sku' => 'CP-1', 'storage' => null, 'color' => null, 'price_cash' => 85000, 'price_gateway' => 89000]]])]])['products'][0]['product'];
+$atThreshold = product(['variants' => [['sku' => 'TP-U', 'storage' => null, 'color' => null, 'price_cash' => 150000, 'price_gateway' => 155000]]]);
+$underThreshold = product(['variants' => [['sku' => 'TP-B', 'storage' => null, 'color' => null, 'price_cash' => 149999, 'price_gateway' => 155000]]]);
+expect(products_ship_free([product()]) && products_ship_free([$atThreshold]) && !products_ship_free([$underThreshold]), 'envío gratis: todos los precios en el umbral o más (contado y en línea)');
+expect(!products_ship_free([$cheapAcc]) && !products_ship_free([product(), $cheapAcc]) && !products_ship_free([]), 'envío gratis: un producto bajo el umbral o lista vacía = no');
+expect(product_seo_description($seo) === 'Compra el Teléfono Prueba por $1.033.000. Garantía de 1 año y envío gratis.', 'seo: la meta de la ficha cierra con garantía y envío gratis', product_seo_description($seo));
+expect(product_seo_description($cheapAcc) === 'Cargador Prueba por $89.000. Garantía de 3 meses y envío a toda Colombia.', 'seo: accesorio bajo el umbral cierra sin envío gratis', product_seo_description($cheapAcc));
+expect(str_ends_with(catalog_lede('iphone', null, [product()]), 'garantía directa y envío gratis a toda Colombia.') && !str_contains(catalog_lede('accesorios', null, [$cheapAcc]), 'gratis')
+    && str_ends_with(catalog_lede('accesorios', null, [$cheapAcc]), 'garantía directa y envío a toda Colombia.'), 'envío gratis: el texto de la categoría lo dice solo si todos sus productos llegan al umbral');
+$metaLong = [];
+foreach (product_repository()->all() as $metaProduct) {
+    $metaText = product_seo_description($metaProduct);
+    if (mb_strlen($metaText) > 160 || str_ends_with($metaText, '…')) {
+        $metaLong[] = $metaProduct['slug'] . ' (' . mb_strlen($metaText) . ')';
+    }
+}
+expect($metaLong === [], 'seo: ninguna meta de ficha real pasa de 160 ni queda recortada', $metaLong);
 
 // --- Tips ---
 require_once APP_PATH . '/content/tips.php';
@@ -688,6 +715,57 @@ foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
     expect(tip_validate([$plainKey => 'Hola {precio:iphone-17-pro-max}'] + $tipOk) !== [], "tips: token en $plainKey es error");
 }
 
+// --- Tips: meta description con precio en vivo (seo_description, opcional) ---
+$tipSeo = static fn (string $d): array => ['seo_description' => $d] + $tipOk;
+expect(tip_validate($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.')) === [], 'tips: seo_description admite {precio}', tip_validate($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.')));
+expect(tip_validate($tipSeo('Mira {producto:iphone-17-pro-max}.')) !== [] && tip_validate($tipSeo('Mira {spec:iphone-17-pro-max:Pantalla}.')) !== [] && tip_validate($tipSeo('Mira {categoria:iphone}.')) !== [], 'tips: seo_description no admite otros tokens');
+expect(tip_validate($tipSeo('Cuesta $5.400.000 hoy.')) !== [], 'tips: seo_description con precio a mano es error');
+expect(tip_validate($tipSeo('Hoy está {precio:no-existe}.')) !== [], 'tips: seo_description con producto inexistente es error');
+expect(tip_validate($tipSeo(str_repeat('a', 142) . ' {precio:iphone-17-pro-max}')) === [] && tip_validate($tipSeo(str_repeat('a', 143) . ' {precio:iphone-17-pro-max}')) !== [], 'tips: seo_description cabe en 160 aun con el precio más largo');
+expect(tip_meta_description($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.')) === 'Hoy está ' . product_cash_price_phrase($p17) . ' de contado.', 'tips: la meta usa seo_description con el precio de contado');
+expect(tip_meta_description($tipSeo('Hoy está {precio:no-existe} de contado.')) === 'D' && tip_meta_description($tipOk) === 'D', 'tips: sin precio o sin seo_description, la meta es description');
+// Producto activo pero con todas sus variantes agotadas en la hoja: el artículo cita su último precio (como la
+// ficha, que lo muestra con "Agotado"), pero la meta de Google no promete precio: vuelve a la description.
+$soldOutCatalog = $inStock;
+foreach ($soldOutCatalog['products'] as &$soldOutProduct) {
+    if ($soldOutProduct['slug'] === 'iphone-17-pro-max') {
+        foreach ($soldOutProduct['variants'] as &$soldOutVariant) {
+            $soldOutVariant['available'] = false;
+        }
+        unset($soldOutVariant);
+    }
+}
+unset($soldOutProduct);
+$soldOutPath = sys_get_temp_dir() . '/taptop-soldout-' . bin2hex(random_bytes(4)) . '.json';
+file_put_contents($soldOutPath, json_encode($soldOutCatalog, JSON_UNESCAPED_UNICODE));
+$repoInStock = product_repository();
+product_repository(new \Taptop\Repositories\JsonProductRepository($soldOutPath, APP_PATH . '/data/specs.json', $validator));
+$soldOutInline = tip_inline('El {producto:iphone-17-pro-max} está {precio:iphone-17-pro-max} de contado.');
+$soldOutMeta = tip_meta_description($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.'));
+product_repository($repoInStock);
+@unlink($soldOutPath);
+expect(str_contains($soldOutInline, 'está desde $') && !str_contains($soldOutInline, 'consulta el precio'), 'tips: producto con todo agotado, el artículo cita su último precio como la ficha', $soldOutInline);
+expect($soldOutMeta === 'D', 'tips: producto con todo agotado, la meta vuelve a description', $soldOutMeta);
+
+// --- Tips: galería de colores (bloque 'colores') ---
+$gal = product_color_gallery(product(['colors' => [
+    ['name' => 'Naranja cósmico', 'hex' => '#E5793B', 'image' => '/assets/images/products/x-naranja.webp'],
+    ['name' => 'Sin foto', 'hex' => '#000000', 'image' => null],
+]]));
+expect(count($gal) === 1 && $gal[0]['name'] === 'Naranja cósmico' && $gal[0]['alt'] === 'Teléfono Prueba en naranja cósmico'
+    && $gal[0]['href'] === '/productos/telefono-prueba?color=naranja-cosmico' && $gal[0]['image'] === '/assets/images/products/x-naranja.webp' && $gal[0]['hex'] === '#E5793B', 'tips: galería = colores con foto, alt y enlace al color', $gal);
+expect(tip_validate(['blocks' => [['colores' => 'iphone-17-pro-max']]] + $tipOk) === [], 'tips: bloque colores válido', tip_validate(['blocks' => [['colores' => 'iphone-17-pro-max']]] + $tipOk));
+expect(tip_validate(['blocks' => [['colores' => 'no-existe']]] + $tipOk) !== [] && tip_validate(['blocks' => [['colores' => ['iphone-17']]]] + $tipOk) !== [], 'tips: colores de producto inexistente o con lista es error');
+$noPhotos = null;
+foreach (product_repository()->all() as $cand) {
+    if (product_color_gallery($cand) === []) {
+        $noPhotos = $cand['slug'];
+        break;
+    }
+}
+expect($noPhotos !== null && tip_validate(['blocks' => [['colores' => $noPhotos]]] + $tipOk) !== [], 'tips: colores de un producto sin fotos por color es error', $noPhotos);
+expect(tip_product_slugs(['blocks' => [['colores' => 'iphone-17']]] + $tipOk) === ['iphone-17'], 'tips: el bloque colores cuenta como producto mostrado');
+
 // --- Tips: páginas, schema, sitemap y enlaces ---
 config_override('tips_dir', __DIR__ . '/fixtures/tips');
 $a = tip_jsonld(tip_find('prueba'));
@@ -710,6 +788,23 @@ ob_start();
 @page_tip('prueba');
 $tipOut = (string) ob_get_clean();
 expect(str_contains($tipOut, '>Prueba</h1>') && str_contains($tipOut, '<details') && str_contains($tipOut, 'class="card') && !str_contains($tipOut, '{precio') && str_contains($tipOut, 'FAQPage'), 'tips: página del artículo');
+expect(str_contains($tipOut, '<meta name="description" content="' . e('Prueba: hoy está ' . product_cash_price_phrase($p17) . ' de contado.') . '">')
+    && str_contains($tipOut, '<meta property="og:description" content="' . e('Prueba: hoy está ' . product_cash_price_phrase($p17) . ' de contado.') . '">')
+    && tip_jsonld(tip_find('prueba'))['description'] === 'Artículo de prueba para revisar la vista, el schema y el sitemap de los tips.', 'tips: meta y og con precio; Article con la description plana');
+expect(str_contains($tipOut, 'class="tip__colors"') && str_contains($tipOut, 'href="/productos/iphone-17-pro-max?color=naranja-cosmico"')
+    && str_contains($tipOut, 'alt="iPhone 17 Pro Max en naranja cósmico"') && preg_match('/<img[^>]*alt="iPhone 17 Pro Max en plata"[^>]*loading="lazy"/', $tipOut) === 1, 'tips: el artículo muestra la galería de colores');
+$cfgEnvSeo = config('environment');
+config_override('environment', 'production');
+ob_start();
+@page_tip('prueba');
+$tipProd = (string) ob_get_clean();
+config_override('environment', 'local');
+ob_start();
+@page_tip('prueba');
+$tipLocal = (string) ob_get_clean();
+config_override('environment', $cfgEnvSeo);
+expect(str_contains($tipProd, '<meta name="robots" content="max-image-preview:large">') && !str_contains($tipProd, 'noindex'), 'head: página indexable pide a Google la vista previa grande');
+expect(str_contains($tipLocal, '<meta name="robots" content="noindex, nofollow">') && !str_contains($tipLocal, 'max-image-preview'), 'head: con noindex no se pide vista previa');
 ob_start();
 @page_tips();
 $tipsOut = (string) ob_get_clean();
@@ -723,6 +818,25 @@ ob_start();
 @page_contact();
 $contactOut = (string) ob_get_clean();
 expect(substr_count($contactOut, 'href="' . e(config('google_review_url')) . '"') === 2, 'contacto y footer: enlace para dejar reseña en Google');
+
+// --- Nombre del sitio y meta general ---
+$cfgAlt = config('site_alternate_names');
+config_override('site_alternate_names', ['Taptop']);
+$wsAlt = website_jsonld();
+config_override('site_alternate_names', []);
+$wsNone = website_jsonld();
+config_override('site_alternate_names', $cfgAlt);
+expect(($wsAlt['alternateName'] ?? null) === ['Taptop'] && !array_key_exists('alternateName', $wsNone), 'schema: WebSite con los nombres alternos del sitio, si hay', $wsAlt);
+$cfgDesc = config('seo_description');
+$cfgMin = config('free_shipping_min');
+config_override('seo_description', 'Envío gratis en compras desde {envio_gratis_desde}.');
+config_override('free_shipping_min', 200000);
+$homeDesc = page_meta('home', null, '/')['description'];
+config_override('seo_description', $cfgDesc);
+config_override('free_shipping_min', $cfgMin);
+expect($homeDesc === 'Envío gratis en compras desde $200.000.', 'inicio: la meta general toma el umbral de envío gratis de la configuración', $homeDesc);
+$siteDesc = page_meta('home', null, '/')['description'];
+expect(mb_strlen($siteDesc) <= 160 && !str_contains($siteDesc, '{'), 'inicio: meta general real sin marcadores y de 160 o menos', $siteDesc);
 
 // --- Productos genéricos: sin sello de original ni marca en el schema -------------------
 ob_start();
@@ -862,6 +976,20 @@ expect(category_content('iphone') === null && array_keys(category_content_errors
 unlink($catEmpty . '/iphone.php');
 rmdir($catEmpty);
 expect(category_seo_title('relojes') === 'Reloj Apple Watch: precio en Colombia', 'categorías: título SEO de Apple Watch');
+$cfgMinCat = config('free_shipping_min');
+$iphoneFree = category_seo_title('iphone');
+config_override('free_shipping_min', 999999999);
+$iphoneNotFree = category_seo_title('iphone');
+config_override('free_shipping_min', $cfgMinCat);
+expect(str_contains($iphoneFree, 'envío gratis') && !str_contains($iphoneNotFree, 'gratis') && str_starts_with($iphoneNotFree, 'iPhone'), 'categorías: el título de iPhone promete envío gratis solo si todos llegan al umbral', [$iphoneFree, $iphoneNotFree]);
+$catSeoLong = [];
+foreach (nav_category_keys() as $catKey) {
+    $catLede = catalog_lede($catKey, null);
+    if (mb_strlen($catLede) > 160) {
+        $catSeoLong[] = $catKey . ' (' . mb_strlen($catLede) . ')';
+    }
+}
+expect($catSeoLong === [], 'categorías: meta sin recortar (160 o menos)', $catSeoLong);
 config_override('categories_dir', APP_PATH . '/content/categorias');
 // Todo archivo de guía presente debe validar, y cada categoría del menú debe tener su guía válida.
 expect(category_content_errors() === [], 'guía: todos los archivos reales validan', category_content_errors());

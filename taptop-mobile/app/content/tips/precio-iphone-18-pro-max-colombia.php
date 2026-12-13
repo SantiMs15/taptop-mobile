@@ -12,8 +12,9 @@
 return [
     'slug' => 'precio-iphone-18-pro-max-colombia',
     'title' => 'Precio del iPhone 18 Pro Max en Colombia: cuánto vale, colores y lanzamiento',
-    'seo_title' => 'iPhone 18 Pro Max en Colombia: precio, colores y salida',
+    'seo_title' => 'iPhone 18 Pro Max: precio en Colombia hoy, colores y salida',
     'description' => 'Cuánto vale el iPhone 18 Pro Max en Colombia, cuándo salió, sus cuatro colores, qué trae y en qué cambia frente al iPhone 17 Pro Max.',
+    'seo_description' => 'El iPhone 18 Pro Max está {precio:iphone-18-pro-max} de contado en Taptop Mobile. Salió en septiembre de 2026 en negro, plata, glaciar y borgoña. Qué trae y qué cambia.',
     'excerpt' => 'Precio del iPhone 18 Pro Max en Colombia, fecha de lanzamiento, colores, lo que trae y las diferencias con el iPhone 17 Pro Max.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',

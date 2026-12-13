@@ -6,8 +6,9 @@
 return [
     'slug' => 'precio-iphone-17-pro-max-colombia',
     'title' => 'Precio del iPhone 17 Pro Max en Colombia: cuánto vale y qué te llevas',
-    'seo_title' => 'iPhone 17 Pro Max precio Colombia: cuánto vale hoy',
+    'seo_title' => '¿Cuánto vale el iPhone 17 Pro Max en Colombia? Precio hoy',
     'description' => 'Cuánto vale el iPhone 17 Pro Max en Colombia, qué trae la caja, sus colores, la versión eSIM o con SIM física y qué dice Apple sobre la RAM.',
+    'seo_description' => 'El iPhone 17 Pro Max está {precio:iphone-17-pro-max} de contado en Taptop Mobile. De qué depende el precio, qué trae la caja, sus colores y si es eSIM o SIM física.',
     'excerpt' => 'Precio del iPhone 17 Pro Max en Colombia, colores, capacidad de 256 GB, versiones de SIM y por qué no encontrarás la RAM en la ficha de Apple.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',

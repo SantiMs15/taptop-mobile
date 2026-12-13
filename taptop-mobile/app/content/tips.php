@@ -4,6 +4,9 @@
  * Los precios (de contado, como en las tarjetas) y datos técnicos de productos a la venta se escriben como tokens en vivo, nunca a mano:
  *   {precio:<slug>}  {precio:<slug>:<sku>}  {spec:<slug>:<título>}  {producto:<slug>}
  * Enlace a una categoría del menú: {categoria:<clave>} o {categoria:<clave>:<texto>}.
+ * Galería con la foto de cada color de un producto del catálogo: bloque ['colores' => '<slug>'].
+ * Meta description con precio en vivo: 'seo_description' (opcional, solo admite {precio:…}); si algún
+ * precio no está disponible, la meta vuelve a 'description', que siempre es texto plano.
  */
 
 declare(strict_types=1);
@@ -11,6 +14,8 @@ declare(strict_types=1);
 const TIP_SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
 const TIP_PRICE_PATTERN = '/\$\s?\d{1,3}(\.\d{3})+/u';
 const TIP_TOKEN_PATTERN = '/\{(precio|spec|producto|categoria):([^{}]+)\}/u';
+/** El precio más largo que puede imprimir un {precio:…}: con él se mide si seo_description cabe en 160. */
+const TIP_PRICE_LONGEST = 'desde $99.999.999';
 
 function tip_dir(): string
 {
@@ -21,7 +26,7 @@ function tip_dir(): string
 function tip_texts(array $tip): array
 {
     $texts = [];
-    foreach (['title', 'seo_title', 'description', 'excerpt', 'h1'] as $key) {
+    foreach (['title', 'seo_title', 'description', 'seo_description', 'excerpt', 'h1'] as $key) {
         if (is_string($tip[$key] ?? null)) {
             $texts[] = $tip[$key];
         }
@@ -76,6 +81,9 @@ function tip_product_slugs(array $tip): array
                 }
             }
         }
+        if (is_array($block) && is_string($block['colores'] ?? null)) {
+            $slugs[] = $block['colores'];
+        }
     }
     return array_values(array_unique($slugs));
 }
@@ -127,13 +135,14 @@ function content_validate_body(array $raw): array
         foreach ($blocks as $i => $block) {
             $n = $i + 1;
             if (!is_array($block) || count($block) !== 1) {
-                $errors[] = "bloque {$n}: debe tener una sola clave (h2, p, ul, ol, dl o products).";
+                $errors[] = "bloque {$n}: debe tener una sola clave (h2, p, ul, ol, dl, products o colores).";
                 continue;
             }
             $type = (string) array_key_first($block);
             $value = $block[$type];
             $valid = match ($type) {
                 'h2', 'p' => is_string($value) && trim($value) !== '',
+                'colores' => is_string($value) && preg_match(TIP_SLUG_PATTERN, $value) === 1,
                 'ul', 'ol', 'products' => is_array($value) && array_is_list($value) && $value !== []
                     && array_filter($value, static fn ($v): bool => !is_string($v) || $v === '') === [],
                 'dl' => is_array($value) && $value !== [] && !array_is_list($value)
@@ -153,6 +162,12 @@ function content_validate_body(array $raw): array
     foreach (tip_product_slugs($raw) as $productSlug) {
         if ($repository->findBySlug($productSlug) === null) {
             $errors[] = "producto inexistente: {$productSlug}";
+        }
+    }
+    foreach ($blocks as $block) {
+        $galleryProduct = isset($block['colores']) ? $repository->findBySlug($block['colores']) : null;
+        if ($galleryProduct !== null && product_color_gallery($galleryProduct) === []) {
+            $errors[] = "colores: {$block['colores']} no tiene fotos por color.";
         }
     }
     foreach (tip_texts($raw) as $text) {
@@ -227,6 +242,19 @@ function tip_validate(mixed $raw): array
             $errors[] = "{$key}: obligatorio, formato AAAA-MM-DD.";
         }
     }
+    if (array_key_exists('seo_description', $raw)) {
+        $seoDescription = $raw['seo_description'];
+        if (!is_string($seoDescription) || trim($seoDescription) === '') {
+            $errors[] = 'seo_description: si va, debe ser un texto no vacío.';
+        } else {
+            // Se mide con el precio más largo posible: la meta nunca pasa de 160 aunque el precio suba.
+            // Callback y no preg_replace: en el reemplazo "$99" sería una referencia a un grupo.
+            $longest = mb_strlen((string) preg_replace_callback(TIP_TOKEN_PATTERN, static fn (): string => TIP_PRICE_LONGEST, $seoDescription));
+            if ($longest > 160) {
+                $errors[] = "seo_description: máximo 160 caracteres con el precio más largo (tiene {$longest}).";
+            }
+        }
+    }
     $headOk = $errors === [];
     $errors = array_merge($errors, content_validate_body($raw));
     if (!$headOk) {
@@ -236,6 +264,10 @@ function tip_validate(mixed $raw): array
         if (preg_match(TIP_TOKEN_PATTERN, $raw[$plainKey]) === 1) {
             $errors[] = "{$plainKey}: no admite tokens (se imprime como texto plano).";
         }
+    }
+    if (isset($raw['seo_description']) && preg_match_all(TIP_TOKEN_PATTERN, $raw['seo_description'], $seoTokens) > 0
+        && array_diff($seoTokens[1], ['precio']) !== []) {
+        $errors[] = 'seo_description: solo admite {precio:…} (la meta es texto plano).';
     }
     return $errors;
 }
@@ -315,20 +347,8 @@ function tip_inline(string $text): string
             return '<a href="' . $href . '">' . e($product['name']) . '</a>';
         }
         if ($m[1] === 'precio') {
-            $fallback = 'consulta el precio en la <a href="' . $href . '">ficha</a>';
-            if (!$product['available']) {
-                return $fallback;
-            }
-            if (!isset($parts[1])) {
-                $phrase = product_cash_price_phrase($product);
-                return $phrase !== '' ? e($phrase) : $fallback;
-            }
-            foreach ($product['variants'] as $variant) {
-                if ($variant['sku'] === $parts[1]) {
-                    return $variant['available'] && (int) $variant['price_cash'] > 0 ? e(format_price((int) $variant['price_cash'])) : $fallback;
-                }
-            }
-            return $fallback;
+            $price = tip_price_text(implode(':', $parts));
+            return $price !== null ? e($price) : 'consulta el precio en la <a href="' . $href . '">ficha</a>';
         }
         // spec
         $fallback = 'consulta la <a href="' . $href . '">ficha</a>';
@@ -342,6 +362,47 @@ function tip_inline(string $text): string
         }
         return $fallback;
     }, e($text));
+}
+
+/**
+ * Precio de contado de un token {precio:<slug>} o {precio:<slug>:<sku>} ("desde $4.400.000" o "$4.400.000"),
+ * o null si el producto no existe, está retirado, esa variante está agotada o no tiene precio.
+ * Con $forSale, también null si todo el producto está agotado: en el artículo se cita el último precio,
+ * como la ficha, pero la meta de Google no debe prometer un precio de algo que hoy no se puede comprar.
+ */
+function tip_price_text(string $arg, bool $forSale = false): ?string
+{
+    $parts = explode(':', $arg, 3);
+    $product = preg_match(TIP_SLUG_PATTERN, $parts[0]) === 1 ? product_repository()->findBySlug($parts[0]) : null;
+    if ($product === null || !$product['available'] || ($forSale && product_all_sold_out($product))) {
+        return null;
+    }
+    if (!isset($parts[1])) {
+        $phrase = product_cash_price_phrase($product);
+        return $phrase !== '' ? $phrase : null;
+    }
+    foreach ($product['variants'] as $variant) {
+        if ($variant['sku'] === $parts[1]) {
+            return $variant['available'] && (int) $variant['price_cash'] > 0 ? format_price((int) $variant['price_cash']) : null;
+        }
+    }
+    return null;
+}
+
+/** Meta description del artículo: seo_description con el precio en vivo; si falta algún precio, la description plana. */
+function tip_meta_description(array $tip): string
+{
+    $custom = $tip['seo_description'] ?? null;
+    if (!is_string($custom) || trim($custom) === '') {
+        return (string) $tip['description'];
+    }
+    $missing = false;
+    $text = preg_replace_callback(TIP_TOKEN_PATTERN, static function (array $m) use (&$missing): string {
+        $price = $m[1] === 'precio' ? tip_price_text($m[2], true) : null;
+        $missing = $missing || $price === null;
+        return (string) $price;
+    }, $custom);
+    return $missing || $text === null ? (string) $tip['description'] : $text;
 }
 
 /** Texto plano con los tokens resueltos (schema): sin etiquetas ni entidades HTML. */

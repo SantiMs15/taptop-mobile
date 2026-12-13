@@ -140,6 +140,12 @@ function normalize_request_path(string $uri): ?string
     return $path === '' ? '/' : $path;
 }
 
+/** Meta general (config seo_description): {envio_gratis_desde} = umbral de envío gratis, p. ej. "$150.000". */
+function site_description(): string
+{
+    return str_replace('{envio_gratis_desde}', format_price((int) config('free_shipping_min', 150000)), (string) config('seo_description'));
+}
+
 /** Metadatos de página para head.php. */
 function page_meta(string $id, ?string $title, string $path, array $scripts = [], array $extra = []): array
 {
@@ -147,7 +153,7 @@ function page_meta(string $id, ?string $title, string $path, array $scripts = []
     return $extra + [
         'id' => $id,
         'title' => $title === null ? (string) config('seo_title') : $title . ' | ' . $brand,
-        'description' => (string) config('seo_description'),
+        'description' => site_description(),
         'path' => $path,
         'og_image' => absolute_url(asset('images/brand/og-default.jpg')),
         'og_type' => 'website',
@@ -363,7 +369,7 @@ function page_tip(string $slug): void
     render_page('tip', [
         'meta' => page_meta('tip', $tip['title'], '/tips/' . $slug, $hasCards ? ['color-swatches.js'] : [], array_filter([
             'title' => mb_strlen($full) <= 65 ? $full : $tip['seo_title'],
-            'description' => $tip['description'],
+            'description' => tip_meta_description($tip),
             'og_type' => 'article',
             'og_image' => tip_image($tip),
             'jsonld' => array_values(array_filter([
@@ -413,7 +419,7 @@ function page_policy(string $key): void
     $policy = policy_pages()[$key];
     render_page('policy', [
         'meta' => page_meta('policy', $policy['title'], '/' . $key, [], [
-            'description' => seo_clip((string) ($policy['intro'] ?? '')) ?: (string) config('seo_description'),
+            'description' => seo_clip((string) ($policy['intro'] ?? '')) ?: site_description(),
         ]),
         'policy' => $policy,
         'policy_key' => $key,
@@ -735,6 +741,16 @@ function llms_product_summary(array $product): string
 // SEO: descripciones y datos estructurados
 // ---------------------------------------------------------------------------
 
+/**
+ * Nada del producto se puede comprar hoy: ninguna combinación de color y variante disponible
+ * (la hoja agota por variante y por color; el 'available' del producto solo lo retira entero).
+ */
+function product_all_sold_out(array $product): bool
+{
+    $card = product_presenter()->card($product, 'tips');
+    return $card === null || $card['all_sold_out'];
+}
+
 /** Recorta a ~$max caracteres sin cortar palabras (meta description). */
 function seo_clip(string $text, int $max = 160): string
 {
@@ -788,19 +804,44 @@ function product_cash_price_phrase(array $product): string
     return (count(array_unique($prices)) > 1 ? 'desde ' : 'por ') . format_price(min($prices));
 }
 
-/** "Compra iPhone 18 Pro Max original en Colombia desde $5.400.000. Garantía de 1 año…" (o seo_description propia, con {precio}). */
+/**
+ * Envío gratis para todos estos productos: el precio más bajo de cada uno, de contado y en línea,
+ * llega a free_shipping_min (misma regla que shipping_info). Lista vacía o sin precios = no.
+ */
+function products_ship_free(array $products): bool
+{
+    foreach ($products as $product) {
+        $cash = product_online_prices($product, 'price_cash');
+        $gateway = product_online_prices($product);
+        if ($cash === [] || $gateway === [] || !shipping_info(min($cash), min($gateway))['free']) {
+            return false;
+        }
+    }
+    return $products !== [];
+}
+
+/** Cierre de la meta de la ficha: "Garantía de 1 año y envío gratis." (o "… y envío a toda Colombia." bajo el umbral). */
+function product_seo_closing(array $product): string
+{
+    return 'Garantía de ' . warranty_label(warranty_months_for((string) $product['category']))
+        . ' y envío ' . (products_ship_free([$product]) ? 'gratis.' : 'a toda Colombia.');
+}
+
+/**
+ * "Compra iPhone 18 Pro Max original en Colombia desde $5.400.000. Garantía de 1 año y envío gratis."
+ * (o seo_description propia, con {precio}). El cierre de garantía y envío lo agrega siempre el código.
+ */
 function product_seo_description(array $product): string
 {
+    $closing = product_seo_closing($product);
     $custom = $product['seo_description'] ?? null;
     if (is_string($custom) && $custom !== '') {
         $text = str_replace('{precio}', product_price_phrase($product), $custom);
         $text = preg_replace(['/\s+/u', '/\s+([.,;:])/u'], [' ', '$1'], $text) ?? $text;
-        return seo_clip($text);
+        return seo_clip(trim($text) . ' ' . $closing);
     }
     $phrase = product_price_phrase($product);
-    $text = 'Compra ' . $product['name'] . ' original en Colombia' . ($phrase !== '' ? ' ' . $phrase : '');
-    $text .= '. Garantía de ' . warranty_label(warranty_months_for((string) $product['category']))
-        . ' con ' . config('business_name') . ' y envío a toda Colombia.';
+    $text = 'Compra ' . $product['name'] . ' original en Colombia' . ($phrase !== '' ? ' ' . $phrase : '') . '. ' . $closing;
     $summary = ltrim(llms_product_summary($product), ': ');
     if ($summary !== '' && mb_strlen($text . ' ' . $summary) <= 160) {
         $text .= ' ' . mb_strtoupper(mb_substr($summary, 0, 1)) . mb_substr($summary, 1) . '.';
@@ -808,14 +849,20 @@ function product_seo_description(array $product): string
     return seo_clip($text);
 }
 
-/** Título SEO de la página de categoría (/iphone, /apple-watch…; sin la marca de la tienda), con la búsqueda principal. */
+/**
+ * Título SEO de la página de categoría (/iphone, /apple-watch…; sin la marca de la tienda), con la búsqueda principal.
+ * Máximo 49 caracteres: con " | Taptop Mobile" cabe en 65. iPhone dice "envío gratis" solo si todos sus productos llegan al umbral.
+ */
 function category_seo_title(string $key): string
 {
+    if ($key === 'iphone' && products_ship_free(product_repository()->filter(category_data_keys('iphone'), null))) {
+        return 'iPhone en Colombia: precios y envío gratis';
+    }
     return [
         'iphone' => 'iPhone originales: precio en Colombia',
-        'samsung' => 'Celulares Samsung gama alta en Colombia',
-        'mac' => 'MacBook y Mac mini: precio en Colombia',
-        'ipad' => 'iPad: precio en Colombia',
+        'samsung' => 'Celulares Samsung gama alta: precio en Colombia',
+        'mac' => 'Computadores Apple: precio de MacBook y Mac mini',
+        'ipad' => 'iPad Pro, iPad Air e iPad: precio en Colombia',
         'relojes' => 'Reloj Apple Watch: precio en Colombia',
         'airpods' => 'AirPods originales: precio en Colombia',
         'accesorios' => 'Apple Pencil y cargadores para iPhone',
@@ -839,6 +886,31 @@ function breadcrumb_jsonld(array $items): array
         $list[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => absolute_url($path)];
     }
     return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
+}
+
+/**
+ * Galería de colores (bloque 'colores' de /tips y guías): cada color del producto que tiene foto, en el orden
+ * del catálogo, con alt "iPhone 17 en lavanda" y enlace a la ficha con ese color elegido.
+ * @return list<array{name: string, alt: string, href: string, image: string, hex: string}>
+ */
+function product_color_gallery(array $product): array
+{
+    $items = [];
+    foreach ((array) ($product['colors'] ?? []) as $color) {
+        $image = $color['image'] ?? null;
+        if (!is_string($image) || $image === '') {
+            continue;
+        }
+        $name = (string) $color['name'];
+        $items[] = [
+            'name' => $name,
+            'alt' => $product['name'] . ' en ' . mb_strtolower(mb_substr($name, 0, 1)) . mb_substr($name, 1),
+            'href' => '/productos/' . $product['slug'] . '?color=' . color_slug($name),
+            'image' => $image,
+            'hex' => (string) ($color['hex'] ?? ''),
+        ];
+    }
+    return $items;
 }
 
 /** Foto principal (URL absoluta) del primer producto del artículo, o null si no muestra productos. */

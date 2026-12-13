@@ -8,8 +8,8 @@
 return [
     'slug' => 'apple-pencil-compatibilidad',
     'title' => 'Apple Pencil: qué modelo es compatible con tu iPad',
-    'seo_title' => 'Apple Pencil: compatibilidad con cada iPad',
-    'description' => 'Qué Apple Pencil funciona con tu iPad: Apple Pencil Pro, Apple Pencil USB-C y los de 1.ª y 2.ª generación, con la lista de compatibilidad de Apple.',
+    'seo_title' => 'Compatibilidad Apple Pencil: qué modelo sirve para tu iPad',
+    'description' => 'Pencil Pro, USB-C, 2.ª o 1.ª generación: cuál funciona con tu iPad según la lista de Apple, con iPad A16, iPad Air M2 a M4 e iPad Pro M4 y M5.',
     'excerpt' => 'No todos los Apple Pencil funcionan con todos los iPad. Te mostramos qué modelo va con cada iPad según Apple y en qué se diferencian.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',

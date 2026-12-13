@@ -8,6 +8,7 @@ return [
     'title' => 'Prueba',
     'seo_title' => 'Prueba',
     'description' => 'Artículo de prueba para revisar la vista, el schema y el sitemap de los tips.',
+    'seo_description' => 'Prueba: hoy está {precio:iphone-17-pro-max} de contado.',
     'excerpt' => 'Artículo de prueba con todos los tipos de bloque.',
     'published' => '2026-12-06',
     'updated' => '2026-12-06',
@@ -18,6 +19,7 @@ return [
         ['ul' => ['Capacidad según cuántas fotos y videos guardas.', 'Pantalla: {spec:iphone-17-pro-max:Pantalla}.']],
         ['ol' => ['Elige el modelo.', 'Elige la capacidad.']],
         ['dl' => ['Batería' => '{spec:iphone-17-pro-max:Batería}', 'Peso' => '{spec:iphone-17-pro-max:Peso}']],
+        ['colores' => 'iphone-17-pro-max'],
         ['products' => ['iphone-17-pro-max']],
     ],
     'faq' => [

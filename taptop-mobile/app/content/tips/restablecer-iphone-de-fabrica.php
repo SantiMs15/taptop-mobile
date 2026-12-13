@@ -10,8 +10,8 @@
 return [
     'slug' => 'restablecer-iphone-de-fabrica',
     'title' => 'Cómo restablecer de fábrica un iPhone (y solo la red)',
-    'seo_title' => 'Cómo restablecer de fábrica un iPhone paso a paso',
-    'description' => 'Pasos de Apple para restablecer de fábrica un iPhone, qué hacer antes (respaldo, Buscar, cuenta de Apple) y cómo restablecer solo la configuración de red.',
+    'seo_title' => 'Cómo resetear un iPhone de fábrica (formatear) paso a paso',
+    'description' => 'Configuración > General > Transferir o restablecer iPhone: los pasos de Apple, qué hacer antes para no perder tus fotos y cómo resetear solo la red.',
     'excerpt' => 'Los pasos oficiales para dejar tu iPhone como nuevo, qué hacer antes de borrarlo y cuándo basta con restablecer la configuración de red.',
     'published' => '2026-12-07',
     'updated' => '2026-12-07',
