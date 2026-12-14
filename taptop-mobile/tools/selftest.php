@@ -664,10 +664,10 @@ expect($metaLong === [], 'seo: ninguna meta de ficha real pasa de 160 ni queda r
 // --- Tips ---
 require_once APP_PATH . '/content/tips.php';
 $p17 = product_repository()->findBySlug('iphone-17-pro-max');
-expect(tip_inline('Vale {precio:iphone-17-pro-max}') === 'Vale ' . e(product_cash_price_phrase($p17)) && str_contains(product_cash_price_phrase($p17), format_price(min(array_column(array_filter($p17['variants'], static fn (array $v): bool => !empty($v['available'])), 'price_cash')))), 'tips: token precio = precio de contado');
+expect(tip_inline('Vale {precio:iphone-17-pro-max}') === 'Vale ' . e(product_price_phrase($p17, 'price_cash')) && str_contains(product_price_phrase($p17, 'price_cash'), format_price(min(array_column(array_filter($p17['variants'], static fn (array $v): bool => !empty($v['available'])), 'price_cash')))), 'tips: token precio = precio de contado');
 $v17 = null; foreach ($p17['variants'] as $vv) { if (!empty($vv['available'])) { $v17 = $vv; break; } }
 expect($v17 !== null && tip_inline('{precio:iphone-17-pro-max:' . $v17['sku'] . '}') === e(format_price((int) $v17['price_cash'])), 'tips: token precio por SKU = contado');
-expect(product_cash_price_phrase($seo) === 'por ' . format_price(1000000) && product_price_phrase($seo) === 'por ' . format_price(1033000), 'tips: frase de contado sin tocar la de la ficha');
+expect(product_price_phrase($seo, 'price_cash') === 'por ' . format_price(1000000) && product_price_phrase($seo) === 'por ' . format_price(1033000), 'tips: frase de contado sin tocar la de la ficha');
 expect(str_contains(tip_inline('{precio:no-existe}'), 'consulta el precio'), 'tips: precio de slug inexistente cae en fallback');
 expect(str_contains(tip_inline('{precio:iphone-17-pro-max:SKU-FALSO}'), 'consulta el precio'), 'tips: SKU inexistente cae en fallback');
 expect(!str_contains(tip_inline('{spec:iphone-17-pro-max:No existe}'), '{spec'), 'tips: spec ausente no deja el token');
@@ -722,7 +722,7 @@ expect(tip_validate($tipSeo('Mira {producto:iphone-17-pro-max}.')) !== [] && tip
 expect(tip_validate($tipSeo('Cuesta $5.400.000 hoy.')) !== [], 'tips: seo_description con precio a mano es error');
 expect(tip_validate($tipSeo('Hoy está {precio:no-existe}.')) !== [], 'tips: seo_description con producto inexistente es error');
 expect(tip_validate($tipSeo(str_repeat('a', 142) . ' {precio:iphone-17-pro-max}')) === [] && tip_validate($tipSeo(str_repeat('a', 143) . ' {precio:iphone-17-pro-max}')) !== [], 'tips: seo_description cabe en 160 aun con el precio más largo');
-expect(tip_meta_description($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.')) === 'Hoy está ' . product_cash_price_phrase($p17) . ' de contado.', 'tips: la meta usa seo_description con el precio de contado');
+expect(tip_meta_description($tipSeo('Hoy está {precio:iphone-17-pro-max} de contado.')) === 'Hoy está ' . product_price_phrase($p17, 'price_cash') . ' de contado.', 'tips: la meta usa seo_description con el precio de contado');
 expect(tip_meta_description($tipSeo('Hoy está {precio:no-existe} de contado.')) === 'D' && tip_meta_description($tipOk) === 'D', 'tips: sin precio o sin seo_description, la meta es description');
 // Producto activo pero con todas sus variantes agotadas en la hoja: el artículo cita su último precio (como la
 // ficha, que lo muestra con "Agotado"), pero la meta de Google no promete precio: vuelve a la description.
@@ -788,8 +788,8 @@ ob_start();
 @page_tip('prueba');
 $tipOut = (string) ob_get_clean();
 expect(str_contains($tipOut, '>Prueba</h1>') && str_contains($tipOut, '<details') && str_contains($tipOut, 'class="card') && !str_contains($tipOut, '{precio') && str_contains($tipOut, 'FAQPage'), 'tips: página del artículo');
-expect(str_contains($tipOut, '<meta name="description" content="' . e('Prueba: hoy está ' . product_cash_price_phrase($p17) . ' de contado.') . '">')
-    && str_contains($tipOut, '<meta property="og:description" content="' . e('Prueba: hoy está ' . product_cash_price_phrase($p17) . ' de contado.') . '">')
+expect(str_contains($tipOut, '<meta name="description" content="' . e('Prueba: hoy está ' . product_price_phrase($p17, 'price_cash') . ' de contado.') . '">')
+    && str_contains($tipOut, '<meta property="og:description" content="' . e('Prueba: hoy está ' . product_price_phrase($p17, 'price_cash') . ' de contado.') . '">')
     && tip_jsonld(tip_find('prueba'))['description'] === 'Artículo de prueba para revisar la vista, el schema y el sitemap de los tips.', 'tips: meta y og con precio; Article con la description plana');
 expect(str_contains($tipOut, 'class="tip__colors"') && str_contains($tipOut, 'href="/productos/iphone-17-pro-max?color=naranja-cosmico"')
     && str_contains($tipOut, 'alt="iPhone 17 Pro Max en naranja cósmico"') && preg_match('/<img[^>]*alt="iPhone 17 Pro Max en plata"[^>]*loading="lazy"/', $tipOut) === 1, 'tips: el artículo muestra la galería de colores');

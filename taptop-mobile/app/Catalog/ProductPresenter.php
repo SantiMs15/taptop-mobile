@@ -51,7 +51,6 @@ final class ProductPresenter
         $view['sizes'] = $product['sizes'] ?? [];
         $view['specs'] = $product['specs'];
         $view['specs_status'] = $product['specs_status'];
-        $view['question_wa'] = whatsapp_link(wa_message_question($product));
         $view['client']['srcsets'] = self::srcsets($view['client']);
         return $view;
     }
@@ -73,11 +72,6 @@ final class ProductPresenter
             }
         });
         return $map;
-    }
-
-    public function showPlaceholders(): bool
-    {
-        return $this->showPlaceholders;
     }
 
     private function build(array $product, string $placement, string $page, string $mode, ?string $preferredSku, ?string $preferredColor = null): ?array
@@ -249,9 +243,7 @@ final class ProductPresenter
             'brand_label' => brand_label($product['brand']),
             'brand_original' => brand_is_original($product['brand']),
             'category' => $product['category'],
-            'category_label' => category_label($product['category']),
             'url' => url('/productos/' . $product['slug']),
-            'placement' => $placement,
             'kind' => $kind,
             'colors' => $viewColors,
             'options' => $viewOptions,
@@ -283,7 +275,6 @@ final class ProductPresenter
                 'sel' => ['c' => $hasColors ? $selColor : null, 'o' => $selOption],
                 'from' => $from,
                 'name' => $product['name'],
-                'placeholderAlt' => 'Imagen de referencia de ' . $product['name'],
             ] + ($configurable ? ['cfg' => $this->configurator($product, $viewOptions)] : []),
         ];
     }

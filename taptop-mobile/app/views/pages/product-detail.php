@@ -1,7 +1,8 @@
 <?php
 /**
  * Detalle (6.2): solo especificaciones, sin texto comercial. Foto + selectores + dos precios +
- * "Confirmar disponibilidad" y "Resolver una duda", bloque de confianza, slides y acordeón.
+ * "Comprar ahora", "Agregar al carrito" y "Confirmar disponibilidad" por WhatsApp, bloque de
+ * confianza, slides y acordeón.
  * @var array $product vista de ProductPresenter::detail()
  * @var string $nav_category
  * @var ?array $guide texto propio y preguntas frecuentes (app/content/product-guides.php) o null
@@ -53,7 +54,7 @@ $ctaTrack = $product['track'] + [
       <?php endif; ?>
 
       <div class="pdp__actions">
-        <?php if (wompi() !== null): // SPIKE Wompi: pago con pasarela al precio con tarjeta. ?>
+        <?php if (wompi() !== null): // Pago con Wompi al precio con tarjeta. ?>
         <a class="btn btn--metal btn--block" href="<?= e((string) $current['buy']) ?>" data-buy<?= $current['buy'] === null ? ' hidden' : '' ?>>
           <span>Comprar ahora</span>
         </a>

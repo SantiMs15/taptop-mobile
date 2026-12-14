@@ -378,7 +378,7 @@ function tip_price_text(string $arg, bool $forSale = false): ?string
         return null;
     }
     if (!isset($parts[1])) {
-        $phrase = product_cash_price_phrase($product);
+        $phrase = product_price_phrase($product, 'price_cash');
         return $phrase !== '' ? $phrase : null;
     }
     foreach ($product['variants'] as $variant) {

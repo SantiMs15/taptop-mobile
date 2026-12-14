@@ -1,6 +1,6 @@
 <?php
 /**
- * SPIKE Wompi: resultado del pago. El estado viene de la API de Wompi, no de la URL de regreso.
+ * Resultado del pago con Wompi. El estado viene de la API de Wompi, no de la URL de regreso.
  * @var string|null $error
  * @var bool $sandbox
  * @var string $status APPROVED | DECLINED | VOIDED | ERROR | PENDING

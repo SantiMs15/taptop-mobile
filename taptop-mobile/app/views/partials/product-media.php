@@ -1,7 +1,7 @@
 <?php
 /**
  * Imagen del producto sobre el pedestal. Con foto propia del color se muestra la foto;
- * si no, la silueta de referencia teñida con el color elegido (Etapa 0).
+ * si no, la silueta de referencia teñida con el color elegido.
  * color-swatches.js cambia una u otra al elegir otro color.
  * @var array $card
  * @var string $sizes atributo sizes de la foto

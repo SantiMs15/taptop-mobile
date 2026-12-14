@@ -15,9 +15,9 @@ use Taptop\Repositories\ProductRepository;
 // ---------------------------------------------------------------------------
 
 /**
- * Lee config.php con notación de puntos: config('db.host').
+ * Lee config.php con notación de puntos: config('mail.host').
  * Si existe app/config.local.php (no va a Git), sus valores reemplazan a los de config.php:
- * ahí van las credenciales del Paso 2 (base de datos, cuenta de servicio de Google Drive).
+ * ahí van las credenciales (llaves de Wompi, usuario y contraseña del correo).
  */
 function config(string $key, mixed $default = null): mixed
 {
@@ -251,10 +251,6 @@ function color_slug(string $name): string
     return trim((string) preg_replace('/[^a-z0-9]+/', '-', $name), '-');
 }
 
-/**
- * Enlace absoluto al producto (con el color elegido). Va al final del mensaje de WhatsApp:
- * WhatsApp arma la vista previa con el og:image de esa página, así llega la foto del equipo.
- */
 const CONFIG_LABEL_WATCH = '{Tamaño de la caja}, {Material de la caja} {Acabado de la caja}, correa {Color de la correa} {Tamaño de la banda}, {Conectividad}';
 
 /**
@@ -281,7 +277,11 @@ function config_label(array $attrs): string
     return strtr(config_label_template(array_keys($attrs)), $replace);
 }
 
-/** Enlace del producto; con $sku (configuración) agrega ?config= para abrir en ella. */
+/**
+ * Enlace absoluto al producto (con el color elegido; con $sku agrega ?config= para abrir en esa
+ * configuración). Va al final del mensaje de WhatsApp: WhatsApp arma la vista previa con el
+ * og:image de esa página, así llega la foto del equipo.
+ */
 function product_share_url(array $product, ?string $color, ?string $sku = null): string
 {
     return absolute_url(url('/productos/' . $product['slug'], [
@@ -352,11 +352,6 @@ function wa_message_cart(array $priced): string
         implode("\n", $rows),
         format_price($priced['total_cash'] ?? $priced['cash'])
     );
-}
-
-function wa_message_question(array $product): string
-{
-    return sprintf('Hola %s, tengo una duda sobre %s %s.', config('business_name'), $product['article'] ?? 'el', $product['name']);
 }
 
 // ---------------------------------------------------------------------------
@@ -538,7 +533,6 @@ function is_noindex(): bool
     return false;
 }
 
-/** JSON-LD de la organización: tienda en línea sin local, con cobertura nacional (7 y 11 del brief). */
 /** WebSite: le dice a Google el nombre del sitio que muestra en los resultados. */
 function website_jsonld(): array
 {
@@ -549,7 +543,6 @@ function website_jsonld(): array
         'url' => absolute_url('/'),
         'inLanguage' => 'es-CO',
     ];
-    // Otros nombres con que buscan la tienda ("Taptop"): ayudan a Google a reconocer la marca.
     $alternate = array_values(array_filter((array) config('site_alternate_names', []), static fn ($n): bool => is_string($n) && $n !== ''));
     if ($alternate !== []) {
         $data['alternateName'] = $alternate;
@@ -557,6 +550,7 @@ function website_jsonld(): array
     return $data;
 }
 
+/** JSON-LD de la organización: tienda en línea sin local, con cobertura nacional (7 y 11 del brief). */
 function organization_jsonld(): array
 {
     $data = [

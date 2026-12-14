@@ -1,6 +1,6 @@
 <?php
 /**
- * Footer: marca, enlaces, atención (WhatsApp, horario, Instagram provisional),
+ * Footer: marca, enlaces, atención (WhatsApp, horario, Instagram),
  * promesas de envío y garantía, datos legales y aviso de datos/cookies.
  * @var string $page
  */

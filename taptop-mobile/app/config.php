@@ -31,11 +31,11 @@ return [
     'force_noindex' => false,
     'timezone' => 'America/Bogota',
 
-    // --- SEO básico (textos generales ⏳ por confirmar con el cliente) -------------
+    // --- SEO básico ----------------------------------------------------------------
     'seo_title' => 'Taptop Mobile | Celulares Apple y Samsung originales en Colombia',
     // {envio_gratis_desde} = free_shipping_min con formato ("$150.000"): la promesa sigue al umbral real.
     'seo_description' => 'iPhone, Samsung Galaxy, MacBook, iPad, Apple Watch y AirPods 100 % originales. Garantía directa, envío gratis en compras desde {envio_gratis_desde} y asesoría por WhatsApp.',
-    // 2026-12-14: el cliente aprobó la descripción general nueva (auditoría de CTR).
+    // true = el cliente aprobó el título y la descripción generales (lo revisa tools/preflight.php).
     'seo_texts_confirmed' => true,
     // Otros nombres con que buscan la tienda (WebSite.alternateName): "taptop" a secas compite con otra marca.
     'site_alternate_names' => ['Taptop'],
@@ -60,7 +60,6 @@ return [
     'free_shipping_min' => 150000,
     'shipping_cost' => 15000, // envío por debajo de free_shipping_min (se suma al cobro en línea)
     'delivery_days' => [2, 5], // días hábiles de entrega, igual con o sin envío gratis
-    'carrier_name' => '', // aún no definida: el sitio no nombra transportadora ni promete plazos
     // Cuando se definan: [['zone' => 'Ciudades principales', 'time' => '1 a 2 días hábiles', 'cost' => 'Gratis desde $150.000'], ...]
     'shipping_zones' => [],
 
@@ -77,10 +76,8 @@ return [
     'retracto_refund_days' => 30,
     'warranty_shipping_payer' =>'si confirmamos la falla, Taptop Mobile paga el envío de ida y vuelta; si no hay falla, lo paga el cliente', // quién asume el envío del cambio o la devolución
 
-    // --- Pagos (Nivel 1: enlace de pago enviado por WhatsApp; sin código de pagos) ---
-    // Parámetros de la comisión, solo para el botón "sugerir" del panel (Paso 2).
-    'gateway_fee' => ['percent' => 2.65, 'fixed' => 700, 'vat' => 0.19, 'round_to' => 1000],
-    // SPIKE: Wompi Web Checkout. Las llaves van SOLO en config.local.php (no va a Git).
+    // --- Pagos ---------------------------------------------------------------------
+    // Wompi Web Checkout. Las llaves van SOLO en config.local.php (no va a Git).
     // Vacías = sin botón "Comprar ahora".
     'wompi' => ['public_key' => '', 'integrity_secret' => '', 'events_secret' => ''],
 
@@ -172,13 +169,4 @@ return [
     // --- Textos legales --------------------------------------------------------------
     'legal_updated_at' => '2026-10-15',
     'legal_version_label' => 'Versión inicial',
-
-    // --- Base de datos (Paso 2: aún sin uso). Nunca subir credenciales a Git. ---------
-    'db' => [
-        'host' => 'localhost',
-        'name' => '',
-        'user' => '',
-        'pass' => '',
-        'charset' => 'utf8mb4',
-    ],
 ];

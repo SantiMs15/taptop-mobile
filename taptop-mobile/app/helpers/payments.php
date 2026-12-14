@@ -1,7 +1,7 @@
 <?php
 /**
- * SPIKE Wompi (sandbox): botón "Comprar ahora", redirección al checkout y página de resultado.
- * Solo se activa si config('wompi') tiene llave pública y secreto de integridad.
+ * Pagos con Wompi: "Comprar ahora" y carrito, formulario de envío, checkout, página de resultado,
+ * webhook y pedidos. Solo se activa si config('wompi') tiene llave pública y secreto de integridad.
  */
 
 declare(strict_types=1);
@@ -133,8 +133,7 @@ function json_store_update(string $file, callable $fn): mixed
 
 /**
  * Estado de las transacciones recibidas por webhook (id → estado), en app/logs.
- * SPIKE: reemplaza a la tabla payments que tendría MySQL. Con $update, escribe bajo bloqueo
- * y devuelve el estado anterior (null si es nueva).
+ * Con $update, escribe bajo bloqueo y devuelve el estado anterior (null si es nueva).
  */
 function wompi_webhook_state(?string $id = null, ?array $update = null): mixed
 {

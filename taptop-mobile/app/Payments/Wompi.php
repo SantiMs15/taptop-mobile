@@ -8,9 +8,7 @@ use RuntimeException;
 
 /**
  * Wompi Web Checkout (redirección): la tarjeta nunca pasa por este servidor.
- *
- * SPIKE (rama spike/wompi-sandbox): prueba de integración en sandbox. Sin pedidos, stock ni
- * webhooks. El estado del pago se consulta a la API de Wompi, nunca se cree a la URL de regreso.
+ * El estado del pago se consulta a la API de Wompi, nunca se cree a la URL de regreso.
  */
 final class Wompi
 {

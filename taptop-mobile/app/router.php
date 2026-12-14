@@ -2,8 +2,8 @@
 /**
  * Enrutador: resuelve la ruta y prepara los datos de cada vista.
  * Rutas: /, /productos, /productos/{slug}, /tips, /tips/{slug}, /contacto, /garantia, /terminos, /privacidad,
- * /robots.txt, /sitemap.xml y /llms.txt.
- * SPIKE Wompi: /pago/envio, /pago/resultado y /webhooks/wompi (ver helpers/payments.php). Todo lo demás responde 404 real.
+ * /carrito, /robots.txt, /sitemap.xml, /llms.txt y /feeds/google-merchant.xml.
+ * Pagos con Wompi: /pago/envio, /pago/resultado y /webhooks/wompi (ver helpers/payments.php). Todo lo demás responde 404 real.
  */
 
 declare(strict_types=1);
@@ -29,7 +29,7 @@ function dispatch(string $method, string $uri): void
         redirect(rtrim($path, '/') . (is_string($query) && $query !== '' ? '?' . $query : ''), 301);
     }
     $method = strtoupper($method);
-    // SPIKE Wompi: único endpoint que recibe POST (eventos firmados de la pasarela).
+    // Webhook de Wompi: eventos firmados de la pasarela (el único POST que viene de fuera del sitio).
     if ($path === '/webhooks/wompi') {
         webhook_wompi($method);
         return;
@@ -252,7 +252,7 @@ function legacy_product_slug(string $slug): ?string
     return [
         'apple-watch-series-12-42mm' => 'apple-watch-series-12',
         'apple-watch-series-12-46mm' => 'apple-watch-series-12',
-        // 2026-12-12: los cargadores llevan "cargador" en la URL; el sin NFC es genérico, no de Apple.
+        // Los cargadores llevan "cargador" en la URL; el sin NFC es genérico, no de Apple.
         'adaptador-apple-nfc' => 'cargador-apple-original-iphone',
         'adaptador-apple-sin-nfc' => 'cargador-iphone-generico',
     ][$slug] ?? null;
@@ -918,20 +918,13 @@ function product_online_prices(array $product, string $key = 'price_gateway'): a
     return $available !== [] ? $available : $all;
 }
 
-/** "desde $5.400.000" (varios precios en línea), "por $5.400.000" (uno) o "" (sin precio). */
-function product_price_phrase(array $product): string
+/**
+ * "desde $5.400.000" (varios precios), "por $5.400.000" (uno) o "" (sin precio). Por defecto el
+ * precio en línea; con $key = 'price_cash', el de contado (el de las tarjetas y los tokens {precio} de /tips).
+ */
+function product_price_phrase(array $product, string $key = 'price_gateway'): string
 {
-    $prices = product_online_prices($product);
-    if ($prices === []) {
-        return '';
-    }
-    return (count(array_unique($prices)) > 1 ? 'desde ' : 'por ') . format_price(min($prices));
-}
-
-/** Igual que product_price_phrase, con el precio de contado (el de las tarjetas): tokens {precio} de /tips. */
-function product_cash_price_phrase(array $product): string
-{
-    $prices = product_online_prices($product, 'price_cash');
+    $prices = product_online_prices($product, $key);
     if ($prices === []) {
         return '';
     }
