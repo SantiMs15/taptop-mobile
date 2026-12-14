@@ -1,9 +1,10 @@
 <?php
 /**
  * Trae precios y disponibilidad de la hoja de Santi (pestaña "Web") y los publica en la web.
- * Lo corre el cron de Hostinger cada noche a las 11:30 p. m. de Colombia (04:30 UTC):
+ * Lo corre el cron de Hostinger cada noche a las 11:30 p. m. de Colombia (04:30 UTC), a través de
+ * tools/cron-sync-sheet.sh, que guarda lo que imprime en app/logs/sync-sheet.log:
  *
- *   /opt/alt/php83/usr/bin/php ~/domains/taptopmobile.com/tools/sync-sheet.php
+ *   /bin/sh /home/u555341304/domains/taptopmobile.com/tools/cron-sync-sheet.sh
  *
  * Opciones:
  *   --dry-run           muestra lo que cambiaría, sin guardar ni enviar correo

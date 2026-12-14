@@ -100,8 +100,10 @@ Para cambiar un precio o agotar un producto **se edita la hoja, no `products.jso
    precio_pasarela | disponible`. Está publicada como CSV (Archivo → Compartir → Publicar en la web,
    solo esa pestaña). El enlace está en `sheet_sync.csv_url` de `app/config.php`.
 3. **11:30 p. m.**: un cron de hPanel (04:30 UTC, tipo Personalizado) corre
+   `/bin/sh /home/u555341304/domains/taptopmobile.com/tools/cron-sync-sheet.sh`, que llama a
    `tools/sync-sheet.php`. Este descarga el CSV y guarda `app/sync/sheet-prices.json`, que se aplica
-   encima de `products.json`. El registro queda en `app/logs/sync-sheet.log`.
+   encima de `products.json`. El registro de cada noche se agrega a `app/logs/sync-sheet.log`. El .sh
+   existe porque el formulario de hPanel no acepta `>>` ni `2>&1`.
 4. **12:00 a. m.**: Google Merchant Center descarga `/feeds/google-merchant.xml` con los datos ya
    actualizados.
 
