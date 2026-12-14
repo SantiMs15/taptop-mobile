@@ -35,8 +35,8 @@ return [
     'seo_title' => 'Taptop Mobile | Celulares Apple y Samsung originales en Colombia',
     // {envio_gratis_desde} = free_shipping_min con formato ("$150.000"): la promesa sigue al umbral real.
     'seo_description' => 'iPhone, Samsung Galaxy, MacBook, iPad, Apple Watch y AirPods 100 % originales. Garantía directa, envío gratis en compras desde {envio_gratis_desde} y asesoría por WhatsApp.',
-    // 2026-12-13: descripción general nueva (auditoría de CTR); vuelve a true cuando el cliente la apruebe.
-    'seo_texts_confirmed' => false,
+    // 2026-12-14: el cliente aprobó la descripción general nueva (auditoría de CTR).
+    'seo_texts_confirmed' => true,
     // Otros nombres con que buscan la tienda (WebSite.alternateName): "taptop" a secas compite con otra marca.
     'site_alternate_names' => ['Taptop'],
 
