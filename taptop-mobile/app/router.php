@@ -601,7 +601,8 @@ function variant_google_attrs(?string $color, array $variant): array
  * Las variantes a la venta (SKU + color) como las publican el feed de Merchant y el schema de la ficha: id del
  * feed, variante del catálogo, precio en línea, disponibilidad, foto (null si falta) y el enlace que la preselecciona.
  * Una sola fuente para que el feed y la ficha digan lo mismo.
- * @return list<array{id: string, sku: string, color: ?string, variant: array, gw: int, available: bool, image: ?string, url: string}>
+ * gtin: el código de barras de la hoja para ese id, o null.
+ * @return list<array{id: string, sku: string, color: ?string, variant: array, gw: int, available: bool, image: ?string, url: string, gtin: ?string}>
  */
 function product_offer_entries(array $product, array $detail): array
 {
@@ -618,8 +619,9 @@ function product_offer_entries(array $product, array $detail): array
             continue;
         }
         $color = $entry['color'];
+        $id = $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : '');
         $list[] = [
-            'id' => $entry['sku'] . ($color !== null && $skuCount[$entry['sku']] > 1 ? '-' . strtoupper(color_slug($color)) : ''),
+            'id' => $id,
             'sku' => (string) $entry['sku'],
             'color' => $color,
             'variant' => $found['variant'],
@@ -627,6 +629,7 @@ function product_offer_entries(array $product, array $detail): array
             'available' => (bool) $entry['available'],
             'image' => $entry['img'] ?? ($color !== null ? ($images[$color] ?? null) : $detail['media']['image']),
             'url' => product_share_url($product, $color, $entry['sku']),
+            'gtin' => sheet_gtin($id),
         ];
     }
     return $list;
@@ -665,13 +668,15 @@ function page_merchant_feed(): void
                 'g:price' => $offer['gw'] . ' COP',
                 'g:condition' => 'new',
                 'g:brand' => brand_label((string) $product['brand']),
-                // Sin GTIN por ahora. Google avisa (no rechaza) si la marca tiene GTIN y llega "no":
-                // con los códigos de barras de las cajas, enviar g:gtin y quitar esta línea.
-                'g:identifier_exists' => 'no',
+                // Código de barras de la caja (columna gtin de la hoja). Sin él, identifier_exists=no: Google avisa
+                // (no rechaza) y no puede agrupar la oferta con el producto del catálogo para comparar precios.
+                'g:gtin' => $offer['gtin'],
+                'g:identifier_exists' => $offer['gtin'] === null ? 'no' : null,
                 'g:google_product_category' => $googleCategory,
                 'g:product_type' => $type,
             ];
-            // Genéricos: sin g:brand (no tienen una marca que declarar); identifier_exists sigue en no.
+            $item = array_filter($item, static fn ($value): bool => $value !== null);
+            // Genéricos: sin g:brand (no tienen una marca que declarar).
             if (!brand_is_original((string) $product['brand'])) {
                 unset($item['g:brand']);
             }
@@ -1133,7 +1138,7 @@ function product_jsonld(array $product, array $detail, string $description): arr
     $selected = selected_feed_entry($product, $detail) ?? (count($offers) === 1 ? $offers[0] : null);
     if ($selected !== null) {
         $data = ['@context' => 'https://schema.org', '@type' => 'Product'] + $base + ['sku' => $selected['id']]
-            + variant_google_attrs($selected['color'], $selected['variant']);
+            + gtin_jsonld($selected['gtin']) + variant_google_attrs($selected['color'], $selected['variant']);
         if (count($offers) > 1) {
             $data['inProductGroupWithID'] = (string) $product['slug'];
         }
@@ -1149,7 +1154,8 @@ function product_jsonld(array $product, array $detail, string $description): arr
         foreach ($attrs as $axis => $value) {
             $axes[$axis][$value] = true;
         }
-        $variant = ['@type' => 'Product', 'name' => product_variant_label($product, $offer['color'], $offer['variant']), 'sku' => $offer['id']];
+        $variant = ['@type' => 'Product', 'name' => product_variant_label($product, $offer['color'], $offer['variant']), 'sku' => $offer['id']]
+            + gtin_jsonld($offer['gtin']);
         if ($offer['image'] !== null) {
             $variant['image'] = absolute_url((string) $offer['image']);
         }
@@ -1161,6 +1167,12 @@ function product_jsonld(array $product, array $detail, string $description): arr
         $group['variesBy'] = array_map(static fn (string $axis): string => 'https://schema.org/' . $axis, $varies);
     }
     return $group + ['hasVariant' => $variants];
+}
+
+/** GTIN en el schema con la propiedad de su largo (gtin12 para UPC, gtin13 para EAN…): Google pide la más específica. */
+function gtin_jsonld(?string $gtin): array
+{
+    return $gtin === null ? [] : ['gtin' . strlen($gtin) => $gtin];
 }
 
 /** Offer de una variante (de product_offer_entries): precio en línea, el envío a ese precio y las devoluciones. */

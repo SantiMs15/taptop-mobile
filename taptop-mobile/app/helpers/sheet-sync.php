@@ -12,6 +12,12 @@
  * id del feed de Merchant). De esas filas solo se usa "disponible": el color se vende si su variante
  * está disponible Y su fila dice Sí. Se guardan como {sku, color, available}.
  *
+ * GTIN (código de barras de la caja): columna opcional "gtin". La fila es el id del feed (SKU o SKU-COLOR) y el
+ * GTIN va al feed (g:gtin) y al schema de la ficha. Se guarda aparte, en "gtins" del mismo archivo. Se descarta
+ * con aviso un GTIN con dígito de control malo, largo distinto de 8/12/13/14, prefijo reservado o repetido entre
+ * filas; celda vacía = sin GTIN. Si 3 o más GTIN ya publicados cambian a la vez (p. ej. la columna se ordenó
+ * sola), no se aplica ninguno.
+ *
  * Protecciones: un precio que cambia más de sheet_sync.max_change (15 %) no se aplica; pasarela
  * menor que contado, filas ilegibles o SKU desconocidos tampoco; si la hoja no responde, llega
  * vacía, todo queda agotado o el catálogo resultante tiene más errores que el actual, no se
@@ -23,6 +29,9 @@ declare(strict_types=1);
 use Taptop\Catalog\ProductValidator;
 
 const SHEET_SYNC_COLUMNS = ['sku', 'precio_venta', 'precio_pasarela', 'disponible'];
+
+/** Cuántos GTIN ya publicados pueden cambiar en una sola sincronización antes de sospechar de la hoja. */
+const SHEET_GTIN_MAX_CHANGES = 2;
 
 function sheet_overlay_file(): ?string
 {
@@ -55,6 +64,71 @@ function load_sheet_overlay(?string $file): array
         }
     }
     return $skus;
+}
+
+/**
+ * id del feed => GTIN guardados por la última sincronización.
+ * @return array<string, string>
+ */
+function load_sheet_gtins(?string $file): array
+{
+    if ($file === null || !is_file($file)) {
+        return [];
+    }
+    $data = json_decode((string) file_get_contents($file), true);
+    $gtins = [];
+    foreach ((array) (is_array($data) ? ($data['gtins'] ?? []) : []) as $id => $gtin) {
+        if (is_string($id) && is_string($gtin) && gtin_problem($gtin) === null) {
+            $gtins[$id] = $gtin;
+        }
+    }
+    return $gtins;
+}
+
+/** GTIN de un id del feed (SKU o SKU-COLOR), o null. Lo usan el feed de Merchant y el schema de la ficha. */
+function sheet_gtin(string $feedId): ?string
+{
+    static $cache = [];
+    $file = sheet_overlay_file();
+    if ($file === null) {
+        return null;
+    }
+    $cache[$file] ??= load_sheet_gtins($file);
+    return $cache[$file][$feedId] ?? null;
+}
+
+/** "0 195949 03651 5" o "0195949-036515" => solo dígitos. */
+function gtin_normalize(string $value): string
+{
+    return preg_replace('/[\s\-]+/u', '', trim($value)) ?? '';
+}
+
+/**
+ * Por qué un GTIN (ya normalizado) no sirve para Google, o null si sirve: solo dígitos, 8/12/13/14 de largo,
+ * dígito de control GS1 correcto y fuera de los prefijos reservados (2, 02, 04 de uso interno; 05, 98, 99 cupones).
+ */
+function gtin_problem(string $gtin): ?string
+{
+    if (preg_match('/^\d+$/', $gtin) !== 1) {
+        return 'solo puede tener números';
+    }
+    if (!in_array(strlen($gtin), [8, 12, 13, 14], true)) {
+        return 'tiene ' . strlen($gtin) . ' dígitos (debe tener 8, 12, 13 o 14)';
+    }
+    $sum = 0;
+    $digits = array_reverse(str_split(substr($gtin, 0, -1)));
+    foreach ($digits as $i => $digit) {
+        $sum += (int) $digit * ($i % 2 === 0 ? 3 : 1);
+    }
+    if ((10 - $sum % 10) % 10 !== (int) substr($gtin, -1)) {
+        return 'el último dígito (control) no cuadra: ¿número mal copiado?';
+    }
+    // Se mira como GTIN-13 (un UPC de 12 dígitos lleva un 0 adelante), que es como Google define los prefijos.
+    $as13 = strlen($gtin) === 12 ? '0' . $gtin : (strlen($gtin) === 14 ? substr($gtin, 1) : $gtin);
+    if (strlen($gtin) !== 8 && preg_match('/^(2|02|04|05|98|99)/', $as13) === 1) {
+        return 'es un código interno o de cupón, no el de fábrica';
+    }
+    return null;
 }
 
 /** Pone precio y disponibilidad de la hoja en las variantes del catálogo crudo (antes de validar). */
@@ -101,8 +175,9 @@ function sheet_parse_price(string $value): ?int
 }
 
 /**
- * Lee el CSV de la pestaña Web.
- * @return array{rows: array<string, array{price_cash: int, price_gateway: int, available: bool}>, errors: list<string>}
+ * Lee el CSV de la pestaña Web. "gtins" trae la celda gtin tal cual (normalizada) de cada fila con SKU, aunque su
+ * precio esté ilegible; null si la hoja no tiene la columna.
+ * @return array{rows: array<string, array{price_cash: int, price_gateway: int, available: bool}>, gtins: ?array<string, string>, errors: list<string>}
  */
 function parse_sheet_csv(string $csv): array
 {
@@ -113,10 +188,12 @@ function parse_sheet_csv(string $csv): array
     foreach (SHEET_SYNC_COLUMNS as $column) {
         $pos = array_search($column, $header, true);
         if ($pos === false) {
-            return ['rows' => [], 'errors' => ['Falta la columna "' . $column . '" en la pestaña Web.']];
+            return ['rows' => [], 'gtins' => null, 'errors' => ['Falta la columna "' . $column . '" en la pestaña Web.']];
         }
         $index[$column] = $pos;
     }
+    $gtinPos = array_search('gtin', $header, true);
+    $gtins = $gtinPos === false ? null : [];
     $rows = [];
     $errors = [];
     foreach ($lines as $n => $line) {
@@ -129,6 +206,9 @@ function parse_sheet_csv(string $csv): array
             continue;
         }
         $label = 'Fila ' . ($n + 2) . ' (' . $sku . ')';
+        if ($gtins !== null && !isset($gtins[$sku])) {
+            $gtins[$sku] = gtin_normalize((string) ($cells[$gtinPos] ?? ''));
+        }
         $cash = sheet_parse_price((string) ($cells[$index['precio_venta']] ?? ''));
         $gateway = sheet_parse_price((string) ($cells[$index['precio_pasarela']] ?? ''));
         $flag = mb_strtolower(trim((string) ($cells[$index['disponible']] ?? '')));
@@ -147,7 +227,7 @@ function parse_sheet_csv(string $csv): array
         }
         $rows[$sku] = ['price_cash' => $cash, 'price_gateway' => $gateway, 'available' => $available];
     }
-    return ['rows' => $rows, 'errors' => $errors];
+    return ['rows' => $rows, 'gtins' => $gtins, 'errors' => $errors];
 }
 
 /** SKU => [precio, disponibilidad, nombre] tal como queda el catálogo crudo. */
@@ -326,6 +406,68 @@ function sheet_sync_plan(array $base, array $current, array $sheetRows, float $m
     return ['overlay' => $overlay, 'changes' => $changes, 'warnings' => $warnings, 'abort' => null];
 }
 
+/**
+ * Decide qué GTIN entran. $current: id => GTIN publicados hoy; $sheet: id => celda gtin normalizada (null si la
+ * hoja no tiene la columna: se deja todo como está). Solo cuentan ids que existen en la web (SKU o SKU-COLOR).
+ * @return array{gtins: array<string, string>, changes: list<string>, warnings: list<string>}
+ */
+function sheet_gtin_plan(array $base, array $current, ?array $sheet): array
+{
+    if ($sheet === null) {
+        return ['gtins' => $current, 'changes' => [], 'warnings' => []];
+    }
+    $names = array_map(static fn (array $row): string => $row['name'], sheet_catalog_index($base) + sheet_color_index($base));
+    $warnings = [];
+    $valid = [];
+    foreach ($sheet as $id => $gtin) {
+        if ($gtin === '' || !isset($names[$id])) {
+            continue; // Vacía: sin GTIN. Id desconocido: ya lo avisa la parte de precios.
+        }
+        $problem = gtin_problem($gtin);
+        if ($problem !== null) {
+            $warnings[] = $names[$id] . ': el GTIN ' . $gtin . ' ' . $problem . '. Se publica sin GTIN.';
+            continue;
+        }
+        $valid[$id] = $gtin;
+    }
+    foreach (array_count_values($valid) as $gtin => $count) {
+        if ($count > 1) {
+            $ids = array_keys($valid, (string) $gtin, true);
+            $warnings[] = 'El GTIN ' . $gtin . ' está repetido en ' . implode(', ', $ids) . '. Cada color y capacidad tiene su propio código: se publican sin GTIN.';
+            foreach ($ids as $id) {
+                unset($valid[$id]);
+            }
+        }
+    }
+    $gtins = [];
+    $changes = [];
+    $replaced = [];
+    foreach ($names as $id => $name) {
+        $old = $current[$id] ?? null;
+        $new = array_key_exists($id, $sheet) ? ($valid[$id] ?? null) : $old; // Fila que sale de la hoja: conserva el suyo.
+        if ($new !== null) {
+            $gtins[$id] = $new;
+        }
+        if ($old === $new) {
+            continue;
+        }
+        if ($old !== null && $new !== null) {
+            $replaced[] = $id;
+        }
+        $changes[] = $name . ': ' . match (true) {
+            $old === null => 'GTIN ' . $new,
+            $new === null => 'sin GTIN (antes ' . $old . ')',
+            default => 'GTIN ' . $old . ' → ' . $new,
+        };
+    }
+    if (count($replaced) > SHEET_GTIN_MAX_CHANGES) {
+        $warnings[] = count($replaced) . ' GTIN ya publicados cambiaron de una vez (' . implode(', ', $replaced) . '). Parece que la columna gtin se movió u ordenó sola: no se aplicó ningún cambio de GTIN. Si es correcto, avisa para aplicarlos.';
+        return ['gtins' => array_intersect_key($current, $names), 'changes' => [], 'warnings' => $warnings];
+    }
+    ksort($gtins);
+    return ['gtins' => $gtins, 'changes' => $changes, 'warnings' => $warnings];
+}
+
 /** Cuántos errores de validación tiene el catálogo crudo (para no publicar algo peor). */
 function sheet_catalog_error_count(array $catalog): int
 {
@@ -367,7 +509,7 @@ function sheet_fetch_csv(string $url): string
 }
 
 /** Escribe el archivo de la hoja de forma atómica y guarda el anterior en sync/history (30 últimos). */
-function sheet_write_overlay(string $file, array $overlay): void
+function sheet_write_overlay(string $file, array $overlay, array $gtins = []): void
 {
     $dir = dirname($file);
     if (!is_dir($dir . '/history') && !mkdir($dir . '/history', 0775, true) && !is_dir($dir . '/history')) {
@@ -385,6 +527,7 @@ function sheet_write_overlay(string $file, array $overlay): void
         'updated_at' => date('c'),
         'source' => 'Google Sheet "Lista de precios", pestaña Web',
         'skus' => $overlay,
+        'gtins' => (object) $gtins,
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     $tmp = $file . '.tmp';
     if (file_put_contents($tmp, $json . "\n") === false || !rename($tmp, $file)) {
@@ -427,9 +570,12 @@ function sheet_sync_run(bool $dryRun = false, ?string $csvOverride = null): arra
         if ($after > $before) {
             throw new RuntimeException('Con los datos de la hoja el catálogo tendría ' . $after . ' errores (hoy ' . $before . '). No se aplicó nada; corre tools/validate-products.php.');
         }
-        $result['changes'] = $plan['changes'];
-        if (!$dryRun && ($plan['overlay'] !== $current || !is_file($file))) {
-            sheet_write_overlay($file, $plan['overlay']);
+        $currentGtins = load_sheet_gtins($file);
+        $gtinPlan = sheet_gtin_plan($base, $currentGtins, $parsed['gtins']);
+        array_push($result['warnings'], ...$gtinPlan['warnings']);
+        $result['changes'] = [...$plan['changes'], ...$gtinPlan['changes']];
+        if (!$dryRun && ($plan['overlay'] !== $current || $gtinPlan['gtins'] !== $currentGtins || !is_file($file))) {
+            sheet_write_overlay($file, $plan['overlay'], $gtinPlan['gtins']);
             $result['written'] = true;
         }
         $result['ok'] = true;

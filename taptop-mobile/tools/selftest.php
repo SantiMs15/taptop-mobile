@@ -1137,6 +1137,47 @@ expect(sheet_sync_email(['ok' => true, 'changes' => [], 'warnings' => [], 'error
     && str_contains(sheet_sync_email(['ok' => false, 'changes' => [], 'warnings' => [], 'error' => 'x', 'written' => false])['subject'], 'FALLÓ'), 'hoja: correo solo si hay algo que contar');
 
 
+// GTIN (código de barras de la caja): columna gtin de la hoja, por id del feed.
+expect(gtin_problem('195949036514') === null && gtin_problem('4006381333931') === null && gtin_problem('96385074') === null
+    && gtin_problem('0' . '4006381333931') === null, 'gtin: acepta UPC-12, EAN-13, GTIN-8 y GTIN-14 con dígito de control bueno');
+expect(str_contains((string) gtin_problem('195949036515'), 'control') && str_contains((string) gtin_problem('19594903651'), '11 dígitos')
+    && str_contains((string) gtin_problem('19594903651X'), 'números') && str_contains((string) gtin_problem('2000000000015'), 'interno')
+    && str_contains((string) gtin_problem('400000000015'), 'interno'), 'gtin: rechaza control malo, largo raro, letras y prefijos reservados (2, 04 en UPC)');
+expect(gtin_normalize(' 0 19594-9036514 ') === '0195949036514', 'gtin: quita espacios y guiones');
+$parsed = parse_sheet_csv("sku,precio_venta,precio_pasarela,disponible,gtin
+A1,100000,104000,Sí,1959 4903 6514
+B2,#N/A,#N/A,#N/A,195949036521
+C3,200000,207000,No,
+");
+expect($parsed['gtins'] === ['A1' => '195949036514', 'B2' => '195949036521', 'C3' => ''] && array_keys($parsed['rows']) === ['A1', 'C3'],
+    'gtin: la hoja lee el GTIN aunque el precio de la fila esté ilegible', $parsed['gtins']);
+expect(parse_sheet_csv("sku,precio_venta,precio_pasarela,disponible
+A1,100000,104000,Sí")['gtins'] === null, 'gtin: sin columna gtin no se toca nada');
+$gtinBase = ['products' => [['slug' => 'g', 'name' => 'G', 'variants' => array_map(
+    static fn (string $sku): array => ['sku' => $sku, 'price_cash' => 100000, 'price_gateway' => 104000], ['A1', 'B2', 'C3', 'D4', 'E5'])]]];
+$gp = sheet_gtin_plan($gtinBase, ['C3' => '195949036538', 'D4' => '195949036545'], [
+    'A1' => '195949036514', 'B2' => '195949036515', 'C3' => '', 'ZZ' => '195949036552',
+]);
+expect($gp['gtins'] === ['A1' => '195949036514', 'D4' => '195949036545'] && count($gp['changes']) === 2 && count($gp['warnings']) === 1
+    && str_contains($gp['warnings'][0], 'control'), 'gtin: nuevo entra, inválido avisa, celda vacía lo quita y fila ausente conserva el suyo', $gp);
+$gp = sheet_gtin_plan($gtinBase, [], ['A1' => '195949036514', 'B2' => '195949036514', 'C3' => '195949036538']);
+expect($gp['gtins'] === ['C3' => '195949036538'] && str_contains(implode(' ', $gp['warnings']), 'repetido'), 'gtin: repetido entre filas se descarta en ambas', $gp);
+$gtinNow = ['A1' => '195949036514', 'B2' => '195949036521', 'C3' => '195949036538', 'D4' => '195949036545'];
+$gp = sheet_gtin_plan($gtinBase, $gtinNow, ['A1' => '195949036521', 'B2' => '195949036538', 'C3' => '195949036545', 'D4' => '195949036514', 'E5' => '195949036552']);
+expect($gp['gtins'] === $gtinNow && $gp['changes'] === [] && str_contains(implode(' ', $gp['warnings']), 'ordenó'), 'gtin: 3 o más GTIN publicados que cambian a la vez no se aplican (columna ordenada)', $gp);
+$gp = sheet_gtin_plan($gtinBase, $gtinNow, ['A1' => '195949036521', 'B2' => '195949036514', 'E5' => '195949036552']);
+expect($gp['gtins'] === ['A1' => '195949036521', 'B2' => '195949036514', 'C3' => '195949036538', 'D4' => '195949036545', 'E5' => '195949036552'] && count($gp['changes']) === 3,
+    'gtin: hasta 2 cambios de GTIN publicados se aplican', $gp);
+expect(sheet_gtin_plan($gtinBase, $gtinNow, null)['gtins'] === $gtinNow, 'gtin: hoja sin columna gtin conserva los publicados');
+$gtinFile = tempnam(sys_get_temp_dir(), 'tt');
+sheet_write_overlay($gtinFile, ['A1' => ['price_cash' => 100000, 'price_gateway' => 104000, 'available' => true]], ['A1' => '195949036514']);
+expect(load_sheet_gtins($gtinFile) === ['A1' => '195949036514'] && isset(load_sheet_overlay($gtinFile)['A1']), 'gtin: se guarda en "gtins" junto a los precios');
+@unlink($gtinFile);
+foreach (glob(dirname($gtinFile) . '/history/sheet-prices-*.json') ?: [] as $stale) {
+    @unlink($stale);
+}
+
+
 // --- Feed de Google Merchant ---------------------------------------------------------
 product_repository(new \Taptop\Repositories\JsonProductRepository($inStockPath, APP_PATH . '/data/specs.json', $validator));
 $feedItems = static function (): array {
@@ -1262,6 +1303,26 @@ $picked = $pageLd('iphone-17', ['config' => 'IP17-256', 'color' => 'lavanda']);
 expect(($picked['@type'] ?? null) === 'Product' && ($picked['sku'] ?? null) === 'IP17-256-LAVANDA' && ($picked['inProductGroupWithID'] ?? null) === 'iphone-17' && ($picked['color'] ?? null) === 'Lavanda'
     && ($picked['offers']['@type'] ?? null) === 'Offer' && ($picked['offers']['price'] ?? 0) . ' COP' === (string) ($lav['g']->price ?? ''),
     'schema: la URL del feed (?config=&color=) describe esa variante y su grupo', $picked);
+// GTIN publicado: en el feed reemplaza identifier_exists=no y en el schema va en el Product de su variante (gtin12/gtin13).
+$gtinFile = tempnam(sys_get_temp_dir(), 'tt');
+file_put_contents($gtinFile, json_encode(['skus' => [], 'gtins' => ['IP17-256-LAVANDA' => '195949036514', 'AW-U4-49-TI-NEGRO-NEGRO-SM-CEL' => '4006381333931']]));
+config_override('sheet_sync.overlay_file', $gtinFile);
+$feedG = $feedItems();
+$groupG = $pageLd('iphone-17');
+$lavG = array_values(array_filter($groupG['hasVariant'] ?? [], static fn (array $v): bool => ($v['sku'] ?? '') === 'IP17-256-LAVANDA'))[0] ?? [];
+$otherG = array_values(array_filter($groupG['hasVariant'] ?? [], static fn (array $v): bool => ($v['sku'] ?? '') !== 'IP17-256-LAVANDA'))[0] ?? [];
+$pickedG = $pageLd('iphone-17', ['config' => 'IP17-256', 'color' => 'lavanda']);
+$singleG = $pageLd('apple-watch-ultra-4');
+config_override('sheet_sync.overlay_file', '');
+@unlink($gtinFile);
+$lavFeedG = $feedG['IP17-256-LAVANDA']['g'] ?? null;
+expect($lavFeedG !== null && (string) $lavFeedG->gtin === '195949036514' && !isset($lavFeedG->identifier_exists)
+    && (string) ($feedG['SGS26U-512-NEGRO']['g']->identifier_exists ?? '') === 'no' && !isset($feedG['SGS26U-512-NEGRO']['g']->gtin),
+    'feed: con GTIN manda g:gtin y quita identifier_exists; sin GTIN sigue identifier_exists=no');
+expect(($lavG['gtin12'] ?? null) === '195949036514' && !isset($lavG['offers']['gtin12']) && !isset($otherG['gtin12']) && !isset($groupG['gtin12'])
+    && ($pickedG['gtin12'] ?? null) === '195949036514' && ($singleG['gtin13'] ?? null) === '4006381333931',
+    'schema: el GTIN va en el Product de su variante con la propiedad de su largo, no en el Offer ni en el grupo', [$lavG['gtin12'] ?? null, $pickedG['gtin12'] ?? null, $singleG['gtin13'] ?? null]);
+
 $policy = merchant_return_policy_jsonld();
 expect(($policy['returnFees'] ?? null) === 'https://schema.org/ReturnFeesCustomerResponsibility' && str_ends_with((string) ($policy['merchantReturnLink'] ?? ''), '/garantia#retracto') && !isset($policy['returnShippingFeesAmount']),
     'schema: devolución por cuenta del cliente y enlace a la página de garantía y devoluciones', $policy);
