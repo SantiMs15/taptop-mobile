@@ -377,7 +377,7 @@
       "seo_intro": "El Apple Pencil Pro se aprieta para abrir la paleta de herramientas, gira el trazo con su giroscopio y tiene respuesta háptica. Funciona con iPad Pro 11\" y 13\" (M4 y M5), iPad Air 11\" y 13\" (M2, M3 y M4) e iPad mini (A17 Pro y A20 Pro). Es original, con garantía directa y envío a toda Colombia.",
       "colors": [],
       "variants": [
-        { "sku": "APL-PENCIL-PRO", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000, "available": false }
+        { "sku": "APL-PENCIL-PRO", "image": "/assets/images/products/apple-pencil-pro-blanco.webp", "storage": null, "color": null, "price_cash": 430000, "price_gateway": 445000, "available": false }
       ]
     },
     {

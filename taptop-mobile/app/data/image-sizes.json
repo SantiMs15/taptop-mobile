@@ -158,6 +158,43 @@
    },
    "w": 1461
   },
+  "/assets/images/products/apple-pencil-pro-blanco-detalle.webp": {
+   "h": 362,
+   "hash": "d782527c962d",
+   "variants": {
+    "1200": "/assets/images/sizes/products/apple-pencil-pro-blanco-detalle-1200.webp",
+    "480": "/assets/images/sizes/products/apple-pencil-pro-blanco-detalle-480.webp",
+    "800": "/assets/images/sizes/products/apple-pencil-pro-blanco-detalle-800.webp"
+   },
+   "w": 1412
+  },
+  "/assets/images/products/apple-pencil-pro-blanco-lateral.webp": {
+   "h": 121,
+   "hash": "b93899282aaf",
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-pencil-pro-blanco-lateral-480.webp",
+    "800": "/assets/images/sizes/products/apple-pencil-pro-blanco-lateral-800.webp"
+   },
+   "w": 1285
+  },
+  "/assets/images/products/apple-pencil-pro-blanco-punta.webp": {
+   "h": 319,
+   "hash": "3c787a9b3a0a",
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-pencil-pro-blanco-punta-480.webp",
+    "800": "/assets/images/sizes/products/apple-pencil-pro-blanco-punta-800.webp"
+   },
+   "w": 1324
+  },
+  "/assets/images/products/apple-pencil-pro-blanco.webp": {
+   "h": 1038,
+   "hash": "a4c860a158ff",
+   "variants": {
+    "480": "/assets/images/sizes/products/apple-pencil-pro-blanco-480.webp",
+    "800": "/assets/images/sizes/products/apple-pencil-pro-blanco-800.webp"
+   },
+   "w": 1035
+  },
   "/assets/images/products/apple-watch-series-12-negro-negro-frontal.webp": {
    "h": 1372,
    "hash": "1618286d594e",

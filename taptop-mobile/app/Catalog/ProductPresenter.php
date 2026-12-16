@@ -219,7 +219,8 @@ final class ProductPresenter
 
         $selectedColor = $hasColors ? $viewColors[$selColor] : null;
         $hex = $selectedColor['hex'] ?? placeholder_default_hex($kind);
-        $image = $selectedColor['image'] ?? null;
+        // Sin colores, la foto es la de la variante (Apple Pencil).
+        $image = $hasColors ? $selectedColor['image'] : $current['img'];
         $subjectSuffix = $selectedColor['name'] ?? null;
         if ($configurable) {
             // Configurador: la foto es la de la configuración; sin foto, la silueta con el color de la caja.

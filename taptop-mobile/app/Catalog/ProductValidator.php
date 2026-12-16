@@ -458,11 +458,11 @@ final class ProductValidator
                 $errors[] = "{$variantLabel}: attrs solo va en productos con options.";
                 continue;
             }
-            // Foto propia de la configuración (los demás productos llevan la foto en el color).
+            // Foto propia de la configuración o del producto sin colores (los demás la llevan en el color).
             $image = $variant['image'] ?? null;
             if ($image !== null) {
-                if ($attrs === null) {
-                    $errors[] = "{$variantLabel}: la foto por variante solo va en configuraciones (attrs); usa la del color.";
+                if ($attrs === null && $colorIndex !== []) {
+                    $errors[] = "{$variantLabel}: la foto por variante solo va en configuraciones (attrs) o productos sin colores; usa la del color.";
                     continue;
                 }
                 if (!is_string($image) || str_contains($image, '..') || preg_match(self::IMAGE_PATH, $image) !== 1) {

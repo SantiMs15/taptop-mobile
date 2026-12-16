@@ -384,9 +384,9 @@
     "apple-pencil-pro": {
       "status": "borrador",
       "slides": [
-        { "title": "Aprieta para abrir la paleta de herramientas", "image": null },
-        { "title": "Giroscopio para girar el trazo", "image": null },
-        { "title": "Respuesta háptica", "image": null }
+        { "title": "Aprieta para abrir la paleta de herramientas", "image": "/assets/images/products/apple-pencil-pro-blanco-punta.webp" },
+        { "title": "Giroscopio para girar el trazo", "image": "/assets/images/products/apple-pencil-pro-blanco-lateral.webp" },
+        { "title": "Respuesta háptica", "image": "/assets/images/products/apple-pencil-pro-blanco-detalle.webp" }
       ],
       "specs": [
         { "title": "Funciones", "detail": "Apretar (paleta de herramientas), girar (giroscopio), respuesta háptica, doble toque, sensibilidad a la presión y a la inclinación, puntero flotante, Encontrar" },
