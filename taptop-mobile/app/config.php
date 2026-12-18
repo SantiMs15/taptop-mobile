@@ -112,6 +112,7 @@ return [
     'show_placeholders' => true,
     // Destacados del Inicio, en orden. Se muestran los primeros 'home_featured_limit' que no
     // estén agotados: los de reserva al final solo entran si se agota uno de los de arriba.
+    // Si ni así se llega al límite, se completa solo con el resto del catálogo que esté disponible.
     'home_featured' => [
         'iphone-18-pro',
         'iphone-18-pro-max',
@@ -125,6 +126,11 @@ return [
         'iphone-17',
         'apple-watch-ultra-4',
         'airpods-pro-3',
+        'iphone-duo',
+        'samsung-galaxy-s25-ultra',
+        'mac-mini-m4',
+        'ipad-air-11-m4',
+        'samsung-galaxy-z-flip8',
     ],
     'home_featured_limit' => 8,
     // El orden es el orden en la web. 'includes': categorías de datos que agrupa el menú.

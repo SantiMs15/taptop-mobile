@@ -165,21 +165,39 @@ function page_meta(string $id, ?string $title, string $path, array $scripts = []
 // Páginas
 // ---------------------------------------------------------------------------
 
-function page_home(): void
+/**
+ * Destacados del Inicio: solo lo que se puede comprar hoy, hasta $limit. Primero los de config
+ * 'home_featured' en su orden; si no alcanzan (agotados), se completa con el resto del catálogo en su orden.
+ * @return list<array> tarjetas
+ */
+function home_featured(int $limit): array
 {
+    $repository = product_repository();
     $presenter = product_presenter();
-    $featured = [];
-    foreach (product_repository()->findMany((array) config('home_featured', [])) as $product) {
+    $cards = [];
+    $seen = [];
+    foreach (array_merge($repository->findMany((array) config('home_featured', [])), $repository->all()) as $product) {
+        if (count($cards) >= $limit) {
+            break;
+        }
+        if (isset($seen[$product['slug']])) {
+            continue;
+        }
+        $seen[$product['slug']] = true;
         $card = $presenter->card($product, 'inicio');
-        // Destacados: solo lo que se puede comprar hoy.
         if ($card !== null && !$card['all_sold_out']) {
-            $featured[] = $card;
+            $cards[] = $card;
         }
     }
+    return $cards;
+}
+
+function page_home(): void
+{
     render_page('home', [
-        'meta' => page_meta('home', null, '/', ['logo-animation.js', 'carousel.js', 'color-swatches.js', 'dock.js', 'aurora-bg.js']),
+        'meta' => page_meta('home', null, '/', ['logo-animation.js', 'carousel.js', 'color-swatches.js', 'dock.js', 'aurora-bg.js', 'tips-accordion.js']),
         'hero' => load_hero_slides(),
-        'featured' => array_slice($featured, 0, (int) config('home_featured_limit', 8)),
+        'featured' => home_featured((int) config('home_featured_limit', 8)),
         'categories' => category_nav(null, null),
         'tips' => home_tips(),
     ]);
@@ -1040,17 +1058,11 @@ function product_color_gallery(array $product): array
     return $items;
 }
 
-/** Foto principal (URL absoluta) del primer producto del artículo, o null si no muestra productos. */
+/** Foto principal (URL absoluta) del primer producto del artículo que tiene foto, o null si no muestra productos. */
 function tip_image(array $tip): ?string
 {
-    foreach (tip_product_slugs($tip) as $slug) {
-        $product = product_repository()->findBySlug($slug);
-        if ($product !== null) {
-            $image = product_presenter()->detail($product)['media']['image'] ?? null;
-            return is_string($image) && $image !== '' ? absolute_url($image) : null;
-        }
-    }
-    return null;
+    $photo = tip_photos($tip)[0] ?? null;
+    return $photo !== null ? absolute_url($photo) : null;
 }
 
 /** Article de un tip: autor y editor = la tienda; image solo si el artículo muestra productos. */

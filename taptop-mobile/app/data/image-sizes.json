@@ -1866,6 +1866,14 @@
     "800": "/assets/images/sizes/products/samsung-galaxy-z-flip8-rosa-800.webp"
    },
    "w": 1295
+  },
+  "/assets/images/tips/activar-nfc-iphone.webp": {
+   "h": 1280,
+   "hash": "a7a9755a9b26",
+   "variants": {
+    "480": "/assets/images/sizes/tips/activar-nfc-iphone-480.webp"
+   },
+   "w": 720
   }
  },
  "version": 1

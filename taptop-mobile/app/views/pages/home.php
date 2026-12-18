@@ -54,31 +54,62 @@ $indexCategories = array_filter($categories, static fn (array $item): bool => $i
 </section>
 <?php endif; ?>
 
-<?php if ($tips !== []): ?>
-<section class="section tips" aria-labelledby="tips-title">
-  <div class="container tips__inner">
+<?php if ($tips !== []):
+    // Medio visible al cargar: el del tip abierto (el primero) o, si no tiene, el primero que haya.
+    $mediaIndexes = array_keys(array_filter($tips, static fn (array $tip): bool => $tip['media'] !== null));
+    $activeMedia = $tips[0]['media'] !== null ? 0 : ($mediaIndexes[0] ?? null);
+?>
+<section class="tips" aria-labelledby="tips-title" data-tips-accordion>
+  <div class="tips__panel">
     <header class="tips__head">
-      <p class="tips__eyebrow">Tips</p>
+      <p class="tips__kicker">Tips</p>
       <h2 class="section-title tips__title" id="tips-title">Guías antes de comprar</h2>
-      <p class="tips__lede">Precios, comparativas y cómo sacarle provecho a tu equipo.</p>
     </header>
-    <ol class="tips__grid">
+    <div class="tips__faq">
       <?php foreach ($tips as $i => $tip): ?>
-      <li>
-        <a class="tips__card" href="<?= e($tip['href']) ?>">
-          <span class="tips__num" aria-hidden="true"><?= e(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)) ?></span>
-          <div class="tips__body">
-            <h3 class="tips__card-title"><?= e($tip['title']) ?></h3>
-            <p class="tips__card-text"><?= e($tip['text']) ?></p>
+      <div class="tips__item<?= $i === 0 ? ' is-open' : '' ?>" data-tips-item>
+        <h3 class="tips__q">
+          <button class="tips__row" type="button" id="tips-q-<?= $i ?>" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="tips-a-<?= $i ?>" data-tips-toggle>
+            <span class="tips__num"><?= e(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)) ?></span>
+            <span class="tips__q-text"><?= e($tip['title']) ?></span>
+            <span class="tips__icon" aria-hidden="true"><span class="tips__icon-v"></span><span class="tips__icon-h"></span></span>
+          </button>
+        </h3>
+        <div class="tips__a" id="tips-a-<?= $i ?>" role="region" aria-labelledby="tips-q-<?= $i ?>">
+          <div class="tips__a-inner">
+            <p class="tips__text"><?= e($tip['text']) ?></p>
+            <p class="tips__meta"><time datetime="<?= e($tip['updated']) ?>"><?= e(format_date_es($tip['updated'])) ?></time> · <?= (int) $tip['minutes'] ?> min de lectura</p>
+            <a class="tips__link" href="<?= e($tip['href']) ?>">Leer el tip<?= icon('arrow-right', 'icon') ?></a>
           </div>
-        </a>
-      </li>
+        </div>
+      </div>
       <?php endforeach; ?>
-    </ol>
-    <div class="tips__cta">
-      <a class="btn btn--metal" href="/tips">Ver todos los tips</a>
+    </div>
+    <a class="tips__all" href="/tips">Ver todos los tips<?= icon('arrow-right', 'icon') ?></a>
+  </div>
+  <?php if ($activeMedia !== null): ?>
+  <div class="tips__visual">
+    <div class="tips__frame">
+      <?php foreach ($mediaIndexes as $i):
+          $media = $tips[$i]['media'];
+          $class = 'tips__media tips__media--' . $media['type'] . ($i === $activeMedia ? ' is-active' : '');
+      ?>
+      <?php if ($media['type'] === 'video'): ?>
+      <video class="<?= e($class) ?>" muted loop playsinline disablepictureinpicture disableremoteplayback preload="<?= $media['poster'] !== null ? 'none' : 'metadata' ?>"<?php if ($media['poster'] !== null): ?> poster="<?= e($media['poster']) ?>"<?php endif; ?> aria-hidden="true" tabindex="-1" data-tips-media="<?= $i ?>"<?= $media['audio'] ? ' data-tips-audio' : '' ?>>
+        <source src="<?= e($media['src']) ?>" type="video/mp4">
+      </video>
+      <?php else: ?>
+      <img class="<?= e($class) ?>" src="<?= e($media['src']) ?>"<?= image_srcset_attrs($media['src'], '(min-width: 900px) 440px, 340px') ?> alt="" loading="lazy" decoding="async" data-tips-media="<?= $i ?>">
+      <?php endif; ?>
+      <?php endforeach; ?>
+      <div class="tips__controls">
+        <button class="tips__ctrl tips__sound" type="button" aria-label="Activar sonido" hidden data-tips-sound><?= icon('sound-off', 'icon tips__sound-off') ?><?= icon('sound-on', 'icon tips__sound-on') ?></button>
+        <div class="tips__volume" hidden data-tips-volume><input type="range" min="0" max="100" step="5" value="25" aria-label="Volumen del video" aria-valuetext="25 %"></div>
+        <button class="tips__ctrl tips__play" type="button" aria-label="Pausar video" hidden data-tips-play><?= icon('pause', 'icon tips__play-pause') ?><?= icon('play', 'icon tips__play-play') ?></button>
+      </div>
     </div>
   </div>
+  <?php endif; ?>
 </section>
 <?php endif; ?>
 

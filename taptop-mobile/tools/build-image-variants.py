@@ -5,7 +5,7 @@ Versiones livianas de las fotos para srcset: 480, 800 y 1200 px de ancho.
 
 Las fotos de producto y del hero se guardan a 1600 px, pero en pantalla se ven a 260-900 px:
 el navegador elige con srcset la más pequeña que se vea nítida en esa pantalla. Lee
-public_html/assets/images/{products,hero}/*.webp y escribe
+public_html/assets/images/{products,hero,tips}/*.webp y escribe
 public_html/assets/images/sizes/{carpeta}/{nombre}-{ancho}.webp (con su transparencia), solo
 los anchos menores que el original. Al final escribe app/data/image-sizes.json, que
 image_srcset() lee para armar el srcset. Cada foto guarda la huella (sha1) de su original:
@@ -23,7 +23,7 @@ from PIL import Image
 
 WIDTHS = (480, 800, 1200)
 QUALITY = 80
-FOLDERS = ('products', 'hero')
+FOLDERS = ('products', 'hero', 'tips')
 
 site = Path(__file__).resolve().parent.parent
 images = site / 'public_html' / 'assets' / 'images'

@@ -2380,22 +2380,440 @@ mark.todo {
   font-size: var(--fs-md);
 }
 
-/* Tips del Inicio: encabezado centrado, tarjetas numeradas en 2 columnas y botón a /tips. */
+/* Tips del Inicio: banda azul con acordeón de un solo abierto a la izquierda y, a la derecha, el medio
+   9:16 del tip abierto (imagen, video o foto del producto), que entra enfocándose (tips-accordion.js).
+   Una columna bajo 900 px.
+   Los títulos cerrados quedan al 60 % (no al 30 % de la referencia) para no bajar de 4,5:1 de contraste. */
 .tips {
-  background: var(--c-white);
+  --tips-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --tips-num-col: 28px;
+  --tips-icon-col: 18px;
+  --tips-col-gap: 14px;
+  display: grid;
+  background: var(--c-ink);
+  color: var(--c-white);
 }
 
-.tips__inner {
-  display: grid;
-  gap: clamp(28px, 4vw, 44px);
-  max-width: calc(896px + 2 * var(--gutter));
+.tips__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(40px, 5vw, 72px);
 }
 
 .tips__head {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
+.tips__kicker {
+  font-family: var(--tips-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.tips__title {
+  color: var(--c-white);
+}
+
+.tips__faq {
+  margin-top: auto;
+}
+
+.tips__item {
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.tips__q {
+  font: inherit;
+}
+
+.tips__row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: var(--tips-num-col) minmax(0, 1fr) var(--tips-icon-col);
+  column-gap: var(--tips-col-gap);
+  align-items: center;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 350ms var(--ease-out);
+}
+
+.tips__item.is-open .tips__row {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tips__item:not(.is-open) .tips__row:hover {
+    opacity: 0.85;
+  }
+}
+
+.tips__row:focus-visible,
+.tips__link:focus-visible,
+.tips__all:focus-visible {
+  outline-color: var(--c-white);
+  border-radius: 6px;
+}
+
+.tips__num {
+  font-family: var(--tips-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tips__q-text {
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* + que se vuelve −: la línea vertical gira hasta quedar acostada. */
+.tips__icon {
+  position: relative;
+  justify-self: end;
+  width: 14px;
+  height: 14px;
+}
+
+.tips__icon-v,
+.tips__icon-h {
+  position: absolute;
+  background: currentColor;
+  transition: transform 350ms var(--ease-out);
+}
+
+.tips__icon-v {
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.tips__icon-h {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.tips__item.is-open .tips__icon-v {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.tips__item.is-open .tips__icon-h {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Abre y cierra animando la fila de la grilla (0fr → 1fr). Cerrado queda invisible al terminar,
+   así sus enlaces no reciben foco con Tab. */
+.tips__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 500ms var(--ease-out), visibility 0s linear 500ms;
+}
+
+.tips__item.is-open .tips__a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 500ms var(--ease-out), visibility 0s;
+}
+
+.tips__a-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: calc(var(--tips-num-col) + var(--tips-col-gap)) calc(var(--tips-icon-col) + var(--tips-col-gap));
+}
+
+.tips__text {
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tips__meta {
+  margin-top: 10px;
+  color: rgb(255 255 255 / 0.6);
+  font-size: var(--fs-xs);
+}
+
+.tips__link,
+.tips__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--c-white);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 300ms var(--ease-out);
+}
+
+.tips__link {
+  margin: 6px 0 16px;
+  font-size: var(--fs-sm);
+}
+
+.tips__all {
+  align-self: flex-start;
+}
+
+.tips__link .icon,
+.tips__all .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tips__link:hover,
+  .tips__all:hover {
+    text-decoration-color: var(--c-white);
+  }
+
+  .tips__link:hover .icon,
+  .tips__all:hover .icon {
+    transform: translateX(3px);
+  }
+}
+
+/* Sin JavaScript: todos abiertos y sin el ícono de abrir/cerrar. */
+.no-js .tips__a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.no-js .tips__row {
+  opacity: 1;
+  cursor: default;
+}
+
+.no-js .tips__icon {
+  visibility: hidden;
+}
+
+/* Derecha: marco vertical 9:16 (imagen o video propio del tip, o foto del producto) centrado sobre el
+   mismo estudio azul niebla del hero. El marco toma todo el alto disponible y su ancho sale del 9:16;
+   si el panel es angosto, manda el ancho (container queries: nunca se sale ni se deforma). */
+.tips__visual {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  height: clamp(460px, 80svh, 680px);
+  padding: 32px var(--gutter);
+  background:
+    radial-gradient(64% 36% at 50% 84%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 72%),
+    linear-gradient(180deg, #F7F9FD 0%, #EEF2F9 46%, #E2E8F3 63%, #E9EEF7 80%, #F3F6FB 100%);
+}
+
+.tips__frame {
+  position: relative;
+  isolation: isolate; /* Safari: que el redondeo recorte también el video y las transiciones */
+  width: min(100cqw, 100cqh * 9 / 16);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.4vw, 30px);
+  background: var(--c-white);
+  box-shadow: 0 2px 6px rgb(13 38 85 / 0.06), 0 34px 70px -24px rgb(13 38 85 / 0.32);
+}
+
+.tips__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: blur(24px);
+  transform: scale(1.12);
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 1200ms var(--ease-out),
+    filter 800ms var(--ease-out);
+}
+
+/* La foto del producto (fondo blanco, proporción libre) va completa y con aire dentro del marco. */
+.tips__media--product {
+  padding: 14% 12%;
+  object-fit: contain;
+}
+
+.tips__media.is-active {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+/* Controles del video, abajo a la izquierda (a la derecha los reels llevan la marca de agua de Taptop):
+   sonido y volumen (solo si el video trae audio) y pausa. */
+.tips__controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.tips__ctrl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 38 85 / 0.55);
+  color: var(--c-white);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.tips__ctrl:focus-visible {
+  outline-color: var(--c-white);
+}
+
+.tips__ctrl .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Volumen: aparece al activar el sonido; la parte llena del riel sigue el valor (--fill, tips-accordion.js). */
+.tips__volume {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: rgb(13 38 85 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.tips__volume input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tips__volume input:focus-visible {
+  outline-color: var(--c-white);
+}
+
+.tips__volume input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-white) var(--fill, 25%), rgb(255 255 255 / 0.35) var(--fill, 25%));
+}
+
+.tips__volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.tips__volume input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.tips__volume input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c-white);
+}
+
+.tips__volume input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+.tips__play .tips__play-play,
+.tips__play.is-paused .tips__play-pause,
+.tips__sound .tips__sound-on,
+.tips__sound.is-on .tips__sound-off {
+  display: none;
+}
+
+.tips__play.is-paused .tips__play-play,
+.tips__sound.is-on .tips__sound-on {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .tips {
+    --tips-num-col: 40px;
+    --tips-icon-col: 22px;
+    --tips-col-gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(600px, 92vh, 860px);
+  }
+
+  /* El texto arranca en el mismo borde que el contenido de las demás secciones (.container). */
+  .tips__panel {
+    padding-inline: max(var(--gutter), calc(100% - var(--maxw) / 2)) clamp(32px, 5vw, 72px);
+  }
+
+  .tips__q-text {
+    font-size: var(--fs-md);
+  }
+
+  /* El alto lo da la fila (la banda); el marco se acomoda a ese alto. */
+  .tips__visual {
+    height: auto;
+    padding: clamp(32px, 4vw, 56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tips__row,
+  .tips__icon-v,
+  .tips__icon-h,
+  .tips__a,
+  .tips__item.is-open .tips__a {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .tips__media {
+    filter: none;
+    transform: none;
+    transition: opacity 200ms linear;
+  }
+}
+
+/* Etiqueta "Tips" del encabezado de /tips. */
 .tips__eyebrow {
   width: fit-content;
   padding: 6px 10px;
@@ -2403,105 +2821,6 @@ mark.todo {
   background: var(--c-mist);
   color: var(--c-ink);
   font-size: var(--fs-sm);
-}
-
-.tips__lede {
-  color: var(--c-muted);
-  font-size: var(--fs-md);
-}
-
-.tips__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tips__card {
-  display: flex;
-  gap: 16px;
-  height: 100%;
-  padding: 24px;
-  border-radius: var(--radius-plinth);
-  background: var(--c-white);
-  box-shadow: 0 1px 2px rgb(13 38 85 / 0.06), 0 8px 24px -12px rgb(13 38 85 / 0.18), inset 0 0 0 1px rgb(13 38 85 / 0.06);
-  color: inherit;
-  text-decoration: none;
-  transition: box-shadow 300ms var(--ease-out), transform 160ms var(--ease-out);
-}
-
-.tips__card:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tips__card:hover {
-    box-shadow: 0 2px 4px rgb(13 38 85 / 0.06), 0 18px 40px -14px rgb(13 38 85 / 0.26), inset 0 0 0 1px rgb(13 38 85 / 0.1);
-  }
-}
-
-.tips__num {
-  min-width: fit-content;
-  color: var(--c-muted);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.tips__body {
-  display: grid;
-  gap: 6px;
-}
-
-.tips__card-title {
-  color: var(--c-ink);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-}
-
-.tips__card-text {
-  color: var(--c-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-.tips__cta {
-  display: flex;
-  justify-content: flex-start;
-}
-
-/* Celular (una columna): solo los 4 primeros tips; el resto queda en "Ver todos los tips". */
-@media (max-width: 767px) {
-  .tips__grid > li:nth-child(n + 5) {
-    display: none;
-  }
-}
-
-@media (min-width: 768px) {
-  .tips__head {
-    justify-items: center;
-    text-align: center;
-  }
-
-  .tips__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tips__cta {
-    justify-content: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tips__card {
-    transition: none;
-  }
-
-  .tips__card:active {
-    transform: none;
-  }
 }
 
 /* /tips: lista de artículos, el artículo (columna de lectura de ~70ch) y "Tips relacionados" en la ficha. */
@@ -2894,11 +3213,6 @@ mark.todo {
       inset 0 -0.4rem 0.9rem rgb(255 255 255 / 0.5),
       0 1.25rem 1.5rem -0.25rem rgb(0 0 0 / 0.22),
       0 1rem 1rem -0.6rem rgb(0 0 0 / 0.8);
-  }
-
-  /* Destacados → Tips: menos aire arriba de Tips (el padding de Destacados ya separa). */
-  .section--shop + .tips {
-    padding-top: 26px;
   }
 }
 

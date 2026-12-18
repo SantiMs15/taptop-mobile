@@ -235,6 +235,10 @@ expect(legacy_product_slug('adaptador-apple-nfc') === 'cargador-apple-original-i
 expect(lowercase_path_redirect('/iPhone') === '/iphone' && lowercase_path_redirect('/productos/iPhone-17') === '/productos/iphone-17', 'rutas: mayúsculas van a minúscula');
 expect(lowercase_path_redirect('/iphone') === null && lowercase_path_redirect('/') === null && lowercase_path_redirect('/Señor') === null, 'rutas: sin 301 si ya es minúscula o no es ASCII');
 expect(!in_array('apple-watch-series-12-46mm', (array) config('home_featured'), true) && in_array('apple-watch-series-12', (array) config('home_featured'), true), 'inicio: destacado apunta al Series 12 nuevo');
+$forSale = array_filter(product_repository()->all(), static fn (array $p): bool => (product_presenter()->card($p, 'inicio')['all_sold_out'] ?? true) === false);
+$homeFeatured = array_column(home_featured(8), 'slug');
+expect(count($homeFeatured) === min(8, count($forSale)) && count(array_unique($homeFeatured)) === count($homeFeatured), 'inicio: destacados completan hasta 8 con lo disponible, sin repetir', [count($forSale), $homeFeatured]);
+expect(array_filter(home_featured(8), static fn (array $c): bool => $c['all_sold_out']) === [], 'inicio: destacados sin agotados');
 
 // --- Presentador ---------------------------------------------------------------
 $normalized = $validator->validateCatalog(['products' => [product()]])['products'][0]['product'];
@@ -702,7 +706,10 @@ file_put_contents($tipsTmp . '/otro-nombre.php', '<?php return ' . var_export($t
 config_override('tips_dir', $tipsTmp);
 expect(array_column(tip_all(), 'slug') === ['prueba'], 'tips: archivo con nombre distinto del slug se omite');
 expect(tip_find('prueba') !== null && count(tips_for_product('iphone-17-pro-max')) === 1 && tips_for_product('otro') === [], 'tips: find y tips_for_product');
-expect(home_tips() === [['title' => 'Prueba', 'text' => 'E', 'href' => '/tips/prueba']], 'tips: home_tips');
+$homeTip = home_tips()[0] ?? [];
+expect(array_diff_key($homeTip, ['media' => 0]) === ['title' => 'Prueba', 'text' => 'E', 'href' => '/tips/prueba', 'updated' => '2026-12-06', 'minutes' => 1] && ($homeTip['media']['type'] ?? null) === 'product' && str_starts_with((string) ($homeTip['media']['src'] ?? ''), '/assets/images/products/'), 'tips: sin medio propio, home_tips usa la foto del producto', $homeTip);
+expect(tip_photos(['products' => ['no-existe']] + $tipOk) === [] && tip_photos($tipOk) === [], 'tips: sin producto válido, sin foto');
+expect(tip_read_minutes(['blocks' => [['p' => str_repeat('palabra ', 401)]]] + $tipOk) === 3, 'tips: minutos de lectura a 200 palabras por minuto');
 unlink($tipsTmp . '/prueba.php'); unlink($tipsTmp . '/otro-nombre.php'); rmdir($tipsTmp);
 config_override('tips_dir', APP_PATH . '/content/tips');
 $tipsEmpty = sys_get_temp_dir() . '/taptop-tips-' . bin2hex(random_bytes(4));
@@ -711,6 +718,57 @@ config_override('tips_dir', $tipsEmpty);
 expect(home_tips() === [], 'tips: sin artículos, home_tips vacío');
 rmdir($tipsEmpty);
 config_override('tips_dir', APP_PATH . '/content/tips');
+$realHomeTips = home_tips();
+expect(count($realHomeTips) === min(5, count(tip_all())), 'tips: el Inicio muestra 5 tips');
+$homeOwnMedia = array_map(static fn (array $t): bool => in_array($t['media']['type'] ?? null, ['video', 'image'], true), $realHomeTips);
+expect($homeOwnMedia === array_values(array_merge(array_filter($homeOwnMedia), array_filter($homeOwnMedia, static fn (bool $own): bool => !$own))), 'tips: en el Inicio van primero los tips con video o imagen propios', $homeOwnMedia);
+$mediaRoot = sys_get_temp_dir() . '/taptop-media-' . bin2hex(random_bytes(4));
+mkdir($mediaRoot . '/assets/images/tips', 0777, true);
+mkdir($mediaRoot . '/assets/video/tips', 0777, true);
+touch($mediaRoot . '/assets/images/tips/solo-foto.webp');
+touch($mediaRoot . '/assets/video/tips/con-video.mp4');
+touch($mediaRoot . '/assets/images/tips/con-video.webp');
+touch($mediaRoot . '/assets/video/tips/sin-portada.mp4');
+$mediaImage = tip_media('solo-foto', $mediaRoot);
+$mediaVideo = tip_media('con-video', $mediaRoot);
+$mediaBare = tip_media('sin-portada', $mediaRoot);
+expect(($mediaImage['type'] ?? null) === 'image' && str_starts_with($mediaImage['src'], '/assets/images/tips/solo-foto.webp') && $mediaImage['poster'] === null, 'tips: medio propio imagen', $mediaImage);
+expect(($mediaVideo['type'] ?? null) === 'video' && str_starts_with($mediaVideo['src'], '/assets/video/tips/con-video.mp4') && str_starts_with((string) $mediaVideo['poster'], '/assets/images/tips/con-video.webp'), 'tips: video con su portada', $mediaVideo);
+expect(($mediaBare['type'] ?? null) === 'video' && $mediaBare['poster'] === null && tip_media('nada', $mediaRoot) === null, 'tips: video sin portada; sin archivos, null');
+file_put_contents($mediaRoot . '/con-audio.mp4', "\0\0\0\x20ftypisom" . "\0\0\0\x21hdlr\0\0\0\0\0\0\0\0vide" . "\0\0\0\x21hdlr\0\0\0\0\0\0\0\0soun");
+file_put_contents($mediaRoot . '/sin-audio.mp4', "\0\0\0\x20ftypisom" . "\0\0\0\x21hdlr\0\0\0\0\0\0\0\0vide");
+expect(mp4_has_audio($mediaRoot . '/con-audio.mp4') && !mp4_has_audio($mediaRoot . '/sin-audio.mp4') && !mp4_has_audio($mediaRoot . '/no-existe.mp4'), 'tips: detecta si el video trae pista de audio');
+unlink($mediaRoot . '/con-audio.mp4'); unlink($mediaRoot . '/sin-audio.mp4');
+foreach (['images/tips/solo-foto.webp', 'video/tips/con-video.mp4', 'images/tips/con-video.webp', 'video/tips/sin-portada.mp4'] as $mediaFile) {
+    unlink($mediaRoot . '/assets/' . $mediaFile);
+}
+rmdir($mediaRoot . '/assets/images/tips'); rmdir($mediaRoot . '/assets/images'); rmdir($mediaRoot . '/assets/video/tips'); rmdir($mediaRoot . '/assets/video'); rmdir($mediaRoot . '/assets'); rmdir($mediaRoot);
+// Medios reales del Inicio: cada archivo con su tip, imágenes en 9:16, videos con portada y livianos.
+$mediaProblems = [];
+foreach (glob(PUBLIC_PATH . '/assets/images/tips/*.webp') ?: [] as $mediaFile) {
+    $mediaSlug = basename($mediaFile, '.webp');
+    [$mediaW, $mediaH] = getimagesize($mediaFile) ?: [0, 0];
+    if (tip_find($mediaSlug) === null) {
+        $mediaProblems[] = basename($mediaFile) . ': no hay tip con ese slug';
+    }
+    if ($mediaH === 0 || abs($mediaW / $mediaH - 9 / 16) > 0.02) {
+        $mediaProblems[] = basename($mediaFile) . ": {$mediaW}×{$mediaH} no es 9:16";
+    }
+}
+foreach (glob(PUBLIC_PATH . '/assets/video/tips/*') ?: [] as $mediaFile) {
+    $mediaSlug = pathinfo($mediaFile, PATHINFO_FILENAME);
+    if (pathinfo($mediaFile, PATHINFO_EXTENSION) !== 'mp4') {
+        $mediaProblems[] = basename($mediaFile) . ': solo se usan .mp4';
+    } elseif (tip_find($mediaSlug) === null) {
+        $mediaProblems[] = basename($mediaFile) . ': no hay tip con ese slug';
+    } elseif (!is_file(PUBLIC_PATH . '/assets/images/tips/' . $mediaSlug . '.webp')) {
+        $mediaProblems[] = basename($mediaFile) . ': falta la portada images/tips/' . $mediaSlug . '.webp';
+    }
+    if (filesize($mediaFile) > 8 * 1024 * 1024) {
+        $mediaProblems[] = basename($mediaFile) . ': pesa más de 8 MB';
+    }
+}
+expect($mediaProblems === [], 'tips: medios del Inicio válidos (slug, 9:16, portada, peso)', $mediaProblems);
 foreach (['title', 'seo_title', 'description', 'excerpt'] as $plainKey) {
     expect(tip_validate([$plainKey => 'Hola {precio:iphone-17-pro-max}'] + $tipOk) !== [], "tips: token en $plainKey es error");
 }
@@ -900,7 +958,7 @@ $imgManifest = json_decode((string) file_get_contents(APP_PATH . '/data/image-si
 $imgRef = $imgManifest['/assets/images/products/iphone-17-negro.webp'] ?? ['w' => 0, 'hash' => ''];
 expect(str_contains($imgSet, '/assets/images/sizes/products/iphone-17-negro-480.webp?v=' . $imgRef['hash'] . ' 480w') && str_ends_with($imgSet, '/assets/images/products/iphone-17-negro.webp?v=' . $imgRef['hash'] . ' ' . $imgRef['w'] . 'w'), 'imágenes: srcset con 480w, el original con su ancho y ?v= con la huella', $imgSet);
 $imgStale = [];
-foreach (['products', 'hero'] as $imgFolder) {
+foreach (['products', 'hero', 'tips'] as $imgFolder) {
     foreach (glob(PUBLIC_PATH . '/assets/images/' . $imgFolder . '/*.webp') ?: [] as $imgFile) {
         $imgKey = '/assets/images/' . $imgFolder . '/' . basename($imgFile);
         [$imgW] = getimagesize($imgFile) ?: [0];

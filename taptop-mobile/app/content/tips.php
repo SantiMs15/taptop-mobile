@@ -423,12 +423,108 @@ function tips_for_product(string $slug, int $max = 3): array
     return array_slice($found, 0, max(0, $max));
 }
 
-/** Tarjetas del Inicio: hasta 6 artículos. Sin artículos, la sección se oculta sola. */
+/** Foto principal (ruta del sitio) de cada producto del artículo que tiene foto, en el orden del artículo. */
+function tip_photos(array $tip): array
+{
+    $photos = [];
+    $presenter = product_presenter();
+    foreach (tip_product_slugs($tip) as $slug) {
+        $product = product_repository()->findBySlug($slug);
+        // La tarjeta trae la misma foto principal que la ficha y cuesta mucho menos; la ficha solo
+        // si la tarjeta se oculta (agotado con sold_out_display = 'hide').
+        $view = $product !== null ? ($presenter->card($product, 'tips') ?? $presenter->detail($product)) : null;
+        $image = $view['media']['image'] ?? null;
+        if (is_string($image) && $image !== '') {
+            $photos[] = $image;
+        }
+    }
+    return array_values(array_unique($photos));
+}
+
+/** Minutos de lectura del cuerpo (bloques y preguntas frecuentes) a 200 palabras por minuto; mínimo 1. */
+function tip_read_minutes(array $tip): int
+{
+    $words = 0;
+    foreach (tip_texts(['blocks' => $tip['blocks'] ?? [], 'faq' => $tip['faq'] ?? []]) as $text) {
+        $words += count(preg_split('/\s+/u', trim(tip_plain($text)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+    }
+    return max(1, (int) ceil($words / 200));
+}
+
+/**
+ * ¿El MP4 trae pista de audio? Busca la caja hdlr de tipo 'soun' en el índice (moov), que con
+ * faststart va al principio del archivo; sin faststart va al final, así que se leen ambas puntas.
+ */
+function mp4_has_audio(string $file): bool
+{
+    $handle = @fopen($file, 'rb');
+    if ($handle === false) {
+        return false;
+    }
+    $chunk = 512 * 1024;
+    $bytes = (string) fread($handle, $chunk);
+    $size = (int) filesize($file);
+    if ($size > $chunk) {
+        fseek($handle, max($chunk, $size - $chunk));
+        $bytes .= (string) fread($handle, $chunk);
+    }
+    fclose($handle);
+    return preg_match('/hdlr.{8}soun/s', $bytes) === 1;
+}
+
+/**
+ * Medio propio del tip para el Inicio, en formato vertical 9:16: un video assets/video/tips/<slug>.mp4
+ * (portada opcional assets/images/tips/<slug>.webp) o una imagen assets/images/tips/<slug>.webp.
+ * null si el tip no tiene. $root solo cambia en el selftest.
+ * @return array{type: 'video'|'image', src: string, poster: ?string, audio: bool}|null
+ */
+function tip_media(string $slug, string $root = PUBLIC_PATH): ?array
+{
+    $image = is_file("{$root}/assets/images/tips/{$slug}.webp") ? asset("images/tips/{$slug}.webp") : null;
+    $video = "{$root}/assets/video/tips/{$slug}.mp4";
+    if (is_file($video)) {
+        return ['type' => 'video', 'src' => asset("video/tips/{$slug}.mp4"), 'poster' => $image, 'audio' => mp4_has_audio($video)];
+    }
+    return $image !== null ? ['type' => 'image', 'src' => $image, 'poster' => null, 'audio' => false] : null;
+}
+
+/**
+ * Acordeón del Inicio: 5 artículos con fecha, lectura y su medio 9:16. Primero los que tienen video o imagen
+ * propios (el primero queda abierto y su video arranca solo), luego el resto; cada grupo, del más reciente.
+ * Sin medio propio, la foto de uno de sus productos (si se puede, una que no use otro artículo de la lista).
+ * Sin artículos, la sección se oculta sola.
+ */
 function home_tips(): array
 {
-    $cards = [];
-    foreach (array_slice(tip_all(), 0, 6) as $tip) {
-        $cards[] = ['title' => $tip['title'], 'text' => $tip['excerpt'], 'href' => '/tips/' . $tip['slug']];
+    $withMedia = [];
+    $withoutMedia = [];
+    foreach (tip_all() as $tip) {
+        $media = tip_media($tip['slug']);
+        if ($media !== null) {
+            $withMedia[] = [$tip, $media];
+        } else {
+            $withoutMedia[] = [$tip, null];
+        }
     }
-    return $cards;
+    $items = [];
+    $used = [];
+    foreach (array_slice(array_merge($withMedia, $withoutMedia), 0, 5) as [$tip, $media]) {
+        if ($media === null) {
+            $photos = tip_photos($tip);
+            $photo = array_values(array_diff($photos, $used))[0] ?? $photos[0] ?? null;
+            if ($photo !== null) {
+                $used[] = $photo;
+                $media = ['type' => 'product', 'src' => $photo, 'poster' => null, 'audio' => false];
+            }
+        }
+        $items[] = [
+            'title' => $tip['title'],
+            'text' => $tip['excerpt'],
+            'href' => '/tips/' . $tip['slug'],
+            'updated' => $tip['updated'],
+            'minutes' => tip_read_minutes($tip),
+            'media' => $media,
+        ];
+    }
+    return $items;
 }
