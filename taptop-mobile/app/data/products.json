@@ -38,9 +38,9 @@
       "seo_description": "Compra el iPhone 18 Pro original de 256 GB {precio}: chip A20 Pro, pantalla de 6,3 pulgadas y doble SIM.",
       "seo_intro": "El iPhone 18 Pro tiene pantalla de 6,3 pulgadas, chip A20 Pro, cámara Fusion de 48 MP con apertura variable y hasta 34 h de reproducción de video. El modelo para Colombia es doble SIM (nano SIM y eSIM) y viene en 256 GB. Es original, con garantía directa y envío a toda Colombia.",
       "colors": [
+        { "name": "Glaciar", "hex": "#CFE1EA", "image": "/assets/images/products/iphone-18-pro-glaciar.webp" },
         { "name": "Negro", "hex": "#2A2B2E", "image": "/assets/images/products/iphone-18-pro-negro.webp" },
         { "name": "Plata", "hex": "#DADBDD", "image": "/assets/images/products/iphone-18-pro-plata.webp" },
-        { "name": "Glaciar", "hex": "#CFE1EA", "image": "/assets/images/products/iphone-18-pro-glaciar.webp" },
         { "name": "Borgoña", "hex": "#6A2433", "image": "/assets/images/products/iphone-18-pro-borgona.webp" }
       ],
       "variants": [
