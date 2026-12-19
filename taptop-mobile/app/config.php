@@ -105,7 +105,7 @@ return [
 
     // --- Catálogo ------------------------------------------------------------------
     'catalog_source' => 'json', // 'json' en la Etapa 0; 'mysql' cuando exista el panel
-    // Qué hacer con colores y capacidades agotados: 'mark' (tachado y no seleccionable),
+    // Qué hacer con colores y capacidades agotados: 'mark' (tachado; se puede ver, no comprar),
     // 'hide' (se ocultan) o 'show' (se ignora la disponibilidad).
     'sold_out_display' => 'mark',
     // true en la Etapa 0: dibuja siluetas de referencia donde aún no hay fotos propias.

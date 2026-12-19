@@ -314,12 +314,16 @@ expect(!str_contains($twoHtml, 'title="Negro (no disponible)"') && str_contains(
 $mark = (new ProductPresenter('mark', true))->card($normalized, 'test');
 expect($mark !== null && count($mark['colors']) === 2, 'mark: muestra los 2 colores');
 expect($mark['colors'][1]['available'] === false, 'mark: color agotado marcado');
-expect($mark['options'][1]['available'] === false, 'mark: capacidad agotada deshabilitada');
+expect($mark['options'][1]['available'] === false, 'mark: capacidad agotada marcada');
 expect($mark['current']['available'] === true && $mark['current']['cash'] === 1000000, 'mark: selección inicial = variante disponible más barata');
 $soldOutEntry = $mark['client']['m']['0|1'];
 expect($soldOutEntry['cta'] === ProductPresenter::CTA_ASK, 'mark: agotado cambia el botón', $soldOutEntry['cta']);
 expect(str_contains(rawurldecode($soldOutEntry['wa']), 'quiero saber cuándo habrá disponibilidad del Teléfono Prueba Azul 256 GB.'), 'mark: mensaje de agotado sin precios', rawurldecode($soldOutEntry['wa']));
 expect(!str_contains(rawurldecode($soldOutEntry['wa']), '$'), 'mark: mensaje de agotado no lleva precios');
+
+$markHtml = view('partials/color-swatches', ['card' => $mark, 'uid' => 't', 'size' => 'lg']);
+expect(!str_contains($markHtml, 'disabled') && str_contains($markHtml, '<label class="swatch is-sold-out"') && str_contains($markHtml, '<label class="option is-sold-out"'),
+    'mark: color y capacidad agotados se ven tachados y se pueden elegir', $markHtml);
 
 $hide = (new ProductPresenter('hide', true))->card($normalized, 'test');
 expect($hide !== null && count($hide['colors']) === 1 && count($hide['options']) === 1, 'hide: oculta color y capacidad agotados');

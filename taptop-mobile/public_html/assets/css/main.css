@@ -475,6 +475,22 @@ mark.todo {
   transform: scale(0.98);
 }
 
+/* "No disponible": el botón de compra de un agotado, plano y sin el borde animado. */
+.btn--metal[aria-disabled="true"],
+.btn--metal[aria-disabled="true"]:hover,
+.btn--metal[aria-disabled="true"]:active {
+  background: var(--c-line);
+  box-shadow: none;
+  color: var(--c-muted);
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn--metal[aria-disabled="true"]::after,
+.btn--metal[aria-disabled="true"] .metal-layer {
+  display: none;
+}
+
 .btn--metal.slide__cta {
   transition: opacity 600ms var(--ease-out) 160ms, transform 160ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
@@ -3445,7 +3461,7 @@ mark.todo {
   outline-offset: 1px;
 }
 
-.swatch.is-sold-out {
+.swatch__input:disabled + .swatch {
   cursor: not-allowed;
 }
 
@@ -3457,7 +3473,7 @@ mark.todo {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .swatch.is-sold-out:hover::after {
+  .swatch__input:disabled + .swatch:hover::after {
     border-color: transparent;
   }
 }
@@ -3522,6 +3538,12 @@ mark.todo {
 .option__input:focus-visible + .option {
   outline: 2px solid var(--c-ink);
   outline-offset: 2px;
+}
+
+.option.is-sold-out {
+  border-style: dashed;
+  color: var(--c-sold);
+  text-decoration: line-through;
 }
 
 .option__input:disabled + .option {

@@ -63,6 +63,7 @@
       cta: card.querySelector('[data-cta]'),
       ctaLabel: card.querySelector('[data-cta-label]'),
       buy: card.querySelector('[data-buy]'),
+      buyLabel: card.querySelector('[data-buy-label]'),
       add: card.querySelector('[data-add-to-cart]'),
       buyNote: card.querySelector('[data-buy-note]'),
       media: card.querySelector('[data-media]')
@@ -78,10 +79,10 @@
       return data.m[key(color, option)] || null;
     }
 
-    /** Si la capacidad elegida no existe o está agotada en el color nuevo, pasa a una disponible. */
+    /** Si la capacidad elegida no existe en el color nuevo, pasa a una disponible. Si está agotada, se queda: se puede ver. */
     function fixOption() {
       var current = entry(state.color, state.option);
-      if (current && current.available) {
+      if (current) {
         return;
       }
       var fallback = null;
@@ -95,7 +96,7 @@
           fallback = option;
         }
       }
-      if (!current && fallback !== null) {
+      if (fallback !== null) {
         state.option = fallback;
       }
     }
@@ -167,6 +168,27 @@
       }, function () { /* si falla, queda la silueta */ });
     }
 
+    /** "Comprar ahora" con su enlace, o "No disponible" sin enlace (href null). La ruta la arma el servidor. */
+    function setBuy(href) {
+      if (el.buy) {
+        if (href) {
+          el.buy.setAttribute('href', href);
+          el.buy.removeAttribute('role');
+          el.buy.removeAttribute('aria-disabled');
+        } else {
+          el.buy.removeAttribute('href');
+          el.buy.setAttribute('role', 'link');
+          el.buy.setAttribute('aria-disabled', 'true');
+        }
+      }
+      if (el.buyLabel) {
+        el.buyLabel.textContent = href ? 'Comprar ahora' : 'No disponible';
+      }
+      if (el.buyNote) {
+        el.buyNote.hidden = !href;
+      }
+    }
+
     function updateMedia() {
       if (!hasColors) {
         return;
@@ -215,16 +237,7 @@
       if (el.ctaLabel) {
         el.ctaLabel.textContent = current.cta;
       }
-      // SPIKE Wompi: "Comprar ahora" solo con la variante disponible; la ruta la arma el servidor.
-      if (el.buy) {
-        el.buy.hidden = !current.buy;
-        if (current.buy) {
-          el.buy.setAttribute('href', current.buy);
-        }
-        if (el.buyNote) {
-          el.buyNote.hidden = !current.buy;
-        }
-      }
+      setBuy(current.buy);
       // Agregar al carrito: solo con la variante disponible; el servidor valida sku y color.
       if (el.add) {
         var addSku = el.add.querySelector('[data-add-sku]');
@@ -252,10 +265,12 @@
       optionInputs.forEach(function (input) {
         var index = Number(input.value);
         var candidate = entry(state.color, index);
-        var disabled = !candidate || !candidate.available;
-        input.disabled = disabled;
+        input.disabled = !candidate;
         input.checked = index === state.option;
         var label = input.nextElementSibling;
+        if (label) {
+          label.classList.toggle('is-sold-out', Boolean(candidate) && !candidate.available);
+        }
         var stateText = label ? label.querySelector('[data-option-state]') : null;
         if (stateText) {
           stateText.textContent = !candidate ? ', no disponible en este color' : (candidate.available ? '' : ', agotado');
@@ -472,11 +487,12 @@
       if (el.cash) {
         el.cash.textContent = 'No disponible';
       }
-      [el.from, gwRow, cashLabel, el.ship, el.stock, el.add, el.buy, el.buyNote].forEach(function (node) {
+      [el.from, gwRow, cashLabel, el.ship, el.stock, el.add].forEach(function (node) {
         if (node) {
           node.hidden = true;
         }
       });
+      setBuy(null);
       if (el.cta) {
         el.cta.setAttribute('href', data.cfg.ask.split('%7BCONFIG%7D').join(encodeURIComponent(label)));
         el.cta.setAttribute('data-track-storage', label);

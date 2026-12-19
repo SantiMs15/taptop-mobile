@@ -54,9 +54,9 @@ $ctaTrack = $product['track'] + [
       <?php endif; ?>
 
       <div class="pdp__actions">
-        <?php if (wompi() !== null): // Pago con Wompi al precio con tarjeta. ?>
-        <a class="btn btn--metal btn--block" href="<?= e((string) $current['buy']) ?>" data-buy<?= $current['buy'] === null ? ' hidden' : '' ?>>
-          <span>Comprar ahora</span>
+        <?php if (wompi() !== null): // Pago con Wompi al precio con tarjeta. Agotado: sin enlace y dice "No disponible". ?>
+        <a class="btn btn--metal btn--block" <?= $current['buy'] !== null ? 'href="' . e($current['buy']) . '"' : 'role="link" aria-disabled="true"' ?> data-buy>
+          <span data-buy-label><?= $current['buy'] !== null ? 'Comprar ahora' : 'No disponible' ?></span>
         </a>
         <?php endif; ?>
         <form method="post" action="<?= e(url('/carrito/agregar')) ?>" data-add-to-cart<?= $current['available'] ? '' : ' hidden' ?>>
